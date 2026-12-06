@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Library · Gaeilge · Léigh agus Scríobh</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="theme-color" content="#1B5E3B">
+<style>
+:root{--bg:#F3F1E8;--surface:#FFFDF7;--fg:#1C231F;--muted:#5D6A62;--line:#DCD6C6;--accent:#1B5E3B}
+@media (prefers-color-scheme: dark){:root{--bg:#0E1712;--surface:#15201A;--fg:#E6ECE8;--muted:#98A89E;--line:#29382F;--accent:#74C99A}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:960px;margin:0 auto;padding:20px 16px 50px}
+.top{display:flex;align-items:center;gap:12px} .top img{width:44px;height:44px}
+h1{font-family:Georgia,serif;margin:14px 0 2px} p.lede{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--fg);display:block}
+.card b{font-family:Georgia,serif;font-size:19px;color:var(--accent)} .card div{color:var(--muted);font-size:14px;margin-top:4px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:16px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="brand/ccn-tile.svg" alt="Computational Classnotes"><div><b>Computational Classnotes</b><br><span style="color:var(--muted);font-size:14px">CCN Gaelic</span></div></div>
+  <h1>Library · Leabharlann</h1>
+  <p class="lede">Everything in GitHub ccn-gaelic. Updated 6 December 2026, 22:11 UTC.</p>
+  <div class="grid">
+    <a class="card" href="./"><b>The app</b><div>Gaeilge · Léigh agus Scríobh: Learn, Read, Write, Words and the Seanchaí. Installable, offline.</div></a>
+    <a class="card" href="./#learn"><b>Lessons · 7</b><div>The fada, broad and slender, the sounds, séimhiú, urú, his/her/their, the Gaelic type and Ogham.</div></a>
+    <a class="card" href="./#read"><b>Reading texts · 5</b><div>From “Dia dhuit” to proverbs, every word explained.</div></a>
+    <a class="card" href="./#write"><b>Writing drills · 5</b><div>Fada, séimhiú, urú, his/her/their, all together; and the checker.</div></a>
+    <a class="card" href="./#words"><b>Phrasebook · 10 topics</b><div>With flashcards and native recordings on teanglann.ie.</div></a>
+    <a class="card" href="https://github.com/lossofgenerality/ccn-gaelic/blob/main/docs/mobile.md"><b>Install on any device</b><div>iPhone, Android, iPad, computers; Update and Fast mode.</div></a>
+    <a class="card" href="https://github.com/lossofgenerality/ccn-gaelic/blob/main/kernel/ff_gaeilgekernel.wl"><b>The Seanchaí's kernel</b><div>GaeilgeKernel in the CCN Cloud: ff_gaeilgekernel.nb, one cell.</div></a>
+    <a class="card" href="https://github.com/lossofgenerality/ccn-gaelic/blob/main/README.md"><b>README</b><div>What is in the repository and how it is delivered.</div></a>
+  </div>
+</main>
+<footer>© 2026 Computational Classnotes · CC BY-NC-SA 4.0</footer>
+</body>
+</html>
