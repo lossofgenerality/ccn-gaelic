@@ -9,7 +9,7 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.07-0220';
+const APP_BUILD = '2026.12.07-0625';
 const APP_UPDATED = '7 December 2026, 01:49 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -59,6 +59,8 @@ nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav.tabs button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;border-radius:999px;font:500 14px var(--sans);cursor:pointer;line-height:1.15}
 nav.tabs button i{display:block;font-style:normal;font-size:10.5px;opacity:.8;font-weight:400}
 nav.tabs button[aria-selected=true]{background:#fff;color:var(--accent)}
+nav.tabs a.tablink{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;border-radius:999px;font:500 14px var(--sans);line-height:1.15;text-decoration:none;text-align:center}
+nav.tabs a.tablink i{display:block;font-style:normal;font-size:10.5px;opacity:.8;font-weight:400}
 .hbtn{background:rgba(255,255,255,.12)!important}
 main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
 section.view{display:none} section.view.on{display:block}
@@ -170,6 +172,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
   nav.tabs{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
   nav.tabs::-webkit-scrollbar{display:none}
   nav.tabs button{padding:5px 10px;font-size:13px;flex:none}
+  nav.tabs a.tablink{padding:5px 10px;font-size:13px;flex:none}
   .brand small{display:none}
   .hero h1{font-size:32px}
 }
@@ -194,6 +197,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     <button role="tab" data-v="words" aria-selected="false">Words<i>Focail</i></button>
     <button role="tab" data-v="ask" aria-selected="false">Seanchaí<i>Ask</i></button>
     <button role="tab" data-v="about" aria-selected="false">About<i>Eolas</i></button>
+    <a class="tablink" href="library.html" title="The library: everything made for the project, the research papers included">Library<i>Leabharlann</i></a>
     <button class="hbtn" id="fastBtn" type="button" title="Fast mode: lighter page for phones">Fast<i id="fastState">off</i></button>
     <button class="hbtn" id="ccn-update" type="button" title="Fetch the newest release of the app">Update<i>Nuashonraigh</i></button>
     <button class="hbtn" id="installBtn" type="button" title="Install the app">Install<i>Suiteáil</i></button>

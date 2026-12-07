@@ -2,7 +2,7 @@
 
 # Gaeilge · Léigh agus Scríobh — read and write Irish
 
-*Updated 7 December 2026, 02:20 UTC.*
+*Updated 7 December 2026, 06:25 UTC.*
 
 1. **How it is delivered.** One installable web app, on GitHub Pages at one fixed address: **https://lossofgenerality.github.io/ccn-gaelic/**. It installs on computers, phones and tablets with its own icon, works offline (all but the Seanchaí), has an **Update** button that fetches the newest release at any time, and a **Fast** mode for phones (on by default there). How to install it on each device: [`docs/mobile.md`](docs/mobile.md). The decision behind this is CCN's for every app (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`).
 
@@ -13,6 +13,7 @@
    3.2. **Read** (Léigh): graded texts, from *Dia dhuit* to proverbs; tap a word for its meaning, the word it comes from and why it changed, with links to native speakers on teanglann.ie; English shown or hidden; any text in the old *cló Gaelach* (ḃ ċ ḋ … and ⁊).
    3.3. **Write** (Scríobh): drills, generated from the rules (fada; séimhiú after mo, do, a; urú after ár, bhur, i; his/her/their), checked at once and explained; and a checker for the reader's own sentences (missing séimhiú or urú, i before a vowel, ar an, missing fadas on common words, caol le caol).
    3.4. **Words** (Focail): a phrasebook by topic, with flashcards.
+   3.6. **Library** (Leabharlann): a link in the top menu to `library.html`, everything made for the project, the research papers included.
    3.5. **The Seanchaí** (the storyteller): answers questions about the language, corrects Irish, translates into Irish and explains words, through **GaeilgeKernel** in the CCN Cloud. Offline, it answers from the lessons and the word list.
 
 4. **Files.**
