@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!-- © 2026 Computational Classnotes · CC BY-NC-SA 4.0 · built from celtic-knots.md by tools/make_paper.py: edit the .md, not this file. -->
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celtic knots: the art, the meanings and the mathematics</title><style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+body { margin: 0; background: #fff; color: #17202B; font: 10.4pt/1.5 "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 18px; }
+h1 { font: 700 21pt/1.2 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; margin: 14px 0 8px; }
+h2 { font: 700 13.5pt/1.3 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; margin: 22px 0 6px;
+     padding-bottom: 3px; border-bottom: 2px solid #1B5E3B; break-after: avoid; }
+p { margin: 6px 0; text-align: justify; hyphens: auto; }
+img.ph { height: 1em; vertical-align: -0.15em; margin: 0 2px; }
+p.key { font-size: 9pt; color: #3b4450; background: #E3F5F4; border-radius: 6px; padding: 5px 9px; }
+figure { margin: 12px 0; break-inside: avoid; }
+figure > img { width: 100%; border: 1px solid #e4dccb; }
+figcaption { font-size: 9pt; color: #3b4450; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 6px 0 10px; break-inside: avoid; }
+th, td { border-bottom: 1px solid #d9d2c3; padding: 3px 6px; text-align: left; }
+th { background: #f6f1e6; }
+code { font-size: 9pt; background: #f6f1e6; padding: 0 3px; border-radius: 3px; }
+ol { margin: 4px 0 6px; padding-left: 26px; } li { margin: 2px 0; }
+a { color: #1B5E3B; }
+sup { font-size: 0.68em; line-height: 0; }
+sup a { text-decoration: none; font-weight: 600; }
+blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #1B5E3B; background: #F3F1E8; font-size: 9.6pt; }
+hr { border: 0; border-top: 1px solid #d9d2c3; margin: 18px 0 6px; }
+
+header.top{position:sticky;top:0;z-index:20;background:#1B5E3B;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme: dark){ header.top{background:#123A25} }
+header.top .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.3px;color:#fff;text-decoration:none;font-size:15px;line-height:1.25}
+header.top .brand svg{width:34px;height:34px;flex:none;display:block}
+header.top .brand small{display:block;font-weight:400;opacity:.85;font-size:12px}
+header.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+header.top nav a{border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;border-radius:999px;font:500 14px/1.15 Inter,system-ui,sans-serif;text-decoration:none;text-align:center}
+header.top nav a i{display:block;font-style:normal;font-size:10.5px;opacity:.8;font-weight:400}
+header.top nav a.on{background:#fff;color:#1B5E3B}
+@media (max-width:820px){ header.top{padding:8px 10px;gap:8px} header.top nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  header.top nav::-webkit-scrollbar{display:none} header.top nav a{padding:5px 10px;font-size:13px;flex:none} header.top .brand small{display:none} }
+@media print{ header.top{display:none} }
+</style></head><body><header class="top"><a class="brand" href=".././"><svg viewBox="0 0 120 120" role="img" aria-label="Computational Classnotes"><rect width="120" height="120" rx="26" fill="#fa8f2b"/><text x="60" y="78" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="50" letter-spacing="-2.5" fill="#17202b">CCN</text></svg><span>Gaeilge · Léigh agus Scríobh<small>Read and write Irish · Computational Classnotes</small></span></a><nav aria-label="The app"><a href=".././#home">Home<i>Baile</i></a><a href=".././#learn">Learn<i>Foghlaim</i></a><a href=".././#read">Read<i>Léigh</i></a><a href=".././#write">Write<i>Scríobh</i></a><a href=".././#words">Words<i>Focail</i></a><a href=".././#abc">Alphabets<i>Aibítrí</i></a><a href=".././#ask">Seanchaí<i>Ask</i></a><a href=".././#about">About<i>Eolas</i></a><a href="../library.html">Library<i>Leabharlann</i></a></nav></header><main>
+<p><img src="../brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="180"></p>
+<h1>Celtic knots: the art, the meanings and the mathematics</h1>
+<p><strong>Dara O Shayda</strong><br />
+<strong>Hikari Noor Hoshino (星野ヌール)</strong><br />
+<strong>AI System Programming Laboratory, Computational Classnotes</strong></p>
+<p><em>A study of the interlaced knots of Irish and Insular art: where they come from, the named knots and what is said of them, how they are drawn in two dimensions and built in three, and what knot theory and braid theory have proved about them, with a guide to the papers · companion to the viewer <a href="celtic-knots-viewer.html">Celtic knots in 2D and 3D</a> · updated 7 December 2026 · © 2026 Computational Classnotes · CC BY-NC-SA 4.0</em></p>
+<h2>1. What a Celtic knot is</h2>
+<p><strong>1.1.</strong> A Celtic knot is a band, or several bands, woven over and under itself so that it closes on itself with no loose ends. In Irish a knot is <em>snaidhm</em> (plural <em>snaidhmeanna</em>), and interwoven work is <em>fite fuaite</em>, “woven and sewn together”. The English name “Celtic knot” is modern; the scholars of the art say “interlace” or “knotwork”.</p>
+<p><strong>1.2.</strong> Two properties hold in almost all of it and are the starting point of the mathematics. The bands <strong>alternate</strong>: following any band, it goes over, then under, then over at each crossing it meets. And the bands are <strong>closed</strong>: every band returns to where it began. In the language of knot theory (§6) each design is therefore an <em>alternating diagram</em> of a <em>knot</em> (one band) or a <em>link</em> (several).</p>
+<p><strong>1.3.</strong> The viewer that goes with this paper, <a href="celtic-knots-viewer.html">Celtic knots in 2D and 3D</a>, draws every figure below. It has three parts: a <strong>Designer</strong> on the scribes’ grid, where breaks can be set by tapping; the <strong>Named knots</strong>; and <strong>Plaits and braids</strong>. Each knot is shown flat, as the scribes drew it, and as a cord in three dimensions (Three.js), which can be turned and zoomed.</p>
+<h2>2. Where the knots come from</h2>
+<p><strong>2.1. Not from the earliest Celtic art.</strong> The art of the Iron Age Celts, the La Tène style (from about the fifth century BC), is an art of spirals, trumpet curves, triskeles and plant scrolls. It has no knotwork. The triple spiral at Newgrange, often printed beside Celtic knots, is older still: it is Neolithic, cut about 3200 BC, some three thousand years before any Celt.</p>
+<p><strong>2.2. From the late Roman world.</strong> Plain plaits and simple interlace are common in Roman floor mosaics, among them the Great Pavement at Woodchester in Gloucestershire (about AD 325), and in the art of the eastern Mediterranean. Broken-and-rejoined plaitwork, the method of §4, appears in northern Italy and southern Gaul and reached Ireland and Britain by the seventh century.</p>
+<p><strong>2.3. Insular art, seventh to tenth centuries.</strong> In Irish and Northumbrian monasteries the knot became a leading ornament, combined with the old spirals and with animal interlace: 2.3.1. <strong>The Durham Gospel fragment</strong> (Durham Cathedral Library, MS A.II.10), seventh century, has what is usually taken to be the earliest true Celtic knotwork. 2.3.2. <strong>The Book of Durrow</strong> (Trinity College Dublin, MS 57), second half of the seventh century, has a whole carpet page of interlace. 2.3.3. <strong>The Lindisfarne Gospels</strong> (British Library, Cotton MS Nero D IV), about 715–720. 2.3.4. <strong>The Book of Kells</strong> (Trinity College Dublin, MS 58), about 800, the summit of the style: initials, carpet pages and borders full of knots, triquetras and interlaced beasts. 2.3.5. <strong>Metalwork and stone:</strong> the Tara Brooch (about 700) and the Ardagh Chalice (eighth century), both in the National Museum of Ireland; the high crosses, such as Muiredach’s Cross at Monasterboice (tenth century); and the Pictish cross-slabs of Scotland.</p>
+<p><strong>2.4. Recovering the method.</strong> No medieval treatise on drawing knots survives. <strong>J. Romilly Allen</strong> classified the surviving designs and found “eight elementary knots which form the basis of nearly all the interlaced patterns in Celtic decorative art” (<em>The Early Christian Monuments of Scotland</em>, 1903; <em>Celtic Art in Pagan and Christian Times</em>, 1904, now in the public domain at Project Gutenberg, ebook 76733). <strong>George Bain</strong> worked out a practical grid construction, <em>Celtic Art: The Methods of Construction</em> (Glasgow: William MacLellan, 1951; Dover reprint 1973), which made the art teachable again; his son Iain Bain (<em>Celtic Knotwork</em>, 1986) and Aidan Meehan (<em>Celtic Design: Knotwork, the Secret Method of the Scribes</em>, Thames and Hudson, 1991) followed. Much of what is called “Celtic knotwork” today is drawn by their methods.</p>
+<h2>3. The named knots and what is said of them</h2>
+<p><strong>3.1. A caution first.</strong> No early Irish text says what a knot meant to the scribe or the smith who made it. The meanings printed on cards, rings and tattoos today come from the Celtic Revival of the nineteenth century and from the jewellery and tattoo trade of the twentieth. They are part of the living tradition and may be used as such, but they should not be presented as the meanings of the monks of Kells. Each entry below says what the evidence supports.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Knot</th>
+<th>In Irish</th>
+<th>Form, and what it is mathematically</th>
+<th>Meaning given today</th>
+<th>What the evidence supports</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Triquetra, “Trinity knot”</td>
+<td><em>snaidhm na Tríonóide</em></td>
+<td>three pointed loops in one band; the <strong>trefoil knot</strong> 3₁</td>
+<td>the Holy Trinity; in neopagan use a triple goddess, or past, present and future</td>
+<td>common in Insular art from the 7th century (Book of Kells among others); the Trinity reading is printed by George Petrie in 1845; Romilly Allen doubted it in 1905</td>
+</tr>
+<tr class="even">
+<td>Triquetra with a circle</td>
+<td></td>
+<td>the trefoil interlaced with a ring: a <strong>link</strong> of two components</td>
+<td>eternity, unbroken love or faith</td>
+<td>a modern favourite in jewellery; uncommon in the medieval sources</td>
+</tr>
+<tr class="odd">
+<td>Solomon’s knot</td>
+<td></td>
+<td>two closed loops, each over and under the other twice: the <strong>link L4a1</strong>, linking number 2</td>
+<td>wisdom, the union of two, eternity</td>
+<td>ancient and worldwide (Roman mosaics, Africa, the Near East), long before Insular art; the meanings are modern</td>
+</tr>
+<tr class="even">
+<td>Shield knot, “quaternary knot”</td>
+<td></td>
+<td>a four-fold square knot</td>
+<td>protection; the four directions or seasons</td>
+<td>four-fold knots are common in the manuscripts and on stones; the name and meaning are modern</td>
+</tr>
+<tr class="odd">
+<td>Dara knot</td>
+<td><em>snaidhm Dara</em></td>
+<td>an interlace said to show the roots of an oak</td>
+<td>strength and endurance, from <em>dair</em> “oak” (genitive <em>darach</em>; <em>doire</em> “oak wood”)</td>
+<td>a modern design and name; the oak and its name are old, as the ogham letter <em>dair</em> shows (see the Ogham paper in this library)</td>
+</tr>
+<tr class="even">
+<td>Endless or eternity knot</td>
+<td></td>
+<td>any design of a single band</td>
+<td>eternity, the unbroken line of life</td>
+<td>single-band designs are the majority in the manuscripts; the word “endless” is literally true of them (§4.4)</td>
+</tr>
+<tr class="odd">
+<td>Celtic love knot</td>
+<td></td>
+<td>two bands interlaced</td>
+<td>two lives joined</td>
+<td>modern</td>
+</tr>
+<tr class="even">
+<td>Borromean rings, “triple rings”</td>
+<td></td>
+<td>three rings, no two linked, all three inseparable: the <strong>link L6a4</strong></td>
+<td>strength in unity; a trinity</td>
+<td>occurs in Insular and Norse ornament and in many other cultures</td>
+</tr>
+<tr class="odd">
+<td>Triskele (spiral)</td>
+<td></td>
+<td>three spirals, <strong>not a knot</strong></td>
+<td>motion, the three realms, the three ages</td>
+<td>genuinely Celtic (La Tène), and older at Newgrange (§2.1)</td>
+</tr>
+<tr class="even">
+<td>High cross, “Celtic cross”</td>
+<td><em>cros ard</em></td>
+<td>a cross with a ring, its faces covered with knots</td>
+<td>faith; in the Revival, Irish identity</td>
+<td>the high crosses of the eighth to tenth centuries are well studied</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3.2. The triquetra is a true knot.</strong> Of all the named knots the triquetra is the one whose mathematics is exact and simple: its band is the trefoil, the simplest knot that cannot be untied, with three crossings, none of which can be removed (§6.2). Solomon’s knot, likewise, cannot be pulled apart, though neither of its loops is knotted: the two are <em>linked</em>, twice.</p>
+<figure>
+<img src="img/celtic-knots-triquetra.png" alt="The triquetra, flat and as a cord in 3D: the trefoil knot 3₁. Drawn by the viewer." />
+<figcaption aria-hidden="true">The triquetra, flat and as a cord in 3D: the trefoil knot 3₁. Drawn by the viewer.</figcaption>
+</figure>
+<figure>
+<img src="img/celtic-knots-solomon.png" alt="Solomon’s knot: two loops, each over and under the other twice; the link L4a1." />
+<figcaption aria-hidden="true">Solomon’s knot: two loops, each over and under the other twice; the link L4a1.</figcaption>
+</figure>
+<figure>
+<img src="img/celtic-knots-borromean.png" style="width:55.0%" alt="The Borromean rings: each ring over one neighbour and under the other; no two are linked, yet the three hold together." />
+<figcaption aria-hidden="true">The Borromean rings: each ring over one neighbour and under the other; no two are linked, yet the three hold together.</figcaption>
+</figure>
+<h2>4. Drawing a knot in two dimensions: the grid method</h2>
+<p><strong>4.1. The plait.</strong> The method of Bain, described mathematically by Peter Cromwell (1993) and by Christian Mercat (entrelacs.net), starts from a <strong>plait</strong>: a rectangle of <em>p</em> × <em>q</em> cells in which bands run at 45 degrees and turn back at the border, crossing alternately over and under. Antonsen and Taalman (2021) put it in the form the viewer uses: a doubled grid of points (<em>c</em>, <em>r</em>) with 0 ≤ <em>c</em> ≤ 2<em>p</em> and 0 ≤ <em>r</em> ≤ 2<em>q</em>; the bands pass through the points with <em>c</em> + <em>r</em> odd, the <strong>pivots</strong>; at an inner pivot two bands cross, and on the border a band turns.</p>
+<figure>
+<img src="img/celtic-knots-plait.png" alt="A plait of 3 × 2 cells: seven crossings and a single band, flat and in 3D." />
+<figcaption aria-hidden="true">A plait of 3 × 2 cells: seven crossings and a single band, flat and in 3D.</figcaption>
+</figure>
+<p><strong>4.2. Breaks.</strong> The knots of the manuscripts are made by <strong>breaking</strong> some crossings of the plait: at a break the two bands do not cross but turn back, either up and down (a horizontal break) or left and right (a vertical break). Each break removes one crossing and reconnects the four ends the other way. Most designs of the manuscripts can be described as a plait with a set of breaks. In the viewer’s Designer a tap on a pivot sets a horizontal break, a second tap a vertical one, a third removes it.</p>
+<figure>
+<img src="img/celtic-knots-pinwheel.png" style="width:55.0%" alt="A 3 × 3 plait with four breaks (red bars) arranged in a pinwheel: a single band, unchanged by a quarter turn." />
+<figcaption aria-hidden="true">A 3 × 3 plait with four breaks (red bars) arranged in a pinwheel: a single band, unchanged by a quarter turn.</figcaption>
+</figure>
+<p><strong>4.3. Alternation survives every break.</strong> A crossing is over or under according to a checkerboard rule (in the viewer: over exactly when <em>c</em> is even and the band runs on one diagonal, or <em>c</em> is odd and it runs on the other), so the over-and-under order along every band alternates, whatever breaks are made. This is why the scribes could draw the bands first and decide the crossings afterwards.</p>
+<p><strong>4.4. How many bands?</strong> The number of separate bands (the <strong>components</strong>) is the first question a designer asks, since a design meant as “endless” must have one. For a plain <em>p</em> × <em>q</em> plait the answer is the greatest common divisor gcd(<em>p</em>, <em>q</em>) (Fisher and Mellor, 2004, Theorem 1; also Wackrill, 2006). So 3 × 2 and 5 × 3 plaits are single bands, a 4 × 2 plait has two and a 3 × 3 plait three. Fisher and Mellor give the counts for circular borders (gcd(2<em>p</em>, <em>q</em>)), rectangular frames and L-shaped half-frames as well; Wackrill shows how to predict the effect of a single break: where two different bands meet at the crossing, the break joins them into one; where a band meets itself, the break either splits it in two or leaves it one, according to the direction of the break.</p>
+<figure>
+<img src="img/celtic-knots-plait33.png" style="width:55.0%" alt="The 3 × 3 plait: gcd(3, 3) = 3 bands, one colour each." />
+<figcaption aria-hidden="true">The 3 × 3 plait: gcd(3, 3) = 3 bands, one colour each.</figcaption>
+</figure>
+<p><strong>4.5. How many designs?</strong> Antonsen and Taalman (2021) counted them. With three choices at each pivot (no break, horizontal, vertical), a 3 × 2 grid already gives 3⁷ = 2187 designs, which fall into 648 classes under the symmetries of the rectangle (293 of them connected); a 4 × 3 grid gives 3¹⁷ = 129,140,163 designs. They then filtered for designs a scribe would accept: one band, no loose “tails”, no “ladders”, symmetric. Of the 3 × 2 designs only nineteen reduced single-band designs remain.</p>
+<h2>5. Building a knot in three dimensions</h2>
+<p><strong>5.1. From the drawing to the cord.</strong> A drawing records only which band is on top at each crossing. To build the cord, the viewer lifts each band a little above the page where it passes over and lowers it where it passes under, so that the height along a band rises and falls in step with its crossings, and then sweeps a tube along the resulting space curve (Three.js <code>TubeGeometry</code> along a closed Catmull–Rom curve). The cord can be turned in any direction; it is a model of the knot in space, and any model obtained from it by moving the cord without cutting it is the same knot.</p>
+<p><strong>5.2. Closed forms for the named knots.</strong> The triquetra is built directly from the standard space curve of the trefoil, <em>x</em> = sin <em>t</em> + 2 sin 2<em>t</em>, <em>y</em> = cos <em>t</em> − 2 cos 2<em>t</em>, <em>z</em> = −sin 3<em>t</em>, which seen from above is the triquetra. Solomon’s knot and the Borromean rings are drawn as plane curves and lifted at their crossings, Solomon’s alternately and the Borromean rings cyclically (each ring over the next).</p>
+<figure>
+<img src="img/celtic-knots-rosette.png" alt="A rosette on a 5 × 5 plait with twelve breaks, still a single band, flat and as a cord." />
+<figcaption aria-hidden="true">A rosette on a 5 × 5 plait with twelve breaks, still a single band, flat and as a cord.</figcaption>
+</figure>
+<p><strong>5.3. Others who have built them.</strong> Andrew Glassner’s three columns in <em>IEEE Computer Graphics and Applications</em> (1999–2000) give a full drawing program; Matthew Kaplan and Elaine Cohen (2003) render knotwork from any planar graph as smooth, shaded cords; Douglas Dunham (2000) draws Celtic patterns in the hyperbolic plane; and Eades and colleagues (2023) draw any planar graph as a Celtic knot with smooth Bézier bands of limited curvature.</p>
+<h2>6. What knot theory says</h2>
+<p><strong>6.1. Knots, links and diagrams.</strong> A knot is a closed curve in space, up to moving it without cutting; a link is several. A drawing with over and under marked is a <strong>diagram</strong>; two diagrams show the same knot exactly when one can be turned into the other by Reidemeister’s three moves (1927). A Celtic design is such a diagram, and an alternating one.</p>
+<p><strong>6.2. Alternating diagrams are honest.</strong> The three Tait conjectures of the 1880s, proved in 1987 by Kauffman, Murasugi and Thistlethwaite using the Jones polynomial, say that a <strong>reduced</strong> alternating diagram (one with no crossing that can be undone by a half-turn of part of the drawing) has the <strong>fewest crossings possible</strong> for its knot, and that any two reduced alternating diagrams of the same knot have the same number of crossings and the same writhe. For Celtic knots this means: in a reduced design, the number of crossings the scribe drew is the true crossing number of the knot, and no cleverer drawing could use fewer. The triquetra’s three crossings, and Solomon’s four, are therefore necessary.</p>
+<p><strong>6.3. Every alternating knot is Celtic.</strong> Every Celtic design is an alternating diagram. Jonathan Gross and Thomas Tucker (2011) proved the converse: <strong>every alternating diagram of a knot or link is equivalent to some Celtic design.</strong> Their proof uses the <em>medial graph</em>: the Celtic bands of a design run along the medial graph of a planar graph whose edges are the crossings and whose breaks are edges removed, an idea already in Mercat’s construction. Dropping alternation, they define a wider “Celtistic” framework in which every knot and link can be drawn, with new invariants and families of links whose polynomials can be computed recursively. Franck Ramaharo (2025) computes the Kauffman bracket of one such family, the Celtic links <em>CK</em>₄²ⁿ, by two methods, one of them through the Temperley–Lieb (Kauffman) monoid on four strands.</p>
+<p><strong>6.4. Counting by colours.</strong> M. T. Sinnema (2023) extends the grid method to designs with forks, where three bands meet (knotted trivalent graphs), and counts their colourings by the dihedral group (tricolourings, a knot invariant) for designs taken from the Book of Kells.</p>
+<p><strong>6.5. Related traditions.</strong> The same mathematics describes the <em>lusona</em> sand drawings of the Chokwe of Angola, studied by Paulus Gerdes as “mirror curves”, and Islamic interlace (Grünbaum and Shephard, 1992). Slavik Jablan and colleagues survey knots across the world’s art (<em>Symmetry</em>, 2012), and Katherine Seaton (2026) classifies Celtic borders, read as two-sided friezes, by their symmetry groups and compares them with Japanese <em>hitomezashi</em> stitching.</p>
+<h2>7. What braid theory says</h2>
+<p><strong>7.1. Plaits are braids.</strong> A <strong>braid</strong> on <em>n</em> strands is <em>n</em> strings running side by side from top to bottom, crossing their neighbours as they go. Emil Artin founded their theory in 1925 under the title <em>Theorie der Zöpfe</em>, “theory of plaits”, and showed that braids form a group, generated by σ₁, …, σ<sub><em>n</em>−1</sub>, where σ<sub><em>i</em></sub> crosses strand <em>i</em> over strand <em>i</em> + 1 and σ<sub><em>i</em></sub>⁻¹ crosses it under. A plaited border of <em>n</em> cords is a braid. With three cords its word is (σ₁ σ₂⁻¹)<sup><em>k</em></sup>, which is also the plait of hair; with <em>n</em> cords it is (σ₁ σ₃ σ₅ … · σ₂⁻¹ σ₄⁻¹ …)<sup><em>k</em></sup>, the odd crossings over and the even ones under, which is again alternating.</p>
+<figure>
+<img src="img/celtic-knots-braid.png" alt="A border of three cords and its closure: the braid (σ₁ σ₂⁻¹)⁴ closes into the weaving knot W(3, 4), a single band." />
+<figcaption aria-hidden="true">A border of three cords and its closure: the braid (σ₁ σ₂⁻¹)⁴ closes into the weaving knot W(3, 4), a single band.</figcaption>
+</figure>
+<p><strong>7.2. Closing a braid.</strong> Joining the top of a braid to its bottom gives a knot or link, its <strong>closure</strong>. J. W. Alexander proved in 1923 that every knot and link is the closure of some braid, and A. A. Markov (1935) gave the moves that relate two braids with the same closure. A Celtic border closed into a ring, as on the rim of a brooch or round a cross-head, is exactly such a closure.</p>
+<p><strong>7.3. The weaving knots.</strong> The closures of these alternating plaits are the <strong>weaving knots and links</strong> W(<em>p</em>, <em>q</em>): <em>p</em> strands, <em>q</em> repeats, <em>q</em>(<em>p</em> − 1) crossings, with the shadow of the torus link T(<em>p</em>, <em>q</em>). Their components therefore number gcd(<em>p</em>, <em>q</em>), so W(3, 4) is one band and W(3, 6) three. Champanerkar, Kofman and Purcell (2016) proved that, as <em>p</em> and <em>q</em> grow, the shape of space around W(<em>p</em>, <em>q</em>) approaches that around the infinite square weave, and gave sharp bounds for its hyperbolic volume. The Celtic border is thus a finite piece of a weave whose geometry is now understood. The determinants of the closely related spiral knots are studied by Kim, Stees and Taalman (2016).</p>
+<p><strong>7.4. In the viewer.</strong> “Plaits and braids” builds the border for any number of strands and repeats, gives its braid word, and closes it on a ring, counting the components; the Designer’s plain plaits and borders are the same objects drawn on the grid.</p>
+<h2>8. The papers</h2>
+<p><strong>8.1. On Celtic knotwork itself</strong> 8.1.1. Peter R. Cromwell, “Celtic knotwork: mathematical art”, <em>The Mathematical Intelligencer</em> 15(1) (1993), 36–47, doi:10.1007/BF03025256; reprinted in <em>Mathematical Conversations</em> (Springer, 2001), 302–314. The founding mathematical paper: the grid, the breaks, the symmetry. 8.1.2. Peter R. Cromwell, “The distribution of knot types in Celtic interlaced ornament”, <em>Journal of Mathematics and the Arts</em> 2(2) (2008), 61–68. Which knots and links the surviving ornament actually contains. 8.1.3. Gwen Fisher and Blake Mellor, “On the topology of Celtic knot designs”, <em>Bridges</em> 2004, 37–44 (archive.bridgesmathart.org/2004/bridges2004-37.html); also <em>Visual Mathematics</em> 7(1) (2005). The number of bands in panels, borders and frames. 8.1.4. Patricia Wackrill, “Celtic knotwork and knot theory”, <em>Bridges London</em> 2006, 521–524. How breaks change the number of bands. 8.1.5. Jonathan L. Gross and Thomas W. Tucker, “A Celtic framework for knots and links”, <em>Discrete &amp; Computational Geometry</em> 46 (2011), 86–99, doi:10.1007/s00454-010-9257-0 (author’s copy at cs.columbia.edu/~gross/research/CeltFrameGT-DCG.pdf). Every alternating knot is Celtic. 8.1.6. Roger Antonsen and Laura Taalman, “Categorizing Celtic knot designs”, <em>Bridges</em> 2021, 87–94 (archive.bridgesmathart.org/2021/bridges2021-87.html). Counting and classifying the designs on a grid. 8.1.7. Franck Ramaharo, “The bracket polynomial of the Celtic link shadow <em>CK</em>₄²ⁿ”, arXiv:2508.10410 (2025). 8.1.8. Katherine A. Seaton, “Interleaved friezes: Celtic knotwork and hitomezashi”, arXiv:2602.00178 (2026). 8.1.9. M. T. Sinnema, <em>Colouring Celtic knotted trivalent graphs</em>, bachelor’s thesis in mathematics, University of Groningen (2023). 8.1.10. B. Doran, “Mathematical sophistication of the Insular Celts”, <em>Proceedings of the Harvard Celtic Colloquium</em> 15 (1995), 258–289. The geometry the scribes knew.</p>
+<p><strong>8.2. Drawing and rendering</strong> 8.2.1. Andrew Glassner, “Celtic knotwork”, parts 1–3, <em>IEEE Computer Graphics and Applications</em> (September 1999, November 1999, January 2000); author’s copies at glassner.com. 8.2.2. Matthew Kaplan and Elaine Cohen, “Computer generated Celtic design”, <em>Eurographics Symposium on Rendering</em> 2003, 9–19. 8.2.3. Douglas Dunham, “Hyperbolic Celtic knot patterns”, <em>Bridges</em> 2000, 13–22. 8.2.4. Peter Eades, Niklas Gröne, Karsten Klein, Patrick Eades, Leo Schreiber, Ulf Hailer and Falk Schreiber, “CelticGraph: drawing graphs as Celtic knots and links”, arXiv:2309.02852 (2023). 8.2.5. Christian Mercat, <em>Celtic knotwork: the ultimate tutorial</em>, entrelacs.net. The construction from planar graphs, with exercises.</p>
+<p><strong>8.3. Braids and weaving</strong> 8.3.1. Emil Artin, “Theorie der Zöpfe”, <em>Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg</em> 4 (1925), 47–72; and “Theory of braids”, <em>Annals of Mathematics</em> 48 (1947), 101–126. 8.3.2. J. W. Alexander, “A lemma on systems of knotted curves”, <em>Proceedings of the National Academy of Sciences</em> 9 (1923), 93–95. Every link is a closed braid. 8.3.3. Abhijit Champanerkar, Ilya Kofman and Jessica S. Purcell, “Volume bounds for weaving knots”, <em>Algebraic &amp; Geometric Topology</em> 16 (2016), 3301–3323 (arXiv:1506.04139). 8.3.4. S. J. Kim, R. Stees and L. Taalman, “Sequences of spiral knot determinants”, <em>Journal of Integer Sequences</em> 19 (2016).</p>
+<p><strong>8.4. Wider context</strong> 8.4.1. S. Jablan, L. Radović, R. Sazdanović and A. Zeković, “Knots in art”, <em>Symmetry</em> 4(2) (2012), 302–328 (open access). 8.4.2. Branko Grünbaum and G. C. Shephard, “Interlace patterns in Islamic and Moorish art”, <em>Leonardo</em> 25(3/4) (1992), 331–339. 8.4.3. Paulus Gerdes, <em>Lunda Geometry: Mirror Curves, Designs, Knots, Polyominoes, Patterns, Symmetries</em> (Maputo, 1996). 8.4.4. Frank Farris and Nils Kristian Rossing, “Woven rope friezes”, <em>Mathematics Magazine</em> 72(1) (1999), 32–38.</p>
+<p><strong>8.5. The art and its history</strong> 8.5.1. J. Romilly Allen, <em>Celtic Art in Pagan and Christian Times</em> (London: Methuen, 1904); public domain, Project Gutenberg ebook 76733 and archive.org. 8.5.2. J. Romilly Allen and Joseph Anderson, <em>The Early Christian Monuments of Scotland</em> (Edinburgh, 1903), with Allen’s analysis of the knots and plaits. 8.5.3. George Bain, <em>Celtic Art: The Methods of Construction</em> (Glasgow: William MacLellan, 1951; Dover, 1973). Still in copyright. 8.5.4. Françoise Henry, <em>Irish Art in the Early Christian Period, to 800 A.D.</em> (London: Methuen, 1965), and the two volumes that follow it. The standard history of the Irish art. 8.5.5. Aidan Meehan, <em>Celtic Design: Knotwork, the Secret Method of the Scribes</em> (Thames and Hudson, 1991); Iain Bain, <em>Celtic Knotwork</em> (Constable, 1986).</p>
+<h2>9. For the app</h2>
+<p><strong>9.1.</strong> The viewer is a page of the library, in the app’s top frame, and works offline like the rest of the app: Three.js is kept in the repository (<code>library/vendor/three/</code>, MIT licence) rather than loaded from elsewhere. In Fast mode it draws fewer tube segments and no anti-aliasing.</p>
+<p><strong>9.2.</strong> The Irish names in §3 are given where an Irish name is in use; the others are left blank rather than invented. A fluent speaker should check them before they are used in a lesson.</p>
+<p><strong>9.3.</strong> Natural next steps: a gallery of knots from the Book of Kells and the high crosses, each drawn on the grid with its folio or cross named, so that a learner can rebuild a real design; and a short lesson linking the Dara knot to the ogham letter <em>dair</em> and the Irish words for the oak.</p>
+<hr />
+<p><em>The addresses were read on 7 December 2026.</em></p>
+<p>© 2026 Computational Classnotes · CC BY-NC-SA 4.0</p>
+
+</main></body></html>

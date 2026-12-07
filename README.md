@@ -2,7 +2,7 @@
 
 # Gaeilge · Léigh agus Scríobh — read and write Irish
 
-*Updated 7 December 2026, 06:34 UTC.*
+*Updated 7 December 2026, 14:17 UTC.*
 
 1. **How it is delivered.** One installable web app, on GitHub Pages at one fixed address: **https://lossofgenerality.github.io/ccn-gaelic/**. It installs on computers, phones and tablets with its own icon, works offline (all but the Seanchaí), has an **Update** button that fetches the newest release at any time, and a **Fast** mode for phones (on by default there). How to install it on each device: [`docs/mobile.md`](docs/mobile.md). The decision behind this is CCN's for every app (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`).
 
@@ -15,7 +15,7 @@
    3.4. **Words** (Focail): a phrasebook by topic, with flashcards.
    3.5. **Alphabets** (Aibítrí): **Ogham**, the “stick writing” (all twenty letters in their four groups and the five forfeda, with names, meanings and Unicode; a converter that writes any name on a standing stone, read from the bottom upwards, and along a line, with copyable Ogham text; an Ogham keyboard; practice reading letters and words), and the **cló Gaelach** (the eighteen letters and their names, the dot for séimhiú, ⁊ for agus; a converter; practice reading). The Ogham is drawn as SVG, so it needs no font and works offline and in Fast mode.
    3.6. **The Seanchaí** (the storyteller): answers questions about the language, corrects Irish, translates into Irish and explains words, through **GaeilgeKernel** in the CCN Cloud. Offline, it answers from the lessons and the word list.
-   3.7. **Library** (Leabharlann): a link in the top menu to `library.html`, everything made for the project, the research papers included.
+   3.7. **Library** (Leabharlann): a link in the top menu to `library.html`, everything made for the project, the research papers included, and **Celtic knots** (Snaidhmeanna Ceilteacha): a paper on their art, meanings and mathematics, and a viewer that draws them in 2D and builds them in 3D.
 
 4. **Files.**
 
@@ -26,6 +26,11 @@
 | `library.html` | the project's library page |
 | `library/seanchai.md`, `.html`, `.pdf` | *The Seanchaí: keeper of lore and teller of tales in Irish tradition*, a study from Irish sources |
 | `library/seanchai-sources.md`, `.html`, `.pdf` | *The Seanchaí: sources and archives*, its companion guide |
+| `library/celtic-knots.md`, `.html`, `.pdf` | *Celtic knots: the art, the meanings and the mathematics*: history, the named knots and their meanings, the grid method, knot theory and braid theory, the papers |
+| `library/celtic-knots-viewer.html` | *Celtic knots in 2D and 3D*: designer, named knots, plaits and braids, flat and as a 3D cord (Three.js) |
+| `library/vendor/three/` | Three.js r170 and OrbitControls, MIT licence (`LICENSE`), kept here so the viewer works offline |
+| `library/img/` | the figures of the papers |
+| `tools/knot_figures.py` | draws the Celtic-knot figures from the viewer: run it before `make_paper.py` |
 | `tools/make_paper.py` | builds a paper's `.html` and `.pdf` from its `.md` (pandoc, headless Chromium): edit the `.md` only |
 | `kernel/ff_gaeilgekernel.nb` | the Seanchaí's kernel: one Input cell in the front end's own boxes, released by the owner; the same notebook goes in the owner's `noor-work/ccn-gaelic/` |
 | `_to_delete/` | for the owner to delete |
