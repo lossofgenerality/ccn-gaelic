@@ -26,6 +26,8 @@
 | `library.html` | the project's library page |
 | `library/seanchai.md`, `.html`, `.pdf` | *The Seanchaí: keeper of lore and teller of tales in Irish tradition*, a study from Irish sources |
 | `library/seanchai-sources.md`, `.html`, `.pdf` | *The Seanchaí: sources and archives*, its companion guide |
+| `news.json` | the News tab (Nuacht): news about the Irish language only; items marked `pinned` are chosen and summarised by the editors |
+| `tools/update_news.py`, `.github/workflows/news.yml` | refresh `news.json` once a day (06:20 UTC) from Irish-language outlets and Google News, keeping only stories about the language itself |
 | `tools/make_paper.py` | builds a paper's `.html` and `.pdf` from its `.md` (pandoc, headless Chromium): edit the `.md` only |
 | `kernel/ff_gaeilgekernel.nb` | the Seanchaí's kernel: one Input cell in the front end's own boxes, released by the owner; the same notebook goes in the owner's `noor-work/ccn-gaelic/` |
 | `_to_delete/` | for the owner to delete |
