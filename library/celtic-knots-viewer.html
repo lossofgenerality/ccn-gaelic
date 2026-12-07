@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<!-- © 2026 Computational Classnotes · CC BY-NC-SA 4.0 · Celtic knots in 2D and 3D: the companion of library/celtic-knots.md.
+     The top frame is tools/topframe.py's html("../", "paper"); keep it in step when a tab is added.
+     Three.js (MIT licence, vendor/three/LICENSE) is kept in the repository so that the page works offline. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Celtic knots in 2D and 3D · Snaidhmeanna Ceilteacha</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<meta name="theme-color" content="#1B5E3B">
+<style>
+:root{--bg:#F3F1E8;--surface:#FFFDF7;--fg:#1C231F;--muted:#5D6A62;--line:#DCD6C6;--accent:#1B5E3B;--paper:#FBF7EC}
+@media (prefers-color-scheme: dark){:root{--bg:#0E1712;--surface:#15201A;--fg:#E6ECE8;--muted:#98A89E;--line:#29382F;--accent:#74C99A;--paper:#1A251F}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px 14px 50px}
+h1{font-family:Georgia,serif;margin:10px 0 2px;font-size:28px} @media (max-width:600px){h1{font-size:22px}} p.lede{color:var(--muted);margin:0 0 14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 14px;border-radius:999px;font:500 14px/1.15 system-ui,sans-serif;cursor:pointer}
+.tabs button i{display:block;font-style:normal;font-size:11px;color:var(--muted)}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff} .tabs button.on i{color:#e8f3ec}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:860px){.panes{grid-template-columns:1fr}}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0}
+.pane h3{margin:0 0 6px;font:600 14px/1.3 system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stage{width:100%;aspect-ratio:1/1;background:var(--paper);border-radius:10px;display:block;touch-action:manipulation}
+#three{width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#0f1a14;position:relative}
+#three canvas{display:block;width:100%!important;height:100%!important}
+#three .msg{position:absolute;inset:0;display:grid;place-items:center;color:#cfe3d6;text-align:center;padding:20px;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0 4px;font-size:14px}
+.controls label{display:flex;gap:6px;align-items:center}
+.controls select,.controls input[type=number]{font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.controls input[type=number]{width:62px}
+.btn{border:1px solid var(--accent);background:transparent;color:var(--accent);padding:5px 12px;border-radius:999px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.stats{font-size:14px;color:var(--muted);margin:6px 2px 0} .stats b{color:var(--fg)}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:12px;font-size:15px}
+.note h2{font-family:Georgia,serif;font-size:20px;margin:2px 0 6px}
+.note p{margin:6px 0}
+.hint{font-size:13px;color:var(--muted)}
+.meaning{border-left:3px solid var(--accent);padding:4px 10px;margin:8px 0;background:var(--paper);border-radius:0 8px 8px 0}
+.meaning .ev{font-size:13px;color:var(--muted)}
+code{background:var(--paper);padding:0 4px;border-radius:4px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:16px}
+.hidden{display:none!important}
+
+header.top{position:sticky;top:0;z-index:20;background:#1B5E3B;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme: dark){ header.top{background:#123A25} }
+header.top .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.3px;color:#fff;text-decoration:none;font-size:15px;line-height:1.25}
+header.top .brand svg{width:34px;height:34px;flex:none;display:block}
+header.top .brand small{display:block;font-weight:400;opacity:.85;font-size:12px}
+header.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+header.top nav a{border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;border-radius:999px;font:500 14px/1.15 Inter,system-ui,sans-serif;text-decoration:none;text-align:center}
+header.top nav a i{display:block;font-style:normal;font-size:10.5px;opacity:.8;font-weight:400}
+header.top nav a.on{background:#fff;color:#1B5E3B}
+@media (max-width:820px){ header.top{padding:8px 10px;gap:8px} header.top nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  header.top nav::-webkit-scrollbar{display:none} header.top nav a{padding:5px 10px;font-size:13px;flex:none} header.top .brand small{display:none} }
+@media print{ header.top{display:none} }
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href=".././"><svg viewBox="0 0 120 120" role="img" aria-label="Computational Classnotes"><rect width="120" height="120" rx="26" fill="#fa8f2b"/><text x="60" y="78" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="50" letter-spacing="-2.5" fill="#17202b">CCN</text></svg><span>Gaeilge · Léigh agus Scríobh<small>Read and write Irish · Computational Classnotes</small></span></a><nav aria-label="The app"><a href=".././#home">Home<i>Baile</i></a><a href=".././#learn">Learn<i>Foghlaim</i></a><a href=".././#read">Read<i>Léigh</i></a><a href=".././#write">Write<i>Scríobh</i></a><a href=".././#words">Words<i>Focail</i></a><a href=".././#abc">Alphabets<i>Aibítrí</i></a><a href=".././#ask">Seanchaí<i>Ask</i></a><a href=".././#about">About<i>Eolas</i></a><a href="../library.html">Library<i>Leabharlann</i></a></nav></header>
+<main>
+  <h1>Celtic knots in 2D and 3D · Snaidhmeanna Ceilteacha</h1>
+  <p class="lede">Draw a knot on the scribes' grid, see it as a woven cord in three dimensions, and count its strands. The companion of the paper <a href="celtic-knots.html">Celtic knots: the art, the meanings and the mathematics</a>.</p>
+
+  <div class="tabs" role="tablist">
+    <button data-mode="grid" class="on">Designer<i>Dearthóir</i></button>
+    <button data-mode="named">Named knots<i>Snaidhmeanna</i></button>
+    <button data-mode="braid">Plaits and braids<i>Trilseáin</i></button>
+  </div>
+
+  <div class="controls" id="ctlGrid">
+    <label>Pattern <select id="preset"></select></label>
+    <label>Width <input type="number" id="gw" min="1" max="12" value="3"></label>
+    <label>Height <input type="number" id="gh" min="1" max="12" value="2"></label>
+    <button class="btn" id="rand">Random symmetric knot</button>
+    <button class="btn" id="clear">Clear breaks</button>
+    <label><input type="checkbox" id="showGrid" checked> grid</label>
+  </div>
+  <div class="controls hidden" id="ctlNamed">
+    <label>Knot <select id="named"></select></label>
+  </div>
+  <div class="controls hidden" id="ctlBraid">
+    <label>Strands <input type="number" id="bn" min="2" max="8" value="3"></label>
+    <label>Repeats <input type="number" id="bk" min="1" max="12" value="6"></label>
+    <label><input type="checkbox" id="bclosed" checked> closed (the ends joined)</label>
+  </div>
+  <div class="controls">
+    <label><input type="checkbox" id="byStrand" checked> a colour for each strand</label>
+    <label><input type="checkbox" id="spin" checked> turn the 3D model</label>
+  </div>
+
+  <div class="panes">
+    <div class="pane"><h3>2D · the drawing</h3><svg id="svg" class="stage" viewBox="0 0 100 100" aria-label="The knot drawn flat"></svg>
+      <p class="hint" id="hint2d">Tap a point of the grid to cut the crossing there: once for a horizontal break, twice for a vertical one, three times to join it again.</p></div>
+    <div class="pane"><h3>3D · the cord</h3><div id="three"><div class="msg">Loading the 3D view…</div></div>
+      <p class="hint">Drag to turn, pinch or scroll to zoom. Over-crossings rise, under-crossings sink.</p></div>
+  </div>
+  <p class="stats" id="stats"></p>
+  <div class="note" id="about"></div>
+</main>
+<footer>© 2026 Computational Classnotes · CC BY-NC-SA 4.0 · Three.js © 2010–2024 Three.js authors, MIT licence</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/three/OrbitControls.js';
+
+const $ = (s) => document.querySelector(s);
+const fast = (() => { let f = null; try { f = localStorage.getItem('ga-fast'); } catch (e) {}
+  return f === null ? (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820) : f === '1'; })();
+const PALETTE = ['#1B7A4A', '#C8902A', '#B0472F', '#2F6DA8', '#7A4BA0', '#2E9C9A', '#9C6B2E', '#C0457A'];
+const ONE = '#1B7A4A';
+const H = 0.36;           // height of a crossing, in grid units
+const W2D = 0.44;         // ribbon width in 2D
+const R3D = 0.17;         // cord radius in 3D
+
+/* ---------- the grid method (Bain, Cromwell, Mercat; the doubled grid of Antonsen and Taalman, 2021) ----------
+   A design of W x H cells lives on the points (c, r), 0 <= c <= 2W, 0 <= r <= 2H.  The strands run at 45 degrees
+   through the "pivots", the points with c + r odd.  At an inner pivot two strands cross, unless a break is set there:
+   'h' (a horizontal wall: the strands turn back up or down) or 'v' (a vertical wall).  On the border every strand turns. */
+let G = { w: 3, h: 2, breaks: new Map() };
+const key = (c, r) => c + ',' + r;
+const isPivot = (c, r) => (c + r) % 2 === 1;
+const inner = (c, r) => c > 0 && r > 0 && c < 2 * G.w && r < 2 * G.h;
+
+function traceGrid() {
+  const seen = new Set(), comps = [];
+  const edgeKey = (a, b) => a < b ? a + '|' + b : b + '|' + a;
+  for (let c = 0; c <= 2 * G.w; c++) for (let r = 0; r <= 2 * G.h; r++) {
+    if (!isPivot(c, r)) continue;
+    for (const [dx, dy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const c2 = c + dx, r2 = r + dy;
+      if (c2 < 0 || r2 < 0 || c2 > 2 * G.w || r2 > 2 * G.h) continue;
+      if (seen.has(edgeKey(key(c, r), key(c2, r2)))) continue;
+      // walk the loop that uses the edge (c,r) -> (c2,r2)
+      const nodes = []; let x = c, y = r, ddx = dx, ddy = dy, guard = 0;
+      do {
+        const nx = x + ddx, ny = y + ddy;
+        seen.add(edgeKey(key(x, y), key(nx, ny)));
+        x = nx; y = ny;
+        let kind = 'X';
+        if (x === 0 || x === 2 * G.w) { ddx = -ddx; kind = 'B'; }
+        if (y === 0 || y === 2 * G.h) { ddy = -ddy; kind = 'B'; }
+        if (kind === 'X') { const b = G.breaks.get(key(x, y)); if (b === 'h') { ddy = -ddy; kind = 'B'; } else if (b === 'v') { ddx = -ddx; kind = 'B'; } }
+        nodes.push({ x, y, kind, dx: ddx, dy: ddy });
+      } while (!(x === c && y === r && ddx === dx && ddy === dy) && ++guard < 100000);
+      comps.push(nodes);
+    }
+  }
+  return comps;
+}
+// one loop of pivots -> points (x, y, z): quadratic curves from mid-edge to mid-edge with the pivot as control point
+function gridToPoints(nodes, per) {
+  const pts = [], n = nodes.length;
+  for (let i = 0; i < n; i++) {
+    const p = nodes[i], prev = nodes[(i - 1 + n) % n], next = nodes[(i + 1) % n];
+    const a = [(prev.x + p.x) / 2, (prev.y + p.y) / 2], b = [(p.x + next.x) / 2, (p.y + next.y) / 2];
+    let zc = 0;
+    if (p.kind === 'X') {                    // alternate: over when (c even) xor (the strand runs on the / diagonal)
+      const slope = (p.x - prev.x) * (p.y - prev.y) > 0;
+      zc = ((p.x % 2 === 0) !== slope) ? H : -H;
+    }
+    for (let k = 0; k < per; k++) {
+      const t = k / per, u = 1 - t;
+      pts.push([u * u * a[0] + 2 * u * t * p.x + t * t * b[0], u * u * a[1] + 2 * u * t * p.y + t * t * b[1], zc * Math.sin(Math.PI * t)]);
+    }
+  }
+  return pts;
+}
+
+/* ---------- named knots: closed curves, lifted at their crossings ---------- */
+function sampleClosed(f, n) { const pts = []; for (let i = 0; i < n; i++) pts.push(f(2 * Math.PI * i / n)); return pts; }
+function segX(p, q, r, s) {          // crossing of segments pq and rs: [t, u] or null
+  const d = (q[0] - p[0]) * (s[1] - r[1]) - (q[1] - p[1]) * (s[0] - r[0]); if (Math.abs(d) < 1e-12) return null;
+  const t = ((r[0] - p[0]) * (s[1] - r[1]) - (r[1] - p[1]) * (s[0] - r[0])) / d;
+  const u = ((r[0] - p[0]) * (q[1] - p[1]) - (r[1] - p[1]) * (q[0] - p[0])) / d;
+  return (t >= 0 && t < 1 && u >= 0 && u < 1) ? [t, u] : null;
+}
+// curves: closed 2D polylines; over(i, j, k): does curve i pass over curve j at their k-th crossing (in i's order)?
+function lift(curves, over) {
+  const cum = curves.map((c) => { const L = [0]; for (let i = 1; i <= c.length; i++) L.push(L[i - 1] + Math.hypot(c[i % c.length][0] - c[i - 1][0], c[i % c.length][1] - c[i - 1][1])); return L; });
+  const bumps = curves.map(() => []);
+  for (let i = 0; i < curves.length; i++) for (let j = i; j < curves.length; j++) {
+    const A = curves[i], B = curves[j], hits = [];
+    for (let a = 0; a < A.length; a++) for (let b = (i === j ? a + 2 : 0); b < B.length; b++) {
+      if (i === j && (b + 1) % B.length === a) continue;
+      const x = segX(A[a], A[(a + 1) % A.length], B[b], B[(b + 1) % B.length]);
+      if (x) hits.push([cum[i][a] + x[0] * (cum[i][a + 1] - cum[i][a]), cum[j][b] + x[1] * (cum[j][b + 1] - cum[j][b])]);
+    }
+    hits.sort((p, q) => p[0] - q[0]);
+    hits.forEach((h, k) => { const up = over(i, j, k, h); bumps[i].push([h[0], up ? H : -H]); bumps[j].push([h[1], up ? -H : H]); });
+  }
+  return curves.map((c, i) => {
+    const L = cum[i][c.length], s = 0.45;
+    return c.map((p, k) => { let z = 0; for (const [at, hz] of bumps[i]) { let d = Math.abs(cum[i][k] - at); d = Math.min(d, L - d); z += hz * Math.exp(-(d * d) / (2 * s * s)); } return [p[0], p[1], z]; });
+  });
+}
+function superellipse(a, b, n, cx = 0, cy = 0) { return (t) => { const c = Math.cos(t), s = Math.sin(t);
+  return [cx + a * Math.sign(c) * Math.abs(c) ** (2 / n), cy + b * Math.sign(s) * Math.abs(s) ** (2 / n)]; }; }
+
+const NAMED = {
+  triquetra: { label: 'Triquetra (snaidhm na Tríonóide) · the trefoil knot 3₁',
+    curves: () => [sampleClosed((t) => { const s = 1.25; return [s * (Math.sin(t) + 2 * Math.sin(2 * t)), s * (Math.cos(t) - 2 * Math.cos(2 * t)), -H * 1.6 * Math.sin(3 * t)]; }, 360)],
+    z: true,
+    text: `<p>Three pointed loops, the <i>vesica</i> shapes, woven into one unbroken cord. In knot theory it is the <b>trefoil</b>, 3₁, the simplest knot that cannot be untied: three crossings, and no drawing of it has fewer. It is alternating (over, under, over…) and it is the closure of the braid σ₁³ on two strands.</p>
+      <div class="meaning"><b>Meaning.</b> Read since the nineteenth-century Celtic Revival as the Holy Trinity (George Petrie, 1845, is among the first to say so); in neopagan use, a triple goddess or the three realms. <span class="ev">The evidence: the form is common in Insular art from the seventh century (the Book of Kells among others), but no early text says what the artists meant; J. Romilly Allen doubted the Trinity reading in 1905.</span></div>` },
+  solomon: { label: "Solomon's knot · the link L4a1 (two loops)",
+    curves: () => [sampleClosed(superellipse(3.0, 1.1, 4), 360), sampleClosed(superellipse(1.1, 3.0, 4), 360)],
+    over: (i, j, k) => k % 2 === 0,
+    text: `<p>Two closed loops, each passing over and under the other twice. It is not a knot but a <b>link</b> of two components, L4a1 in the tables: four crossings, linking number 2. The loops cannot be pulled apart, yet neither is knotted.</p>
+      <div class="meaning"><b>Meaning.</b> Named after King Solomon in modern usage and read as wisdom, union or the eternal; it is far older than Insular art and found across the Roman world (mosaics), in Africa and in the Near East. <span class="ev">The evidence: wide and ancient use is certain; the meanings are modern and varied.</span></div>` },
+  borromean: { label: 'Three interlaced rings · the Borromean rings L6a4',
+    curves: () => [0, 1, 2].map((k) => sampleClosed((t) => { const a = Math.PI / 2 + 2 * Math.PI * k / 3; return [1.25 * Math.cos(a) + 2.2 * Math.cos(t), 1.25 * Math.sin(a) + 2.2 * Math.sin(t)]; }, 300)),
+    over: (i, j) => j === (i + 1) % 3,
+    text: `<p>Three rings, each over one neighbour and under the other. No two of them are linked, yet the three cannot be separated: cut any one and the other two fall apart. Fisher and Mellor (2004) found this link in a Celtic circular border of size 1½ × 3.</p>
+      <div class="meaning"><b>Meaning.</b> Read as strength in unity, or a trinity. <span class="ev">The evidence: the figure occurs in Insular and Norse ornament and in many other cultures; as with every Celtic knot, the named meanings are modern.</span></div>` },
+  shield: { label: 'A four-fold knot from the grid · the shield-knot family',
+    grid: { w: 5, h: 5, breaks: [['1,4', 'h'], ['6,1', 'v'], ['9,6', 'h'], ['4,9', 'v'], ['2,3', 'h'], ['7,2', 'v'], ['8,7', 'h'], ['3,8', 'v']] },
+    text: `<p>A square design that turns into itself after a quarter turn, built on a 5 × 5 plait with eight breaks, and still a single cord; the Designer shows the same knot and lets you change it. Designs of this kind are sold as "shield knots" or "quaternary knots".</p>
+      <div class="meaning"><b>Meaning.</b> Protection, the four directions or the four seasons, in modern jewellery and craft. <span class="ev">The evidence: four-fold knots are common in the manuscripts and on the stones; the name "shield knot" and its meaning are modern.</span></div>` },
+  trefoil5: { label: 'Cinquefoil · the torus knot 5₁ (for comparison)',
+    curves: () => [sampleClosed((t) => { return [(2.4 + Math.cos(5 * t)) * Math.cos(2 * t) * 0.9, (2.4 + Math.cos(5 * t)) * Math.sin(2 * t) * 0.9, -H * 1.6 * Math.sin(5 * t)]; }, 500)],
+    z: true,
+    text: `<p>Five lobes and five crossings: the torus knot T(2,5), 5₁, the closure of σ₁⁵. Like the trefoil it is a single cord, and the Designer's ring borders give knots of this family.</p>
+      <div class="meaning"><b>Meaning.</b> None of its own; it is here to show how the trefoil's pattern grows. <span class="ev">A mathematical comparison, not a traditional design.</span></div>` },
+};
+
+/* ---------- plaits as braids (Artin, 1925: "Theorie der Zöpfe", the theory of plaits) ----------
+   n strands, the crossings of the columns alternate between the pairs (1,2),(3,4)… and (2,3),(4,5)…; the signs alternate
+   with the pair, so the word is (σ1 σ3 …)(σ2⁻¹ σ4⁻¹ …) repeated: for 3 strands (σ1 σ2⁻¹)^k, the plait of hair. */
+function braid(n, k, closed) {
+  const cols = 2 * k, per = 14, slot = []; for (let s = 0; s < n; s++) slot.push(s);
+  const paths = []; for (let s = 0; s < n; s++) paths.push([]);
+  const at = Array.from({ length: n }, (_, s) => s); // at[strand] = slot
+  const word = [];
+  for (let c = 0; c < cols; c++) {
+    const moves = new Map();
+    for (let i = c % 2; i + 1 < n; i += 2) { moves.set(i, 1); moves.set(i + 1, -1); if (c < 2) word.push((i % 2 === 0 ? 'σ' : 'σ') + sub(i + 1) + (i % 2 === 0 ? '' : '⁻¹')); }
+    for (let s = 0; s < n; s++) {
+      const y0 = at[s], d = moves.get(y0) || 0;
+      const sign = d === 0 ? 0 : (Math.min(y0, y0 + d) % 2 === 0 ? 1 : -1); // + for σ1, σ3…, − for σ2, σ4…
+      const up = d > 0;                     // the strand moving up goes over at a + crossing
+      const z = d === 0 ? 0 : ((sign > 0) === up ? H : -H);
+      for (let q = 0; q < per; q++) { const t = q / per; paths[s].push([c + t, y0 + d * (1 - Math.cos(Math.PI * t)) / 2, z * Math.sin(Math.PI * t)]); }
+      at[s] = y0 + d;
+    }
+  }
+  const perm = at.slice(); // strand s (started in slot s) ends in slot perm[s]
+  let curves;
+  if (!closed) { for (let s = 0; s < n; s++) paths[s].push([cols, at[s], 0]); curves = paths.map((p) => ({ pts: p.map(([x, y, z]) => [x - cols / 2, y - (n - 1) / 2, z]), closed: false })); }
+  else {
+    const R0 = Math.max(cols * 1.3 / (2 * Math.PI), (n - 1) / 2 + 1.6), used = new Set(); curves = [];
+    for (let s = 0; s < n; s++) { if (used.has(s)) continue; let pts = [], t = s;
+      do { used.add(t); pts = pts.concat(paths[t]); t = perm[t]; } while (t !== s);
+      curves.push({ pts: pts.map(([x, y, z]) => { const a = 2 * Math.PI * x / cols, r = R0 + y - (n - 1) / 2; return [r * Math.cos(a), r * Math.sin(a), z]; }), closed: true }); }
+  }
+  const w1 = word.slice(0, Math.ceil((n - 1) / 2)).join(' '), w2 = word.slice(Math.ceil((n - 1) / 2)).join(' ');
+  return { curves, word: n === 2 ? `σ₁ (repeated ${2 * k} times: σ₁${sup(2 * k)})` : `(${w1} · ${w2})${sup(k)}`, comps: curves.length, crossings: k * (n - 1) };
+}
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+function sub(i) { return String(i).split('').map((d) => '₀₁₂₃₄₅₆₇₈₉'[d]).join(''); }
+function sup(i) { return String(i).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''); }
+
+/* ---------- 2D drawing: each strand outlined and filled; then every over-pass drawn again on top ---------- */
+function draw2D(curves, opts = {}) {
+  const svg = $('#svg'); const all = curves.flatMap((c) => c.pts);
+  let x0 = Math.min(...all.map((p) => p[0])), x1 = Math.max(...all.map((p) => p[0])), y0 = Math.min(...all.map((p) => p[1])), y1 = Math.max(...all.map((p) => p[1]));
+  if (opts.box) [x0, y0, x1, y1] = opts.box;
+  const pad = 0.9, size = Math.max(x1 - x0, y1 - y0) + 2 * pad, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  svg.setAttribute('viewBox', `${cx - size / 2} ${-cy - size / 2} ${size} ${size}`);
+  const w = opts.w || W2D, edge = w * 0.22, dark = '#14241B';
+  const P = (p) => `${p[0].toFixed(3)},${(-p[1]).toFixed(3)}`;
+  const pathOf = (pts, closed) => 'M' + pts.map(P).join('L') + (closed ? 'Z' : '');
+  let out = '';
+  if (opts.grid) out += opts.grid;
+  const col = (i) => ($('#byStrand').checked ? PALETTE[i % PALETTE.length] : ONE);
+  curves.forEach((c, i) => {
+    const d = pathOf(c.pts, c.closed);
+    out += `<path d="${d}" fill="none" stroke="${dark}" stroke-width="${w + 2 * edge}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    out += `<path d="${d}" fill="none" stroke="${col(i)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  });
+  curves.forEach((c, i) => {           // the over-passes: the runs where the cord is above the plane
+    const n = c.pts.length, runs = []; let start = -1;
+    const up = (k) => c.pts[((k % n) + n) % n][2] > 0.02;
+    let k0 = 0; if (c.closed) { while (k0 < n && up(k0)) k0++; if (k0 === n) k0 = 0; }
+    for (let s = 0; s <= n; s++) { const k = k0 + s; const u = s < n && up(k);
+      if (u && start < 0) start = k; if (!u && start >= 0) { runs.push([start - 1, k]); start = -1; } }
+    const piece = (a, b) => { const pts = []; for (let k = a; k <= b; k++) pts.push(c.pts[((k % n) + n) % n]); return pathOf(pts, false); };
+    runs.forEach(([a, b]) => {        // the fill runs two points further than the edge, so no seam shows where the pass ends
+      const ea = c.closed ? a - 2 : Math.max(0, a - 2), eb = c.closed ? b + 2 : Math.min(n - 1, b + 2);
+      out += `<path d="${piece(a, b)}" fill="none" stroke="${dark}" stroke-width="${w + 2 * edge}" stroke-linejoin="round" stroke-linecap="butt"/>`;
+      out += `<path d="${piece(ea, eb)}" fill="none" stroke="${col(i)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="butt"/>`; });
+  });
+  if (opts.overlay) out += opts.overlay;
+  svg.innerHTML = out;
+}
+
+/* ---------- 3D: a tube along each strand ---------- */
+let renderer, scene, camera, controls, group, threeOK = true;
+function init3D() {
+  const box = $('#three');
+  try { renderer = new THREE.WebGLRenderer({ antialias: !fast, preserveDrawingBuffer: true }); }
+  catch (e) { threeOK = false; box.querySelector('.msg').textContent = 'This device or browser cannot show 3D (WebGL). The 2D drawing shows the same knot.'; return; }
+  renderer.setPixelRatio(fast ? 1 : Math.min(devicePixelRatio, 2));
+  box.innerHTML = ''; box.appendChild(renderer.domElement);
+  scene = new THREE.Scene(); scene.background = new THREE.Color('#0f1a14');
+  camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500);
+  scene.add(new THREE.HemisphereLight('#fff7e6', '#1b2b22', 1.4));
+  const sun = new THREE.DirectionalLight('#ffffff', 2.0); sun.position.set(4, 6, 10); scene.add(sun);
+  const rim = new THREE.DirectionalLight('#9fd4b4', 0.8); rim.position.set(-6, -4, -5); scene.add(rim);
+  controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.autoRotateSpeed = 1.2;
+  const resize = () => { const r = box.getBoundingClientRect(); renderer.setSize(r.width, r.width, false); camera.aspect = 1; camera.updateProjectionMatrix(); };
+  new ResizeObserver(resize).observe(box); resize();
+  const loop = () => { controls.autoRotate = $('#spin').checked; controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); };
+  loop();
+}
+function draw3D(curves) {
+  if (!threeOK || !scene) return;
+  if (group) { scene.remove(group); group.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+  group = new THREE.Group();
+  const all = curves.flatMap((c) => c.pts);
+  const cx = (Math.min(...all.map((p) => p[0])) + Math.max(...all.map((p) => p[0]))) / 2, cy = (Math.min(...all.map((p) => p[1])) + Math.max(...all.map((p) => p[1]))) / 2;
+  let rad = 0;
+  curves.forEach((c, i) => {
+    const step = Math.max(1, Math.floor(c.pts.length / (fast ? 300 : 900)));
+    const v = c.pts.filter((_, k) => k % step === 0).map((p) => new THREE.Vector3(p[0] - cx, p[1] - cy, p[2]));
+    v.forEach((p) => { rad = Math.max(rad, Math.hypot(p.x, p.y)); });
+    const curve = new THREE.CatmullRomCurve3(v, c.closed, 'centripetal');
+    const geo = new THREE.TubeGeometry(curve, Math.min(v.length * 3, fast ? 600 : 2400), R3D, fast ? 8 : 16, c.closed);
+    const color = $('#byStrand').checked ? PALETTE[i % PALETTE.length] : ONE;
+    group.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.15 })));
+  });
+  scene.add(group);
+  camera.position.set(0, -rad * 1.4, rad * 2.6); controls.target.set(0, 0, 0); controls.update();
+}
+
+/* ---------- the three modes ---------- */
+let mode = 'grid';
+const PRESETS = {
+  'Plait 3 × 2 (one strand)': { w: 3, h: 2, b: [] },
+  'Plait 4 × 2 (two strands)': { w: 4, h: 2, b: [] },
+  'Plait 3 × 3 (three strands)': { w: 3, h: 3, b: [] },
+  'Plait 5 × 3 (one strand)': { w: 5, h: 3, b: [] },
+  'Border 8 × 1 (one strand)': { w: 8, h: 1, b: [] },
+  'Pinwheel 3 × 3 (one strand)': { w: 3, h: 3, b: [['2,1', 'h'], ['5,2', 'v'], ['4,5', 'h'], ['1,4', 'v']] },
+  'Rosette 5 × 5 (one strand)': { w: 5, h: 5, b: [['2,3', 'v'], ['7,2', 'h'], ['8,7', 'v'], ['3,8', 'h'], ['2,5', 'h'], ['5,2', 'v'], ['8,5', 'h'], ['5,8', 'v'], ['3,4', 'v'], ['6,3', 'h'], ['7,6', 'v'], ['4,7', 'h']] },
+  'Four-fold 5 × 5 (one strand)': { w: 5, h: 5, b: [['1,4', 'h'], ['6,1', 'v'], ['9,6', 'h'], ['4,9', 'v'], ['2,3', 'h'], ['7,2', 'v'], ['8,7', 'h'], ['3,8', 'v']] },
+  'Cross 5 × 5 (one strand)': { w: 5, h: 5, b: [['1,2', 'v'], ['8,1', 'h'], ['9,8', 'v'], ['2,9', 'h'], ['1,4', 'h'], ['6,1', 'v'], ['9,6', 'h'], ['4,9', 'v'], ['4,1', 'h'], ['9,4', 'v'], ['6,9', 'h'], ['1,6', 'v'], ['4,5', 'h'], ['5,4', 'v'], ['6,5', 'h'], ['5,6', 'v']] },
+  'Your own (tap the grid)': null,
+};
+function setGrid(p) { G = { w: p.w, h: p.h, breaks: new Map(p.b) }; $('#gw').value = p.w; $('#gh').value = p.h; }
+function gridOverlay() {
+  if (!$('#showGrid').checked) return '';
+  let s = '';
+  for (let c = 0; c <= 2 * G.w; c++) for (let r = 0; r <= 2 * G.h; r++) if (isPivot(c, r) && inner(c, r)) {
+    const b = G.breaks.get(key(c, r));
+    if (b === 'h') s += `<line x1="${c - 0.6}" y1="${-r}" x2="${c + 0.6}" y2="${-r}" stroke="#B0472F" stroke-width="0.09" stroke-linecap="round"/>`;
+    else if (b === 'v') s += `<line x1="${c}" y1="${-r - 0.6}" x2="${c}" y2="${-r + 0.6}" stroke="#B0472F" stroke-width="0.09" stroke-linecap="round"/>`;
+  }
+  return s;
+}
+function gridDots() {
+  if (!$('#showGrid').checked) return '';
+  let s = `<rect x="0" y="${-2 * G.h}" width="${2 * G.w}" height="${2 * G.h}" fill="none" stroke="#B9AF97" stroke-width="0.04" stroke-dasharray="0.15 0.15"/>`;
+  for (let c = 0; c <= 2 * G.w; c++) for (let r = 0; r <= 2 * G.h; r++) if (isPivot(c, r) && inner(c, r)) s += `<circle cx="${c}" cy="${-r}" r="0.07" fill="#B9AF97"/>`;
+  return s;
+}
+function renderGrid() {
+  const comps = traceGrid();
+  const curves = comps.map((n) => ({ pts: gridToPoints(n, fast ? 10 : 16), closed: true }));
+  const crossings = (() => { let k = 0; for (let c = 1; c < 2 * G.w; c++) for (let r = 1; r < 2 * G.h; r++) if (isPivot(c, r) && !G.breaks.has(key(c, r))) k++; return k; })();
+  draw2D(curves, { box: [0, 0, 2 * G.w, 2 * G.h], grid: gridDots(), overlay: gridOverlay() });
+  draw3D(curves);
+  const g = (a, b) => b ? g(b, a % b) : a;
+  const plain = G.breaks.size === 0;
+  $('#stats').innerHTML = `Grid <b>${G.w} × ${G.h}</b> · crossings <b>${crossings}</b> · breaks <b>${G.breaks.size}</b> · strands (components) <b>${curves.length}</b>`
+    + (curves.length === 1 ? ' · a single cord: a <b>knot</b>' : ' · several cords: a <b>link</b>')
+    + ' · alternating: <b>yes</b>'
+    + (plain ? ` · for a plain plait the strands number gcd(${G.w}, ${G.h}) = <b>${g(G.w, G.h)}</b> (Fisher and Mellor, 2004)` : '');
+  $('#about').innerHTML = `<h2>How the designer works</h2>
+    <p>This is the grid method of the scribes, as George Bain (1951) recovered it and Peter Cromwell (1993) and Christian Mercat described it mathematically. A plain <b>plait</b> of ${G.w} × ${G.h} cells is woven on the diagonals of a doubled grid; the cords bounce off the border. Each <b>break</b> (a red bar) cuts one crossing and joins the four ends again the other way, and that is how every knot of the manuscripts is made from a plait.</p>
+    <p>Two facts hold for every design here. It is <b>alternating</b>: along each cord the crossings go over, under, over, under. And conversely, Gross and Tucker (2011) proved that every alternating knot or link can be drawn as a Celtic design of this kind. The colours show the <b>components</b>: a design drawn with one colour is a single knot; with several, a link.</p>`;
+}
+function renderNamed() {
+  const N = NAMED[$('#named').value];
+  if (N.grid) { setGrid({ w: N.grid.w, h: N.grid.h, b: N.grid.breaks }); renderGrid(); $('#about').innerHTML = `<h2>${N.label}</h2>${N.text}`; $('#stats').innerHTML += ''; return; }
+  let curves;
+  if (N.z) curves = N.curves().map((pts) => ({ pts, closed: true }));
+  else curves = lift(N.curves(), N.over).map((pts) => ({ pts, closed: true }));
+  draw2D(curves, { w: 0.5 }); draw3D(curves);
+  $('#stats').innerHTML = `Strands (components) <b>${curves.length}</b> · ${curves.length === 1 ? 'a knot' : 'a link'}`;
+  $('#about').innerHTML = `<h2>${N.label}</h2>${N.text}`;
+}
+function renderBraid() {
+  const n = Math.max(2, Math.min(8, +$('#bn').value || 3)), k = Math.max(1, Math.min(12, +$('#bk').value || 6)), closed = $('#bclosed').checked;
+  const B = braid(n, k, closed);
+  draw2D(B.curves, { w: 0.42 }); draw3D(B.curves);
+  $('#stats').innerHTML = `Braid word <b>${B.word}</b> · ${n} strands · crossings <b>${B.crossings}</b>` + (closed ? ` · closed: <b>${B.comps}</b> component${B.comps > 1 ? 's' : ''} (gcd(${n}, ${k}) = ${gcd(n, k)}), ${B.comps === 1 ? 'a knot' : 'a link'}; the weaving ${B.comps === 1 ? 'knot' : 'link'} W(${n}, ${k})` : ' · open: a braid');
+  $('#about').innerHTML = `<h2>Plaits are braids</h2>
+    <p>A plaited border of ${n} cords is a <b>braid</b>: ${n} strands running side by side, crossing their neighbours in turn. Emil Artin founded the theory in 1925 under the name <i>Theorie der Zöpfe</i>, "the theory of plaits". Each crossing is a generator σ<sub>i</sub> (strand i over strand i+1) or its inverse σ<sub>i</sub>⁻¹, and the border is a word in them. For three strands the word is (σ₁ σ₂⁻¹)<sup>k</sup>, the plait of hair.</p>
+    <p>Joining the top of a braid to its bottom gives its <b>closure</b>, a knot or link; by Alexander's theorem (1923) every knot and link arises so. The closures of these alternating plaits are the <b>weaving knots</b> W(p, q) of Champanerkar, Kofman and Purcell (2016), whose hyperbolic volume grows like that of the infinite square weave. Count the components: they are the cycles of the permutation that the braid makes of its strands, and since the shadow is that of the torus link T(${n}, ${k}) there are gcd(${n}, ${k}) of them.</p>`;
+}
+function render() { if (mode === 'grid') renderGrid(); else if (mode === 'named') renderNamed(); else renderBraid(); }
+
+// controls
+const sel = $('#preset'); Object.keys(PRESETS).forEach((k) => sel.add(new Option(k, k)));
+const nsel = $('#named'); Object.entries(NAMED).forEach(([k, v]) => nsel.add(new Option(v.label, k)));
+sel.onchange = () => { const p = PRESETS[sel.value]; if (p) setGrid(p); render(); };
+$('#gw').onchange = $('#gh').onchange = () => { G.w = Math.max(1, Math.min(12, +$('#gw').value || 3)); G.h = Math.max(1, Math.min(12, +$('#gh').value || 2));
+  for (const k of [...G.breaks.keys()]) { const [c, r] = k.split(',').map(Number); if (!inner(c, r)) G.breaks.delete(k); } sel.value = 'Your own (tap the grid)'; render(); };
+$('#clear').onclick = () => { G.breaks.clear(); sel.value = 'Your own (tap the grid)'; render(); };
+$('#rand').onclick = () => { randomSymmetric(); sel.value = 'Your own (tap the grid)'; render(); };
+$('#showGrid').onchange = render; $('#byStrand').onchange = render; nsel.onchange = render;
+$('#bn').onchange = $('#bk').onchange = $('#bclosed').onchange = render;
+document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b)); mode = b.dataset.mode;
+  $('#ctlGrid').classList.toggle('hidden', mode !== 'grid'); $('#ctlNamed').classList.toggle('hidden', mode !== 'named'); $('#ctlBraid').classList.toggle('hidden', mode !== 'braid');
+  $('#hint2d').classList.toggle('hidden', mode !== 'grid'); history.replaceState(null, '', '#' + mode); render(); });
+$('#svg').addEventListener('click', (e) => {
+  if (mode !== 'grid') return;
+  const svg = $('#svg'), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse()); const c = Math.round(p.x), r = Math.round(-p.y);
+  if (!isPivot(c, r) || !inner(c, r) || Math.hypot(p.x - c, -p.y - r) > 0.5) return;
+  const k = key(c, r), b = G.breaks.get(k); if (!b) G.breaks.set(k, 'h'); else if (b === 'h') G.breaks.set(k, 'v'); else G.breaks.delete(k);
+  sel.value = 'Your own (tap the grid)'; render();
+});
+// a random design, symmetric about both axes, kept only when it is one cord
+function randomSymmetric() {
+  for (let tries = 0; tries < 400; tries++) {
+    G.breaks = new Map();
+    for (let c = 1; c <= G.w; c++) for (let r = 1; r <= G.h; r++) if (isPivot(c, r) && inner(c, r) && Math.random() < 0.3) {
+      const t = Math.random() < 0.5 ? 'h' : 'v';
+      for (const [cc, rr] of [[c, r], [2 * G.w - c, r], [c, 2 * G.h - r], [2 * G.w - c, 2 * G.h - r]]) if (isPivot(cc, rr) && inner(cc, rr)) G.breaks.set(key(cc, rr), t);
+    }
+    if (traceGrid().length === 1 && G.breaks.size > 0) return;
+  }
+}
+
+// for the paper's figures and for links: #grid, #named=solomon, #braid
+window.CK = { setGrid, render, NAMED, lift, segX, setMode: (m) => document.querySelector(`.tabs button[data-mode="${m}"]`).click() };
+init3D();
+setGrid(PRESETS['Plait 3 × 2 (one strand)']);
+const h = location.hash.slice(1).split('=');
+if (h[0] === 'named' && h[1] && NAMED[h[1]]) nsel.value = h[1];
+if (['grid', 'named', 'braid'].includes(h[0])) window.CK.setMode(h[0]); else render();
+</script>
+</body>
+</html>
