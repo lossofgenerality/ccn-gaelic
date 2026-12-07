@@ -2,7 +2,7 @@
 
 # Gaeilge · Léigh agus Scríobh — read and write Irish
 
-*Updated 6 December 2026, 22:11 UTC.*
+*Updated 7 December 2026, 00:49 UTC.*
 
 1. **How it is delivered.** One installable web app, on GitHub Pages at one fixed address: **https://lossofgenerality.github.io/ccn-gaelic/**. It installs on computers, phones and tablets with its own icon, works offline (all but the Seanchaí), has an **Update** button that fetches the newest release at any time, and a **Fast** mode for phones (on by default there). How to install it on each device: [`docs/mobile.md`](docs/mobile.md). The decision behind this is CCN's for every app (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`).
 
@@ -31,7 +31,7 @@
    5.1. Once, signed in to ccn, in a new notebook closed without saving: `CloudPut["<pass key, 20+ characters>", "Gaeilge/passkey", Permissions -> "Private"]` and `CloudPut["<the chat key>", "Gaeilge/apikey", Permissions -> "Private"]`.
    5.2. Open `kernel/ff_gaeilgekernel.nb` fresh, evaluate its one cell, quit.
    5.3. Check: `curl -s -X POST https://www.wolframcloud.com/obj/ccn/GaeilgeKernel -d mode=ping`.
-   5.4. **Chat is open to readers without a key** (`openChat = True`), as Han Kitab's Ask: answers capped at 1,500 tokens, 12 messages and 60,000 characters; the Seanchaí's instructions, the model and the limits are fixed in the kernel and cannot be changed by the page. With `openChat = False` the page asks for the CCN Key (spaces and every kind of quote mark dropped).
+   5.4. **The keys follow the standard CCN Cloud kernel setup** (owner, 7 December 2026: "use the standard Wolfram kernel style for the keys"): `ping` needs no key; every other call, the Seanchaí's chat included, needs the **CCN Key** (the pass key in `Gaeilge/passkey`), typed in the app under **Connect** and remembered on the device only if the reader ticks the box. Page and kernel drop every space and every kind of quote mark from the key. The Seanchaí's instructions, the model and the limits (1,500 tokens, 12 messages, 60,000 characters) are fixed in the kernel.
 
 6. **Pronunciation.** Phone and computer voices rarely speak Irish well, so the app does not read aloud with them; it links to teanglann.ie (native speakers, single words) and abair.ie (Trinity College Dublin, whole sentences). Speech through the ABAIR API is planned once access is granted.
 

@@ -1,18 +1,17 @@
 (*1*)
-(* id: 7c1e5a2b-3f4d-4e8a-9b61-2d0c8f5e9a17 · ff_gaeilgekernel · cell 1 of 1 · updated 2026-12-06 22:11 UTC *)
+(* id: 7c1e5a2b-3f4d-4e8a-9b61-2d0c8f5e9a17 · ff_gaeilgekernel · cell 1 of 1 · updated 2026-12-07 00:55 UTC *)
 (* GaeilgeKernel: the CCN Cloud kernel of Gaeilge · Léigh agus Scríobh (GitHub ccn-gaelic), the Seanchaí's voice.
    © 2026 Computational Classnotes · CC BY-NC-SA 4.0
    By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory
 
    What it does
-     mode "ping"  needs no key; says which deployment is live, whether both key objects can be read
-                  (true or false only), and whether chat is open to readers.
+     mode "ping"  needs no key; says which deployment is live and whether both key objects can be read
+                  (true or false only).
      mode "chat"  passes the reader's conversation (messages only) to the chat service with the key read from
                   chatKeyObject, under the Seanchaí's own instructions (persona, below): the page cannot change them,
-                  the model or the limits. Reply as text_b64. The key is never returned.
-                  openChat = True: open to every reader without a key, as Han Kitab's Ask (HanKitabKernel v002),
-                  capped at maxTokens, maxMessages and maxChars. openChat = False: the CCN Key is needed.
-     Text goes both ways as base64 of UTF-8.
+                  the model or the limits (maxTokens, maxMessages, maxChars). Reply as text_b64. The key is never returned.
+     Every call but ping needs "key", the CCN Key (the pass key), as in every CCN Cloud kernel
+     (common/ccn-cloud-kernels.md). Text goes both ways as base64 of UTF-8.
 
    Deploying (the owner; nothing here writes to the Cloud until you evaluate it). A public page calls it, so it
    lives in the ccn account (common/cloud-accounts.md): sign in to ccn (mode = ccn), then
@@ -23,7 +22,7 @@
      3. Check: curl -s -X POST https://www.wolframcloud.com/obj/ccn/GaeilgeKernel -d mode=ping
      Then sign back in to ccn2. *)
 With[{chatKeyObject = "Gaeilge/apikey", passKeyObject = "Gaeilge/passkey",
-  version = "GaeilgeKernel 2026-12-06 22:11", openChat = True,
+  version = "GaeilgeKernel 2026-12-07 00:55",
   model = "claude-sonnet-5-5", maxTokens = 1500, maxMessages = 12, maxChars = 60000,
   quoteMarks = Characters[FromCharacterCode[{34, 39, 96, 8216, 8217, 8218, 8219, 8220, 8221, 8222, 8223, 8242, 8243, 171, 187, 8249, 8250, 65282, 65287}]],
   persona = StringJoin[
@@ -89,9 +88,7 @@ With[{chatKeyObject = "Gaeilge/apikey", passKeyObject = "Gaeilge/passkey",
      chatKey = keyOf[chatKeyObject]; passKey = clean[keyOf[passKeyObject]]; sent = clean[#key];
      Which[
       #mode === "ping",
-       <|"kernel" -> version, "apikey_found" -> chatKey =!= "", "passkey_found" -> passKey =!= "", "open_chat" -> openChat|>,
-      #mode === "chat" && openChat,
-       If[chatKey === "", <|"error" -> "no chat key stored", "status" -> 503|>, chatCall[fromB64[#["payload_b64"]], chatKey]],
+       <|"kernel" -> version, "apikey_found" -> chatKey =!= "", "passkey_found" -> passKey =!= ""|>,
       StringLength[passKey] < 20,
        Failure["NoPassKey", <|"Message" -> "No pass key of at least 20 characters is stored in " <> passKeyObject <> "."|>],
       sent =!= passKey,
