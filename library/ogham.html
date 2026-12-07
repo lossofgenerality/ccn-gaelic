@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- © 2026 Computational Classnotes · CC BY-NC-SA 4.0 · built from ogham.md by tools/make_paper.py: edit the .md, not this file. -->
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ogham: the stick writing of the Irish</title><style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+body { margin: 0; background: #fff; color: #17202B; font: 10.4pt/1.5 "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 18px; }
+h1 { font: 700 21pt/1.2 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; margin: 14px 0 8px; }
+h2 { font: 700 13.5pt/1.3 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; margin: 22px 0 6px;
+     padding-bottom: 3px; border-bottom: 2px solid #1B5E3B; break-after: avoid; }
+p { margin: 6px 0; text-align: justify; hyphens: auto; }
+img.ph { height: 1em; vertical-align: -0.15em; margin: 0 2px; }
+p.key { font-size: 9pt; color: #3b4450; background: #E3F5F4; border-radius: 6px; padding: 5px 9px; }
+figure { margin: 12px 0; break-inside: avoid; }
+figure > img { width: 100%; border: 1px solid #e4dccb; }
+figcaption { font-size: 9pt; color: #3b4450; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 6px 0 10px; break-inside: avoid; }
+th, td { border-bottom: 1px solid #d9d2c3; padding: 3px 6px; text-align: left; }
+th { background: #f6f1e6; }
+code { font-size: 9pt; background: #f6f1e6; padding: 0 3px; border-radius: 3px; }
+ol { margin: 4px 0 6px; padding-left: 26px; } li { margin: 2px 0; }
+a { color: #1B5E3B; }
+sup { font-size: 0.68em; line-height: 0; }
+sup a { text-decoration: none; font-weight: 600; }
+blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #1B5E3B; background: #F3F1E8; font-size: 9.6pt; }
+hr { border: 0; border-top: 1px solid #d9d2c3; margin: 18px 0 6px; }
+
+header.top{position:sticky;top:0;z-index:20;background:#1B5E3B;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme: dark){ header.top{background:#123A25} }
+header.top .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.3px;color:#fff;text-decoration:none;font-size:15px;line-height:1.25}
+header.top .brand svg{width:34px;height:34px;flex:none;display:block}
+header.top .brand small{display:block;font-weight:400;opacity:.85;font-size:12px}
+header.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+header.top nav a{border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;border-radius:999px;font:500 14px/1.15 Inter,system-ui,sans-serif;text-decoration:none;text-align:center}
+header.top nav a i{display:block;font-style:normal;font-size:10.5px;opacity:.8;font-weight:400}
+header.top nav a.on{background:#fff;color:#1B5E3B}
+@media (max-width:820px){ header.top{padding:8px 10px;gap:8px} header.top nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  header.top nav::-webkit-scrollbar{display:none} header.top nav a{padding:5px 10px;font-size:13px;flex:none} header.top .brand small{display:none} }
+@media print{ header.top{display:none} }
+</style></head><body><header class="top"><a class="brand" href=".././"><svg viewBox="0 0 120 120" role="img" aria-label="Computational Classnotes"><rect width="120" height="120" rx="26" fill="#fa8f2b"/><text x="60" y="78" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="50" letter-spacing="-2.5" fill="#17202b">CCN</text></svg><span>Gaeilge · Léigh agus Scríobh<small>Read and write Irish · Computational Classnotes</small></span></a><nav aria-label="The app"><a href=".././#home">Home<i>Baile</i></a><a href=".././#learn">Learn<i>Foghlaim</i></a><a href=".././#read">Read<i>Léigh</i></a><a href=".././#write">Write<i>Scríobh</i></a><a href=".././#words">Words<i>Focail</i></a><a href=".././#abc">Alphabets<i>Aibítrí</i></a><a href=".././#ask">Seanchaí<i>Ask</i></a><a href=".././#about">About<i>Eolas</i></a><a href="../library.html">Library<i>Leabharlann</i></a></nav></header><main>
+<p><img src="../brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="180"></p>
+<h1>Ogham: the stick writing of the Irish</h1>
+<p><strong>Dara O Shayda</strong><br />
+<strong>Hikari Noor Hoshino (星野ヌール)</strong><br />
+<strong>AI System Programming Laboratory, Computational Classnotes</strong></p>
+<p><em>A study of the oldest writing of the Irish language, the stones that carry it and the scholarship that reads them, with a guide to the corpora, archives, books and papers · companion to the Ogham lesson and the Alphabets tab of Gaeilge · Léigh agus Scríobh · updated 7 December 2026 · © 2026 Computational Classnotes · CC BY-NC-SA 4.0</em></p>
+<h2>1. What ogham is</h2>
+<p><strong>1.1.</strong> Ogham (Irish <em>ogham</em>, Old Irish <em>ogam</em>) is an alphabet of strokes and notches cut along a line, the <em>druim</em> (“ridge”), which on a standing stone is its edge. It is read upwards, from the bottom of the stone. It was devised for Irish, and it records the oldest stage of the language we can read, called Primitive Irish, from about the late fourth or early fifth century to the seventh.</p>
+<p><strong>1.2.</strong> It is the “stick writing” of popular memory because the letters are groups of one to five strokes, like tally marks, and because the medieval scholars who wrote about it imagined it cut on wands of wood. No such wands survive; what survives is stone, and later, ink.</p>
+<p><strong>1.3.</strong> Two phases are distinguished. <em>Orthodox</em> ogham is the stone inscriptions of the fifth to seventh centuries. <em>Scholastic</em> ogham is the learned use that followed from about the eighth century: in manuscripts, in grammatical tracts, as ciphers, as scribes’ signatures, and on later stones and objects, down to the present day.</p>
+<h2>2. The alphabet</h2>
+<p><strong>2.1. The four <em>aicmí</em> (groups, singular <em>aicme</em>).</strong> Twenty letters in four groups of five, named after the first letter of each:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Aicme</th>
+<th>Strokes</th>
+<th>Letters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>Aicme beithe</em></td>
+<td>to the right of the edge</td>
+<td>B L F (V) S N</td>
+</tr>
+<tr class="even">
+<td><em>Aicme húatha</em></td>
+<td>to the left of the edge</td>
+<td>H D T C Q</td>
+</tr>
+<tr class="odd">
+<td><em>Aicme muine</em></td>
+<td>across the edge, slanting</td>
+<td>M G NG Z R</td>
+</tr>
+<tr class="even">
+<td><em>Aicme ailme</em></td>
+<td>notches on the edge (vowels)</td>
+<td>A O U E I</td>
+</tr>
+</tbody>
+</table>
+<p>On a stone, “right” and “left” are the two faces meeting at the edge. In manuscripts and on screen the edge is drawn as a line.</p>
+<p><strong>2.2. The letter names.</strong> Each letter has a name beginning with its sound: <em>beith</em>, <em>luis</em>, <em>fern</em>, <em>sail</em>, <em>nin</em>; <em>úath</em>, <em>dair</em>, <em>tinne</em>, <em>coll</em>, <em>cert</em>; <em>muin</em>, <em>gort</em>, <em>gétal</em>, <em>straif</em>, <em>ruis</em>; <em>ailm</em>, <em>onn</em>, <em>úr</em>, <em>edad</em>, <em>idad</em>. Several are trees (<em>beith</em> birch, <em>fern</em> alder, <em>sail</em> willow, <em>dair</em> oak, <em>coll</em> hazel), which gave rise to the name “tree alphabet”. Damian McManus showed that this is a later scholastic idea: many names are not trees at all (<em>muin</em>, <em>gort</em> “field”, <em>ruis</em>, <em>úath</em> “fear”), and the medieval <em>Bríatharogam</em>, the “word-ogams”, give each letter riddling kennings that have nothing to do with trees.</p>
+<p><strong>2.3. The <em>forfeda</em> (extra letters).</strong> Five further signs, later given the values EA, OI, UI, IA and AE, were added in the scholastic period for sounds that had become important in Old Irish. They almost never occur on the orthodox stones.</p>
+<p><strong>2.4. What ogham cannot show.</strong> It has no way to mark lenition, palatalisation or the initial mutations, the features that make later Irish spelling look so different from its sound. The stones therefore show the language before those changes were written, with its old endings still on the words.</p>
+<p><strong>2.5. Ogham on a computer.</strong> Ogham has its own Unicode block, U+1680 to U+169F (Unicode 3.0, 1999), with the space mark, the twenty letters, the five forfeda, and the opening and closing feather marks ᚛ ᚜. The app’s Alphabets tab uses it.</p>
+<h2>3. Where it came from</h2>
+<p><strong>3.1.</strong> No one knows for certain. The structure of the alphabet, with its vowels set apart and its consonants grouped, follows the way Latin grammarians described the letters, and most scholars now think one person, or a small learned circle, devised it in the fourth century in contact with Roman Britain and its Latin writing. Older theories derived it from runes, from Greek, or from a secret hand-signal or tally system; none has the support of the Latin-grammar explanation.</p>
+<p><strong>3.2.</strong> The medieval Irish had their own story: the <em>Auraicept na nÉces</em> (“the scholars’ primer”) says ogham was invented by Ogma, a hero of the Túatha Dé Danann, as a speech “for the learned only”.</p>
+<h2>4. The stones</h2>
+<p><strong>4.1. How many, and where.</strong> About 400 orthodox inscriptions are known. Ireland has about 330, and County Kerry alone about 130, Cork 84 and Waterford 48. Wales has about 40 (Pembrokeshire 16), often with a Latin text beside the ogham; Cornwall and Devon about 7; the Isle of Man 5; Scotland a few in the Irish manner and about 30 Pictish inscriptions in a related scholastic use. The spread follows Irish settlement in western Britain.</p>
+<p><strong>4.2. What they say.</strong> Almost every orthodox inscription is a name in the genitive case, “of X”, and most give a lineage: X MAQI Y, “of X son of Y”. Other formula words are AVI (“grandson, descendant”), MUCOI (“of the kindred of”), ANM (“name”, on late stones) and KOI (“here”, on early ones). They were memorials, or markers of land and inheritance, and some stood near boundaries.</p>
+<p><strong>4.3. Pagan or Christian?</strong> Macalister and MacNeill read the stones as pagan monuments defaced by Christians; McManus argued that the damage is wear and later reuse as building stone. Many stones stand at church sites and some carry crosses; the question remains open, and the answer may be “both”.</p>
+<p><strong>4.4. Where to see them.</strong> The largest group on open display in Ireland is the Stone Corridor at University College Cork: some 26 stones, all but one from County Cork, from the fifth to seventh centuries (ucc.ie/en/heritage/places-and-spaces/ogham-stones-ucc/). Others are in the National Museum of Ireland, and many stand in the field in Kerry, Cork and Waterford, among them the Dunloe stones in Kerry.</p>
+<h2>5. Ogham in the manuscripts</h2>
+<p><strong>5.1.</strong> The Royal Irish Academy’s library holds the key manuscripts (ria.ie, blog “Ogam script in the RIA Library collections”, 2022, images from Irish Script on Screen): 5.1.1. The <strong>Stowe Missal</strong> (RIA MS D ii 3, early ninth century), with a scribe’s name in ogham. 5.1.2. The <strong>Book of Ballymote</strong> (RIA MS 23 P 12, fourteenth century), whose <em>In Lebor Ogaim</em> (“The Book of Ogham”) gives more than a hundred ogham alphabets and ciphers, followed by the <em>Auraicept na nÉces</em>. 5.1.3. Later manuscripts down to the nineteenth century: a medical text partly in ogham (MS 24 B 3), scribes’ signatures in three kinds of ogham by Mícheál Óg Ó Longáin (MS 23 C 18), the Pater Noster and Ave Maria in ogham (MS 23 K 34), and John Windele’s notebook of alphabets and sketches of stones (MS 24 M 35).</p>
+<p><strong>5.2.</strong> Ogham as a cipher lived on into the nineteenth century: Deborah Hayden and David Stifter describe a notebook of healing charms written almost wholly in ogham, “The Minchin Manuscript” (National Library of Scotland, Adv. MS 50.3.11), in <em>Proceedings of the Royal Irish Academy</em> (2025).</p>
+<h2>6. Corpora and digital projects</h2>
+<p><strong>6.1. <em>Corpus Inscriptionum Insularum Celticarum</em> (CIIC),</strong> R. A. S. Macalister, vol. I (Dublin: Stationery Office for the Irish Manuscripts Commission, 1945), vol. II (1949). The standard numbered corpus (CIIC 1–507), still cited by its numbers. Reprinted by Four Courts Press (1996, with a new introduction by Damian McManus, ISBN 1-85182-242-9); the Irish Manuscripts Commission offers volume I as a digital PDF on its site (irishmanuscripts.ie).</p>
+<p><strong>6.2. Ogham in 3D,</strong> School of Celtic Studies, Dublin Institute for Advanced Studies, with the Discovery Programme (ogham.celt.dias.ie; launched May 2013). Laser scans and photogrammetry of the stones, with readings encoded in EpiDoc XML, viewable in 3D, licensed CC BY-NC-SA 3.0 Ireland. Described by Nora White, “Ogham in 3D: digitizing a unique aspect of Ireland’s cultural heritage”, <em>Breac</em> (University of Notre Dame, 2015). A new edition (Forsyth, Kasten, Stifter, White, Guariento, Hayden, O’Connor) was published online in September 2025.</p>
+<p><strong>6.3. OG(H)AM: “Harnessing digital technologies to transform understanding of ogham writing, from the 4th century to the 21st”,</strong> University of Glasgow and Maynooth University, funded by the AHRC and the Irish Research Council (2021–), led by Prof. Katherine Forsyth and Prof. David Stifter, with the national museums of Ireland, Scotland and Wales, the British Museum and others. Its aim is a database of all some 640 ogham inscriptions made before 1850, on stone, in manuscripts and on objects, with 3D models and guidance on writing ogham and on ogham fonts. Project site and blog: ogham.glasgow.ac.uk; a twenty-minute film was released in September 2024.</p>
+<p><strong>6.4. Celtic Inscribed Stones Project (CISP),</strong> University College London: a database of the early medieval inscribed stones of Britain and Ireland, ogham and Latin, now archived at the Archaeology Data Service (archaeologydataservice.ac.uk/archives/view/cisp_2003).</p>
+<p><strong>6.5. TITUS Ogamica,</strong> Jost Gippert, Frankfurt: an ogham bibliography and readings (armazi.uni-frankfurt.de/ogam/).</p>
+<h2>7. Books and papers</h2>
+<p><strong>7.1. Damian McManus, <em>A Guide to Ogam</em></strong> (Maynooth Monographs 4, An Sagart, 1991). The standard work: the stones, the alphabet and its letter names, the language and the dating. If one book is read, this is it.</p>
+<p><strong>7.2. Sabine Ziegler, <em>Die Sprache der altirischen Ogam-Inschriften</em></strong> (Göttingen: Vandenhoeck &amp; Ruprecht, 1994). The language of the inscriptions, name by name (in German).</p>
+<p><strong>7.3. Catherine Swift, <em>Ogam Stones and the Earliest Irish Christians</em></strong> (Maynooth Monographs, Series Minor 2, 1997). The stones in their church settings.</p>
+<p><strong>7.4. David Stifter, “Ogam: language and epigraphic culture”</strong> (open access, Maynooth University: mural.maynoothuniversity.ie/14583). A clear modern overview: the dating, the numbers, the formulae and the change from orthodox to scholastic ogham.</p>
+<p><strong>7.5. Deborah Hayden and David Stifter, “Ogam, cryptography and healing charms in the nineteenth century: observations on ‘The Minchin Manuscript’”,</strong> <em>Proceedings of the Royal Irish Academy: Archaeology, Culture, History, Literature</em> (2025; open copy at mural.maynoothuniversity.ie/19488).</p>
+<p><strong>7.6. George Calder (ed.), <em>Auraicept na n-éces: the scholars’ primer</em></strong> (Edinburgh: John Grant, 1917). Text and translation of the Auraicept and of the Ogham tract from the Book of Ballymote. In the public domain (archive.org/details/auraicept00calduoft); also in CELT, University College Cork (celt.ucc.ie).</p>
+<p><strong>7.7. Older works, now in the public domain:</strong> Richard Rolt Brash, <em>The Ogam Inscribed Monuments of the Gaedhil</em> (1879); R. A. S. Macalister, <em>The Secret Languages of Ireland</em> (1937, on ogham as a cipher and Shelta). Read them for the drawings and the history of the subject, not for their readings, which later work has corrected.</p>
+<p><strong>7.8. Kenneth Jackson, <em>Language and History in Early Britain</em></strong> (Edinburgh, 1953) and <strong>Katherine Forsyth</strong> on Pictish ogham (for example the Buckquoy spindle-whorl, 1995–96): ogham beyond Ireland.</p>
+<h2>8. For the app</h2>
+<p><strong>8.1.</strong> The app’s Ogham lesson and its Alphabets tab (all 25 letters with their names, a converter, a keyboard and practice) already write Irish in ogham. This paper is their background reading.</p>
+<p><strong>8.2.</strong> The converter should follow the scholars: write the Irish spelling letter for letter, use the forfeda only where the learner asks for them, and explain that ogham cannot show the fada, séimhiú or urú (§2.4), so that a modern word in ogham is a learned game, not the way the stones were written.</p>
+<p><strong>8.3.</strong> A natural next step is a small gallery of real inscriptions, each with its CIIC number, its reading and a link to its 3D model at ogham.celt.dias.ie, so that learners can read a stone themselves.</p>
+<hr />
+<p><em>The addresses were read on 7 December 2026.</em></p>
+<p>© 2026 Computational Classnotes · CC BY-NC-SA 4.0</p>
+
+</main></body></html>
