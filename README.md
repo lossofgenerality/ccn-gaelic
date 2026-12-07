@@ -2,7 +2,7 @@
 
 # Gaeilge · Léigh agus Scríobh — read and write Irish
 
-*Updated 7 December 2026, 00:49 UTC.*
+*Updated 7 December 2026, 02:20 UTC.*
 
 1. **How it is delivered.** One installable web app, on GitHub Pages at one fixed address: **https://lossofgenerality.github.io/ccn-gaelic/**. It installs on computers, phones and tablets with its own icon, works offline (all but the Seanchaí), has an **Update** button that fetches the newest release at any time, and a **Fast** mode for phones (on by default there). How to install it on each device: [`docs/mobile.md`](docs/mobile.md). The decision behind this is CCN's for every app (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`).
 
@@ -22,6 +22,9 @@
 | `index.html` | the app (one fixed file, updated in place) |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png`, `apple-touch-icon.png`, `favicon-32.png` | install and offline |
 | `library.html` | the project's library page |
+| `library/seanchai.md`, `.html`, `.pdf` | *The Seanchaí: keeper of lore and teller of tales in Irish tradition*, a study from Irish sources |
+| `library/seanchai-sources.md`, `.html`, `.pdf` | *The Seanchaí: sources and archives*, its companion guide |
+| `tools/make_paper.py` | builds a paper's `.html` and `.pdf` from its `.md` (pandoc, headless Chromium): edit the `.md` only |
 | `kernel/ff_gaeilgekernel.nb` | the Seanchaí's kernel: one Input cell in the front end's own boxes, released by the owner; the same notebook goes in the owner's `noor-work/ccn-gaelic/` |
 | `_to_delete/` | for the owner to delete |
 | `docs/mobile.md`, `docs/screens/` | installing on each device, with screenshots |
