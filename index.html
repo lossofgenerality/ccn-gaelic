@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.07-0637';
-const APP_UPDATED = '7 December 2026, 06:37 UTC';
+const APP_BUILD = '2026.12.07-1402';
+const APP_UPDATED = '7 December 2026, 14:02 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaeilge · Léigh agus Scríobh — Read and write Irish</title>
@@ -187,6 +187,38 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
 .gq{font:34px var(--gael);color:var(--accent);margin:6px 0}
 .abc h2{font-family:var(--serif);margin:4px 0 6px} .abc h3{font-family:var(--serif);margin:16px 0 4px}
 .abc .card{margin-bottom:14px} .abc p{line-height:1.55}
+/* Cúinne na bPáistí: Mochi and Onigiri (CCN's creatures, drawn as in Pyon: art/poses.svg) speak Irish */
+.kids h1.page{font-size:34px}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:linear-gradient(180deg,#E7F4FB,#F4FBEA 70%,#DDEFC9);border:1px solid var(--line);border-radius:22px;padding:18px 14px 10px;position:relative;min-height:330px}
+@media (prefers-color-scheme: dark){ .stage{background:linear-gradient(180deg,#16283a,#18301f 70%,#1d3a22)} }
+.critter{display:flex;flex-direction:column;align-items:center;gap:6px}
+.critter button.who{background:none;border:0;padding:0;cursor:pointer;width:min(190px,38vw);aspect-ratio:1;-webkit-tap-highlight-color:transparent}
+.critter svg{width:100%;height:100%;display:block}
+.critter .name{font:600 17px var(--serif);color:var(--fg)}
+.bubble{position:relative;background:#fff;color:#1C231F;border:2px solid #1C231F;border-radius:18px;padding:9px 14px;min-height:62px;width:100%;max-width:250px;text-align:center;font:600 21px/1.25 var(--serif);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-11px;width:16px;height:16px;background:#fff;border-right:2px solid #1C231F;border-bottom:2px solid #1C231F;transform:translateX(-50%) rotate(45deg)}
+.bubble .en{display:block;font:400 13px var(--sans);color:#5D6A62;margin-top:3px}
+.kids.no-en .bubble .en,.kids.no-en .kq .en{display:none}
+.bubble.quiet{opacity:.35}
+.hop{animation:hop .55s ease-out} @keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}70%{transform:translateY(0) scale(1.05,.95)}}
+.wiggle{animation:wig .5s ease-in-out} @keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@media (prefers-reduced-motion: reduce){ .hop,.wiggle{animation:none} }
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
+.acts button{border:2px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:999px;padding:8px 16px;font:600 19px var(--serif);cursor:pointer;min-width:96px}
+.acts button span{display:block;font:400 11.5px var(--sans);color:var(--muted)}
+.kids.no-en .acts button span{display:none}
+.acts button:active{background:var(--accent);color:#fff}
+.kq{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.kq .pic{font-size:92px;line-height:1;text-align:center;min-width:120px}
+.kq .ask{font:600 24px var(--serif);margin:0 0 10px}
+.kq .opts{display:flex;gap:10px;flex-wrap:wrap}
+.kq .opts button{border:2px solid var(--line);background:var(--bg);color:var(--fg);border-radius:16px;padding:12px 20px;font:600 24px var(--serif);cursor:pointer;min-width:110px}
+.kq .opts button.ok{background:#d7efe0;border-color:var(--ok)} .kq .opts button.no{background:#f6d9d6;border-color:var(--bad)}
+@media (prefers-color-scheme: dark){ .kq .opts button.ok{background:#1f4a33} .kq .opts button.no{background:#4a2420} }
+.kq .en{color:var(--muted);font-size:14px;margin-top:8px;min-height:20px}
+.stars{font-size:22px;letter-spacing:2px;min-height:28px}
+.grown{font-size:13.5px;color:var(--muted);line-height:1.5}
+@media (max-width:820px){ .kids h1.page{font-size:28px} .bubble{font-size:18px;min-height:56px} .kq{grid-template-columns:1fr} .kq .pic{font-size:72px} }
 @media (max-width:820px){
   .hero{grid-template-columns:1fr}.stone{min-height:140px;max-width:180px;margin:auto}
   .side{grid-template-columns:1fr} .toc{position:static}
@@ -219,6 +251,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     <button role="tab" data-v="write" aria-selected="false">Write<i>Scríobh</i></button>
     <button role="tab" data-v="words" aria-selected="false">Words<i>Focail</i></button>
     <button role="tab" data-v="abc" aria-selected="false">Alphabets<i>Aibítrí</i></button>
+    <button role="tab" data-v="paisti" aria-selected="false">Children<i>Páistí</i></button>
     <button role="tab" data-v="ask" aria-selected="false">Seanchaí<i>Ask</i></button>
     <button role="tab" data-v="about" aria-selected="false">About<i>Eolas</i></button>
     <a class="tablink" href="library.html" title="The library: everything made for the project, the research papers included">Library<i>Leabharlann</i></a>
@@ -377,6 +410,21 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     </div>
   </section>
 
+  <!-- CHILDREN: Cúinne na bPáistí -->
+  <section class="view kids" id="v-paisti">
+    <h1 class="page">Cúinne na bPáistí <span class="ga">the children's corner</span></h1>
+    <p class="lede">Mochi and Onigiri speak Irish. Tap one of them, or tap a word below, and they answer. The English under each line is for the grown-up beside the child, and can be hidden.</p>
+    <div class="toolbar"><button type="button" id="kEn" aria-pressed="true">English: on</button></div>
+    <div class="stage" id="kStage">
+      <div class="critter"><div class="bubble quiet" id="kSayM">…</div><button class="who" type="button" data-c="mochi" aria-label="Mochi"><svg viewBox="0 0 240 240"><use href="art/poses.svg#pose-mochi-wave"/></svg></button><div class="name">Mochi</div></div>
+      <div class="critter"><div class="bubble quiet" id="kSayO">…</div><button class="who" type="button" data-c="onigiri" aria-label="Onigiri"><svg viewBox="0 0 240 240"><use href="art/poses.svg#pose-onigiri-wave"/></svg></button><div class="name">Onigiri</div></div>
+    </div>
+    <div class="acts" id="kActs"></div>
+    <h2 style="font-family:var(--serif);margin:26px 0 8px">Cad é seo? <span class="ga" style="font-size:.75em">What is this?</span></h2>
+    <div class="card kq" id="kQuiz"></div>
+    <p class="grown" style="margin-top:18px"><b>For grown-ups.</b> Every line here is written in advance; no one chats with a machine, nothing is saved and nothing is sent. Mochi and Onigiri are the creatures of CCN's apps and of Pyon, the picture language. Next in this corner: Pyon played in Irish. The Irish here is standard (An Caighdeán Oifigiúil) and is awaiting a fluent speaker's check.</p>
+  </section>
+
   <!-- ASK -->
   <section class="view" id="v-ask">
     <h1 class="page">An Seanchaí <span class="ga" style="font-style:normal;font-family:var(--sans);font-size:.5em;color:var(--muted)">the storyteller, who answers your questions</span></h1>
@@ -396,7 +444,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     <article class="text" style="max-width:820px">
       <p><b>Gaeilge · Léigh agus Scríobh</b> helps Irish people, and anyone else, learn to read and write Irish. The explanations are in English; the practice is in Irish, in the standard spelling (An Caighdeán Oifigiúil), with notes on the three dialects, Munster, Connacht and Ulster, where they differ.</p>
       <h3>What is in it</h3>
-      <p>1. <b>Learn</b>: seven short lessons, each with a quick quiz. 2. <b>Read</b>: graded texts; tap any word for its meaning and the word it comes from; show them in the old Gaelic type if you wish. 3. <b>Write</b>: drills on the fada, séimhiú and urú, and a checker for your own sentences. 4. <b>Words</b>: a phrasebook with flashcards. 5. <b>Alphabets</b>: Ogham and the Gaelic type, with converters, an Ogham keyboard and practice. 6. <b>An Seanchaí</b> (the storyteller): questions, corrections and translations.</p>
+      <p>1. <b>Learn</b>: seven short lessons, each with a quick quiz. 2. <b>Read</b>: graded texts; tap any word for its meaning and the word it comes from; show them in the old Gaelic type if you wish. 3. <b>Write</b>: drills on the fada, séimhiú and urú, and a checker for your own sentences. 4. <b>Words</b>: a phrasebook with flashcards. 5. <b>Alphabets</b>: Ogham and the Gaelic type, with converters, an Ogham keyboard and practice. 6. <b>Páistí</b>, the children's corner: Mochi and Onigiri speak Irish, and a first reading game. 7. <b>An Seanchaí</b> (the storyteller): questions, corrections and translations.</p>
       <h3>Hearing Irish</h3>
       <p>Phone and computer voices rarely speak Irish well, so this app does not read aloud with them. For single words, teanglann.ie has recordings of native speakers in each dialect (linked from every word); for whole sentences, abair.ie, from Trinity College Dublin, speaks Irish in all three dialects.</p>
       <h3>A word of caution</h3>
@@ -665,9 +713,67 @@ const TILES = [['learn', 'Learn', 'Foghlaim', 'Seven short lessons: the letters 
   ['write', 'Write', 'Scríobh', 'Drills on the fada, séimhiú and urú, and a checker for your own sentences.'],
   ['words', 'Words', 'Focail', 'A phrasebook by topic, with flashcards and native speakers’ recordings on teanglann.ie.'],
   ['abc', 'The old alphabets', 'Aibítrí', 'Ogham, the “stick writing” of the standing stones, and the Gaelic type: read them, write your name in them, and practise.'],
+  ['paisti', 'Cúinne na bPáistí', 'Páistí', 'The children’s corner: Mochi and Onigiri speak Irish, and play “Cad é seo?”, a first game of reading words.'],
   ['ask', 'An Seanchaí', 'Ask', 'The storyteller, your guide to the language. '+'Ask what a word means, why it changed, how to say something, or have your Irish corrected.']];
 $('#homeTiles').innerHTML = TILES.map(([v, en, ga, p]) => `<div class="card tile" data-go="${v}"><span class="tag">${ga}</span><h3>${en}</h3><p>${p}</p></div>`).join('');
 $$('#homeTiles .tile').forEach((t) => t.onclick = () => show(t.dataset.go));
+
+
+/* ================= Cúinne na bPáistí ================= */
+/* Fixed lines only (no model ever answers a child). Each act: Mochi's line, Onigiri's reply, their poses. */
+const K_ACTS = [
+  ['Dia duit', 'Hello', ['Dia duit! Is mise Mochi.', 'Hello! I am Mochi.', 'wave'], ['Dia is Muire duit! Is mise Onigiri.', 'Hello to you! I am Onigiri.', 'wave']],
+  ['Léim', 'Jump', ['Léim!', 'Jump!', 'jump'], ['Preab!', 'Hop!', 'jump']],
+  ['Rith', 'Run', ['Rith, rith, rith!', 'Run, run, run!', 'run'], ['Fan liom!', 'Wait for me!', 'run']],
+  ['Can', 'Sing', ['Lá lá lá!', 'La la la!', 'sing'], ['Is breá liom ceol!', 'I love music!', 'sing']],
+  ['Croí', 'Heart', ['Is tú mo chara, a Onigiri!', 'You are my friend, Onigiri!', 'heart'], ['Mo chara, mo chroí!', 'My friend, my heart!', 'heart']],
+  ['Ó!', 'Oh!', ['Úps!', 'Oops!', 'surprise'], ['Ó, an balla!', 'Oh, the wall!', 'surprise']],
+  ['Néal', 'Nap', ['Tá tuirse orm.', 'I am tired.', 'nap'], ['Codladh sámh!', 'Sleep well!', 'nap']],
+  ['Slán', 'Bye', ['Slán abhaile!', 'Safe home!', 'wave'], ['Slán go fóill!', 'Bye for now!', 'wave']]];
+const K_TAP = { mochi: [['Meamh!', 'Miaow!', 'nya'], ['Is mise Mochi.', 'I am Mochi.', 'wave'], ['Hí hí!', 'Tee hee!', 'heart'], ['Cad é seo?', 'What is this?', 'think']],
+  onigiri: [['Meamh, meamh!', 'Miaow, miaow!', 'nya'], ['Is mise Onigiri.', 'I am Onigiri.', 'wave'], ['Go hiontach!', 'Wonderful!', 'heart'], ['Hmm…', 'Hmm…', 'think']] };
+const kTapN = { mochi: 0, onigiri: 0 };
+const kSay = (c, [ga, en, pose]) => {
+  const b = $(c === 'mochi' ? '#kSayM' : '#kSayO'); b.classList.remove('quiet');
+  b.innerHTML = `${ga}<span class="en">${en}</span>`;
+  const who = $(`#kStage .who[data-c="${c}"]`); who.querySelector('use').setAttribute('href', `art/poses.svg#pose-${c}-${pose}`);
+  const svg = who.querySelector('svg'); svg.classList.remove('hop', 'wiggle'); void svg.offsetWidth;
+  svg.classList.add(/jump|run|heart|wave/.test(pose) ? 'hop' : 'wiggle');
+};
+let kTimer = 0;
+$('#kActs').innerHTML = K_ACTS.map(([ga, en], i) => `<button type="button" data-i="${i}">${ga}<span>${en}</span></button>`).join('');
+$$('#kActs button').forEach((b) => b.onclick = () => {
+  const [, , m, o] = K_ACTS[+b.dataset.i]; clearTimeout(kTimer);
+  kSay('mochi', m); $('#kSayO').classList.add('quiet'); kTimer = setTimeout(() => kSay('onigiri', o), 1100);
+});
+$$('#kStage .who').forEach((w) => w.onclick = () => { const c = w.dataset.c, L = K_TAP[c]; kSay(c, L[kTapN[c]++ % L.length]); });
+const kEnSet = (on) => { $('#v-paisti').classList.toggle('no-en', !on); $('#kEn').setAttribute('aria-pressed', on); $('#kEn').textContent = 'English: ' + (on ? 'on' : 'off'); try { localStorage.setItem('ga-kids-en', on ? '1' : '0'); } catch (e) {} };
+$('#kEn').onclick = () => kEnSet($('#kEn').getAttribute('aria-pressed') !== 'true');
+let kEn0 = '1'; try { kEn0 = localStorage.getItem('ga-kids-en') ?? '1'; } catch (e) {} kEnSet(kEn0 !== '0');
+/* Cad é seo? A creature holds up a picture; the child taps its Irish word. */
+const K_WORDS = [['🐈', 'cat', 'cat'], ['🐕', 'madra', 'dog'], ['🍎', 'úll', 'apple'], ['🏠', 'teach', 'house'], ['🐄', 'bó', 'cow'], ['🐑', 'caora', 'sheep'],
+  ['🐦', 'éan', 'bird'], ['🐟', 'iasc', 'fish'], ['☀️', 'grian', 'sun'], ['🌙', 'gealach', 'moon'], ['🌳', 'crann', 'tree'], ['🌸', 'bláth', 'flower'],
+  ['📖', 'leabhar', 'book'], ['⚽', 'liathróid', 'ball'], ['💧', 'uisce', 'water'], ['🍞', 'arán', 'bread'], ['🥛', 'bainne', 'milk'], ['🚗', 'carr', 'car'],
+  ['🐴', 'capall', 'horse'], ['🐸', 'frog', 'frog'], ['⭐', 'réalta', 'star'], ['👟', 'bróg', 'shoe'], ['🚲', 'rothar', 'bicycle'], ['🦆', 'lacha', 'duck']];
+let kStars = 0, kLast = -1;
+const kShuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function kQuiz() {
+  let i; do { i = Math.floor(Math.random() * K_WORDS.length); } while (i === kLast); kLast = i;
+  const [pic, ga, en] = K_WORDS[i];
+  const wrong = kShuffle(K_WORDS.filter((w, j) => j !== i)).slice(0, 2).map((w) => w[1]);
+  const who = Math.random() < .5 ? 'mochi' : 'onigiri', Who = who === 'mochi' ? 'Mochi' : 'Onigiri';
+  $('#kQuiz').innerHTML = `<div class="pic" aria-hidden="true">${pic}</div><div><p class="ask">${Who}: Cad é seo?</p>
+    <div class="opts">${kShuffle([ga, ...wrong]).map((w) => `<button type="button">${w}</button>`).join('')}</div>
+    <div class="en">${Who} asks, “What is this?”</div><div class="stars" aria-label="stars">${'⭐'.repeat(kStars % 10)}</div></div>`;
+  $$('#kQuiz .opts button').forEach((b) => b.onclick = () => {
+    if (b.textContent === ga) {
+      b.classList.add('ok'); kStars++; kSay(who, [`Go hiontach! ${ga[0].toUpperCase() + ga.slice(1)}!`, `Wonderful! ${en[0].toUpperCase() + en.slice(1)}!`, 'heart']);
+      $('#kQuiz .en').textContent = `Go hiontach! ${ga} = ${en}`; $$('#kQuiz .opts button').forEach((x) => x.disabled = true);
+      setTimeout(kQuiz, 1600);
+    } else { b.classList.add('no'); b.disabled = true; kSay(who, ['Úps! Arís?', 'Oops! Again?', 'surprise']); $('#kQuiz .en').textContent = `${Who}: Úps! Arís? (Oops! Again?)`; }
+  });
+}
+kQuiz();
 
 /* ================= Fada keys ================= */
 $$('.keys').forEach((k) => {
