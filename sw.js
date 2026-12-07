@@ -1,7 +1,7 @@
 /* Gaeilge · Léigh agus Scríobh: service worker, so the app works offline.
    It caches only the app's own files, never the Seanchaí's answers (the kernel's calls are POSTs).
    VERSION changes with each release, so installed copies take the new one. © 2026 Computational Classnotes · CC BY-NC-SA 4.0 */
-const VERSION = 'gaeilge-2026.12.07-0049';
+const VERSION = 'gaeilge-2026.12.07-0149';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './library.html',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
 

@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.07-0049';
-const APP_UPDATED = '7 December 2026, 00:49 UTC';
+const APP_BUILD = '2026.12.07-0149';
+const APP_UPDATED = '7 December 2026, 01:49 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaeilge · Léigh agus Scríobh — Read and write Irish</title>
@@ -159,8 +159,6 @@ textarea{width:100%;min-height:140px;resize:vertical;font-size:19px;line-height:
 .askrow{display:flex;gap:8px;margin-top:12px;align-items:flex-end}
 .askrow textarea{min-height:52px;height:52px;font:16px var(--sans)}
 .keyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:14px;color:var(--muted)}
-.keyrow input{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);min-width:220px}
-.keyrow[hidden]{display:none}
 footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.6}
 #installMsg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(560px,92vw);background:var(--fg);color:var(--bg);font-size:.85em;line-height:1.45;padding:12px 16px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);z-index:60;cursor:pointer}
 #installMsg[hidden]{display:none}
@@ -289,11 +287,9 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
   <!-- ASK -->
   <section class="view" id="v-ask">
     <h1 class="page">An Seanchaí <span class="ga" style="font-style:normal;font-family:var(--sans);font-size:.5em;color:var(--muted)">the storyteller, who answers your questions</span></h1>
-    <p class="lede">In Ireland the seanchaí was the keeper of stories and lore, welcome at every fireside. Ask yours anything about reading or writing Irish, in English or in Irish: what a word means, why it changed, how to say something, or what is wrong with a sentence. Answers come from the CCN Cloud, with your CCN Key (typed under Connect; spaces and quote marks are ignored). When you are offline, you get the matching notes from the lessons and the word list.</p>
+    <p class="lede">In Ireland the seanchaí was the keeper of stories and lore, welcome at every fireside. Ask yours anything about reading or writing Irish, in English or in Irish: what a word means, why it changed, how to say something, or what is wrong with a sentence. Answers come from the CCN Cloud. No key is needed: anyone may ask, and answers are limited in length. When you are offline, you get the matching notes from the lessons and the word list.</p>
     <div class="card">
       <div class="keyrow"><span id="ccnState">Connecting to the CCN Cloud…</span></div>
-      <div class="keyrow" id="keyRow" hidden><b>Connect</b> <label for="ccnKey">CCN Key</label><input id="ccnKey" type="password" autocomplete="off" spellcheck="false"><label><input type="checkbox" id="keyRemember"> Remember on this device</label><button class="btn" id="keyGo">Connect</button></div>
-      <div class="keyrow" id="keyHave" hidden><span>CCN Key entered.</span><button class="btn" id="keyForget" type="button">Forget the key</button></div>
       <div class="chips" id="askChips"></div>
       <div class="chat" id="log"></div>
       <form class="askrow" id="askForm"><textarea id="askIn" rows="2" lang="ga" placeholder="e.g. Why is it “mo chara” but “ár gcara”?" autocomplete="off"></textarea><button class="btn primary" id="sendBtn">Ask</button></form>
@@ -313,7 +309,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
       <h3>A word of caution</h3>
       <p>The lessons and the Seanchaí are careful, but they are not a native speaker. Anything public or official (a sign, a publication, a tattoo) should be checked by a fluent speaker of Irish.</p>
       <h3>Install it</h3>
-      <p>Chrome or Edge on a computer or Android: the <b>Install</b> button. iPhone or iPad: Share, then Add to Home Screen. Once opened it works offline, except the Seanchaí. <b>Update</b> fetches the newest release at any time and keeps your settings and remembered key. <b>Fast</b> mode makes the page lighter on phones (it is on by default there).</p>
+      <p>Chrome or Edge on a computer or Android: the <b>Install</b> button. iPhone or iPad: Share, then Add to Home Screen. Once opened it works offline, except the Seanchaí. <b>Update</b> fetches the newest release at any time and keeps your settings. <b>Fast</b> mode makes the page lighter on phones (it is on by default there).</p>
       <h3>Credits</h3>
       <p>Principal Investigator Lucval · Editors Dara, Lucia · Software FreeFormer · Agent Kirari-chan (キラリちゃん) · Programming: Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.</p>
       <p>Proverbs and everyday phrases are traditional. Pronunciation links: teanglann.ie (Foras na Gaeilge). Speech: abair.ie (Trinity College Dublin).</p>
@@ -749,19 +745,15 @@ drawWords();
 /* ================= The Seanchaí: CCN Cloud chat through GaeilgeKernel ================= */
 const CFG = window.GAEILGE_CONFIG || {};
 const KERNEL_URL = String(CFG.KERNEL_URL || '');
-/* The CCN Key, if the kernel asks for one: every space and every kind of quote mark is dropped when it is typed,
-   remembered, read back and sent (common/working-practice.md, Keys and passkeys; REPEATED-MISTAKES.md, 1). */
-const cleanKey = (k) => String(k || '').replace(/[\s"'`‘’‚‛“”„‟′″«»‹›＂＇]/g, '');
-let KEY = ''; try { KEY = cleanKey(localStorage.getItem('ga-ccnkey') || ''); } catch (e) {}
+/* As Han Kitab's Ask: the chat needs no key; the kernel itself caps each answer. */
 let CCN = false;
 function b64enc(str) { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); }
 function b64dec(b) { return new TextDecoder().decode(Uint8Array.from(atob(b), (c) => c.charCodeAt(0))); }
 async function kernelCall(params) {
-  if (KEY) params.key = cleanKey(KEY);
   const r = await fetch(KERNEL_URL, { method: 'POST', body: new URLSearchParams(params) });
   const j = await r.json().catch(() => null);
   if (!j) throw new Error('unreadable reply (HTTP ' + r.status + ')');
-  if (j.Success === false || j.Failure) { const e = new Error(j.Message || j.Failure || 'kernel error'); const all = JSON.stringify(j); e.forbidden = /Forbidden|bad key/i.test(all); e.nopass = /NoPassKey|No pass key/i.test(all); throw e; }
+  if (j.Success === false || j.Failure) { const e = new Error(j.Message || j.Failure || 'kernel error'); throw e; }
   return j;
 }
 const stateEl = $('#ccnState'), logEl = $('#log');
@@ -770,18 +762,9 @@ async function ccnConnect() {
   try {
     const j = await kernelCall({ mode: 'ping' });
     if (j.apikey_found === false) { stateEl.textContent = 'Written answers are not available yet; you will get notes from the lessons and the word list.'; CCN = false; return; }
-    CCN = true; stateEl.textContent = KEY ? 'Connected to the CCN Cloud.' : 'The CCN Cloud is reachable: type your CCN Key under Connect to ask the Seanchaí.';
-    keyRows();
+    CCN = true; stateEl.textContent = 'Connected to the CCN Cloud.';
   } catch (e) { CCN = false; stateEl.textContent = 'Offline: answers are notes from the lessons and the word list.'; }
 }
-function keyRows() { $('#keyRow').hidden = !!KEY; $('#keyHave').hidden = !KEY; }
-$('#keyForget').onclick = () => { KEY = ''; try { localStorage.removeItem('ga-ccnkey'); } catch (e) {} keyRows(); ccnConnect(); };
-keyRows();
-$('#keyGo').onclick = () => { KEY = cleanKey($('#ccnKey').value); $('#ccnKey').value = KEY;
-  try { if ($('#keyRemember').checked) localStorage.setItem('ga-ccnkey', KEY); else localStorage.removeItem('ga-ccnkey'); } catch (e) {}
-  keyRows(); ccnConnect(); };
-$('#ccnKey').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#keyGo').click(); } };
-$('#ccnKey').addEventListener('input', () => { const c = cleanKey($('#ccnKey').value); if (c !== $('#ccnKey').value) $('#ccnKey').value = c; });
 ccnConnect(); window.addEventListener('online', ccnConnect);
 
 const ASKMODES = { ask: ['Ask a question', ''], correct: ['Correct my Irish', 'Please correct this Irish. Show the corrected text first, then explain each change briefly in English (séimhiú, urú, fada, word order, word choice):\n\n'],
@@ -810,7 +793,6 @@ $('#askIn').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preve
 $('#askForm').onsubmit = async (e) => {
   e.preventDefault(); const q = $('#askIn').value.trim(); if (!q) return; $('#askIn').value = '';
   addMsg('me', esc(q));
-  if (CCN && !KEY) { const o = offline(q); keyRows(); addMsg('bot', 'Type your CCN Key under Connect, above, for a written answer.' + (o.length ? '\n\nMeanwhile, from the lessons and the word list:\n\n' + esc(o.join('\n')) : '')); return; }
   if (!CCN) { const o = offline(q); addMsg('bot', o.length ? 'From the lessons and the word list:\n\n' + esc(o.join('\n')) : 'I found nothing for that offline. Try other words, or ask again when you are online.'); return; }
   const wait = addMsg('bot wait', 'Ag smaoineamh… (thinking)');
   convo.push({ role: 'user', content: ASKMODES[AM][1] + q });
@@ -821,9 +803,7 @@ $('#askForm').onsubmit = async (e) => {
     wait.innerHTML = md(t); wait.className = 'msg bot'; convo.push({ role: 'assistant', content: t.trim() });
   } catch (err) {
     convo.pop();
-    if (err.forbidden) { KEY = ''; try { localStorage.removeItem('ga-ccnkey'); } catch (e) {} keyRows(); wait.textContent = 'The CCN Cloud did not accept the CCN Key. Type it again under Connect, then ask again.'; }
-    else if (err.nopass) wait.textContent = 'The Seanchaí is not set up in the CCN Cloud yet (no pass key is stored there). Please try again later.';
-    else { const o = offline(q); wait.innerHTML = 'The CCN Cloud did not answer (' + esc(err.message) + ').' + (o.length ? '\n\nFrom the lessons and the word list:\n\n' + esc(o.join('\n')) : ''); }
+    { const o = offline(q); wait.innerHTML = 'The CCN Cloud did not answer (' + esc(err.message) + ').' + (o.length ? '\n\nFrom the lessons and the word list:\n\n' + esc(o.join('\n')) : ''); }
     wait.className = 'msg bot';
   }
 };

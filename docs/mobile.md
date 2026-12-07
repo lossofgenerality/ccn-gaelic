@@ -10,8 +10,8 @@
    2.2. **Android (Chrome):** the **Install** button, or the menu, then *Install app*.
    2.3. **Windows, macOS, Linux, ChromeOS (Chrome or Edge):** the **Install** button, or the install icon in the address bar.
    2.4. Firefox cannot install web apps; the page still works in it.
-3. **Offline.** Once opened, Learn, Read, Write and Words work without a connection. The Seanchaí needs one, and the CCN Key; offline, it answers from the lessons and the word list.
-4. **Update.** The **Update** button (*Nuashonraigh*), always in the header, fetches the newest release and reinstalls the app inside itself. Offline it changes nothing. It keeps your settings, Fast mode and any remembered CCN Key (the key the Seanchaí needs, typed under Connect). The app also looks for a new release when it is opened, when it is brought back to the screen and every half hour, and then offers *Update*; it never reloads by itself. The build and date are at the foot of every page.
+3. **Offline.** Once opened, Learn, Read, Write and Words work without a connection. The Seanchaí needs one (no key); offline, it answers from the lessons and the word list.
+4. **Update.** The **Update** button (*Nuashonraigh*), always in the header, fetches the newest release and reinstalls the app inside itself. Offline it changes nothing. It keeps your settings and Fast mode. The app also looks for a new release when it is opened, when it is brought back to the screen and every half hour, and then offers *Update*; it never reloads by itself. The build and date are at the foot of every page.
 5. **Fast mode.** **Fast** in the header: no web fonts (they are not even downloaded), no shadows or motion. On by default on phones; tap it to change, and the choice is remembered.
 6. **On a phone.** The tabs are one row that scrolls sideways. Under every answer box are buttons for á é í ó ú, so no special keyboard is needed (holding a vowel down on the phone's keyboard works too).
 7. **Screens.**
