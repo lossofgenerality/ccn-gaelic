@@ -22,16 +22,17 @@
 | `index.html` | the app (one fixed file, updated in place) |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png`, `apple-touch-icon.png`, `favicon-32.png` | install and offline |
 | `library.html` | the project's library page |
-| `kernel/ff_gaeilgekernel.nb` | the Seanchaí's kernel: one Input cell, deployed by the owner |
-| `kernel/ff_gaeilgekernel.wl` | the same code as plain text, for reading |
+| `kernel/ff_gaeilgekernel.nb` | the Seanchaí's kernel: one Input cell in the front end's own boxes, released by the owner; the same notebook goes in the owner's `noor-work/ccn-gaelic/` |
+| `_to_delete/` | for the owner to delete |
 | `docs/mobile.md`, `docs/screens/` | installing on each device, with screenshots |
 | `brand/` | the CCN mark |
 
-5. **The Seanchaí's kernel (owner's three steps,** `common/ccn-cloud-kernels.md`**).** It lives in the **ccn** account, because a public page calls it; the cell deploys only there.
-   5.1. Once, signed in to ccn, in a new notebook closed without saving: `CloudPut["<pass key, 20+ characters>", "Gaeilge/passkey", Permissions -> "Private"]` and `CloudPut["<the chat key>", "Gaeilge/apikey", Permissions -> "Private"]`.
-   5.2. Open `kernel/ff_gaeilgekernel.nb` fresh, evaluate its one cell, quit.
-   5.3. Check: `curl -s -X POST https://www.wolframcloud.com/obj/ccn/GaeilgeKernel -d mode=ping`.
-   5.4. **The keys follow the standard CCN Cloud kernel setup** (owner, 7 December 2026: "use the standard Wolfram kernel style for the keys"): `ping` needs no key; every other call, the Seanchaí's chat included, needs the **CCN Key** (the pass key in `Gaeilge/passkey`), typed in the app under **Connect** and remembered on the device only if the reader ticks the box. Page and kernel drop every space and every kind of quote mark from the key. The Seanchaí's instructions, the model and the limits (1,500 tokens, 12 messages, 60,000 characters) are fixed in the kernel.
+5. **The Seanchaí's kernel: the release** (`common/ccn-cloud-kernels.md`; `common/cloud-accounts.md`, section 3). It lives in the **ccn** account, because a public page calls it; its cell deploys only there (the account guard).
+   5.1. Claude builds and tests it with the cloud blocked, and leaves `ff_gaeilgekernel.nb` in the owner's `noor-work/ccn-gaelic/`.
+   5.2. Claude sends the line `mode = ccn` alone and waits for the owner's confirmation.
+   5.3. The owner, signed in to ccn: the keys once, in a new notebook closed without saving (`Gaeilge/passkey`, at least 20 characters, and `Gaeilge/apikey`, both `Permissions -> "Private"`); then opens `ff_gaeilgekernel.nb` fresh, evaluates its one cell, quits the kernel, and signs back in to ccn2.
+   5.4. The check: `curl -s -X POST https://www.wolframcloud.com/obj/ccn/GaeilgeKernel -d mode=ping`, a stranger's call.
+   5.5. **The keys follow the standard CCN Cloud kernel setup** (owner, 7 December 2026: "use the standard Wolfram kernel style for the keys"): `ping` needs no key; every other call, the Seanchaí's chat included, needs the **CCN Key** (the pass key in `Gaeilge/passkey`), typed in the app under **Connect** and remembered on the device only if the reader ticks the box. Page and kernel drop every space and every kind of quote mark from the key. The Seanchaí's instructions, the model and the limits (1,500 tokens, 12 messages, 60,000 characters) are fixed in the kernel.
 
 6. **Pronunciation.** Phone and computer voices rarely speak Irish well, so the app does not read aloud with them; it links to teanglann.ie (native speakers, single words) and abair.ie (Trinity College Dublin, whole sentences). Speech through the ABAIR API is planned once access is granted.
 
