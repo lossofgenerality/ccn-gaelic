@@ -15,7 +15,7 @@ header.top nav a.on{background:#fff;color:#1B5E3B}
 @media print{ header.top{display:none} }
 """
 TABS = [("home", "Home", "Baile"), ("learn", "Learn", "Foghlaim"), ("read", "Read", "Léigh"), ("write", "Write", "Scríobh"),
-        ("words", "Words", "Focail"), ("abc", "Alphabets", "Aibítrí"), ("ask", "Seanchaí", "Ask"), ("about", "About", "Eolas")]
+        ("words", "Words", "Focail"), ("abc", "Alphabets", "Aibítrí"), ("paisti", "Children", "Páistí"), ("ask", "Seanchaí", "Ask"), ("about", "About", "Eolas")]
 
 def html(root="", on="library", back=None):
     """root: path to the app's folder ('' or '../'); back: (href, label, irish) for an extra first item, e.g. back to the library."""

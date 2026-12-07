@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<!-- © 2026 Computational Classnotes · CC BY-NC-SA 4.0 · built from cuinne-na-bpaisti.md by tools/make_paper.py: edit the .md, not this file. -->
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cúinne na bPáistí: a proposal for a children's space in Gaeilge · Léigh agus Scríobh</title><style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+body { margin: 0; background: #fff; color: #17202B; font: 10.4pt/1.5 "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 18px; }
+h1 { font: 700 21pt/1.2 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; margin: 14px 0 8px; }
+h2 { font: 700 13.5pt/1.3 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; margin: 22px 0 6px;
+     padding-bottom: 3px; border-bottom: 2px solid #1B5E3B; break-after: avoid; }
+p { margin: 6px 0; text-align: justify; hyphens: auto; }
+img.ph { height: 1em; vertical-align: -0.15em; margin: 0 2px; }
+p.key { font-size: 9pt; color: #3b4450; background: #E3F5F4; border-radius: 6px; padding: 5px 9px; }
+figure { margin: 12px 0; break-inside: avoid; }
+figure > img { width: 100%; border: 1px solid #e4dccb; }
+figcaption { font-size: 9pt; color: #3b4450; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 6px 0 10px; break-inside: avoid; }
+th, td { border-bottom: 1px solid #d9d2c3; padding: 3px 6px; text-align: left; }
+th { background: #f6f1e6; }
+code { font-size: 9pt; background: #f6f1e6; padding: 0 3px; border-radius: 3px; }
+ol { margin: 4px 0 6px; padding-left: 26px; } li { margin: 2px 0; }
+a { color: #1B5E3B; }
+sup { font-size: 0.68em; line-height: 0; }
+sup a { text-decoration: none; font-weight: 600; }
+blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #1B5E3B; background: #F3F1E8; font-size: 9.6pt; }
+hr { border: 0; border-top: 1px solid #d9d2c3; margin: 18px 0 6px; }
+
+header.top{position:sticky;top:0;z-index:20;background:#1B5E3B;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme: dark){ header.top{background:#123A25} }
+header.top .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.3px;color:#fff;text-decoration:none;font-size:15px;line-height:1.25}
+header.top .brand svg{width:34px;height:34px;flex:none;display:block}
+header.top .brand small{display:block;font-weight:400;opacity:.85;font-size:12px}
+header.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+header.top nav a{border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;border-radius:999px;font:500 14px/1.15 Inter,system-ui,sans-serif;text-decoration:none;text-align:center}
+header.top nav a i{display:block;font-style:normal;font-size:10.5px;opacity:.8;font-weight:400}
+header.top nav a.on{background:#fff;color:#1B5E3B}
+@media (max-width:820px){ header.top{padding:8px 10px;gap:8px} header.top nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  header.top nav::-webkit-scrollbar{display:none} header.top nav a{padding:5px 10px;font-size:13px;flex:none} header.top .brand small{display:none} }
+@media print{ header.top{display:none} }
+</style></head><body><header class="top"><a class="brand" href=".././"><svg viewBox="0 0 120 120" role="img" aria-label="Computational Classnotes"><rect width="120" height="120" rx="26" fill="#fa8f2b"/><text x="60" y="78" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="50" letter-spacing="-2.5" fill="#17202b">CCN</text></svg><span>Gaeilge · Léigh agus Scríobh<small>Read and write Irish · Computational Classnotes</small></span></a><nav aria-label="The app"><a href=".././#home">Home<i>Baile</i></a><a href=".././#learn">Learn<i>Foghlaim</i></a><a href=".././#read">Read<i>Léigh</i></a><a href=".././#write">Write<i>Scríobh</i></a><a href=".././#words">Words<i>Focail</i></a><a href=".././#abc">Alphabets<i>Aibítrí</i></a><a href=".././#paisti">Children<i>Páistí</i></a><a href=".././#ask">Seanchaí<i>Ask</i></a><a href=".././#about">About<i>Eolas</i></a><a href="../library.html">Library<i>Leabharlann</i></a></nav></header><main>
+<p><img src="../brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="180"></p>
+<h1>Cúinne na bPáistí: a proposal for a children’s space in Gaeilge · Léigh agus Scríobh</h1>
+<p><strong>Dara O Shayda</strong><br />
+<strong>Hikari Noor Hoshino (星野ヌール)</strong><br />
+<strong>AI System Programming Laboratory, Computational Classnotes</strong></p>
+<p><em>The design of the children’s corner: Mochi and Onigiri speaking Irish, Pyon played in Irish, and Pyon’s text written with Irish words · approved by the owner, 7 December 2026; step 1 built the same day · © 2026 Computational Classnotes · CC BY-NC-SA 4.0</em></p>
+<h2>1. What is proposed</h2>
+<p><strong>1.1.</strong> A ninth tab in the app, <strong>Páistí</strong> (“children”), opening <em>Cúinne na bPáistí</em>, “the children’s corner”. It has three rooms:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Room</th>
+<th>Irish name</th>
+<th>What a child does there</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mochi and Onigiri</td>
+<td><em>Mochi agus Onigiri</em></td>
+<td>meets the two creatures, who greet, name things and play in Irish</td>
+</tr>
+<tr class="even">
+<td>The game</td>
+<td><em>Pyon as Gaeilge</em></td>
+<td>moves the creatures with Pyon’s picture keys, each key named and spoken in Irish</td>
+</tr>
+<tr class="odd">
+<td>The words of Pyon</td>
+<td><em>Focail Pyon</em></td>
+<td>reads and types Pyon’s text with Irish keywords: <code>faoi thrí deas;</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>1.2.</strong> The corner is the app’s own first step for children who cannot yet read: pictures first, then a single word under each picture, then a line of words. It mirrors Pyon’s own three views of one program (picture keys, free form, text), with Irish as the reader’s language.</p>
+<p><strong>1.3.</strong> The owner approved this paper on 7 December 2026. Step 1 (section 7) is built: the Páistí tab, with Mochi and Onigiri and <em>Cad é seo?</em>. Section 8 lists the choices still open.</p>
+<h2>2. Who Mochi and Onigiri are (sources)</h2>
+<p><strong>2.1. Mochi</strong> is a round, cream-coloured cat with pink-lined ears, a curling tail and tiny stub feet; the name is the Japanese rice cake. <strong>Onigiri</strong> is Mochi’s friend: a rice ball with white cat ears, a nori wrap with an orange dot and closed, smiling eyes. They are CCN’s two original kawaii creatures, first drawn for CCN Voices (<code>web/creatures.js</code>; contexts repository, <code>projects/cc-voices.md</code> and <code>records/ccn-voices</code>, A55), and since 3 December 2026 also VRM avatars built entirely from code (<code>apps/Pyon/art/vrm/</code>).</p>
+<p><strong>2.2. Pyon (ぴょん, “pyohn”)</strong> is the picture programming language by which a child of six teaches them tricks. It has no conditionals and no loops in the usual sense: a line is multiplied by 0 or by a positive whole number, and a lamp such as <em>near</em> is 1 or 0, as Boole[ ] is in the Wolfram Language (<code>projects/ccn-pyon.md</code>; the paper <em>Pyon: A monoidal picture language</em>, DOI 10.13140/RG.2.2.22314.25287).</p>
+<p><strong>2.3.</strong> Their names stay as they are. They are proper names, and Irish keeps foreign proper names unchanged (as it keeps <em>Pikachu</em> or <em>Paddington</em>). What changes is the language they speak.</p>
+<h2>3. Room one: Mochi and Onigiri speak Irish</h2>
+<p><strong>3.1.</strong> The creatures live on the corner’s page as they live in CCN Voices: they hop, nap and chase a finger. A tap makes one of them say a short line in a speech bubble, in Irish, with the English beneath in small grey type that a grown-up can switch off.</p>
+<p><strong>3.2. Their lines are written in advance, never generated.</strong> A child never chats with a model; the Seanchaí stays in its own tab, for grown-ups and older learners. A first set:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Mochi</th>
+<th>Onigiri</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>greeting</td>
+<td><em>Dia duit! Is mise Mochi.</em></td>
+<td><em>Dia duit! Is mise Onigiri.</em></td>
+<td>Hello! I am Mochi / Onigiri.</td>
+</tr>
+<tr class="even">
+<td>reply</td>
+<td><em>Dia is Muire duit!</em></td>
+<td><em>Dia is Muire duit!</em></td>
+<td>(the answer to a greeting)</td>
+</tr>
+<tr class="odd">
+<td>a tap</td>
+<td><em>Meamh!</em></td>
+<td><em>Meamh, meamh!</em></td>
+<td>Miaow!</td>
+</tr>
+<tr class="even">
+<td>a jump</td>
+<td><em>Léim!</em></td>
+<td><em>Hop!</em></td>
+<td>Jump! / Hop!</td>
+</tr>
+<tr class="odd">
+<td>a good move</td>
+<td><em>Go hiontach!</em></td>
+<td><em>Maith thú!</em></td>
+<td>Wonderful! / Well done!</td>
+</tr>
+<tr class="even">
+<td>a bump at the wall</td>
+<td><em>Úps!</em></td>
+<td><em>Ó, an balla!</em></td>
+<td>Oops! / Oh, the wall!</td>
+</tr>
+<tr class="odd">
+<td>tired</td>
+<td><em>Tá tuirse orm.</em></td>
+<td><em>Codladh sámh!</em></td>
+<td>I’m tired. / Sleep well!</td>
+</tr>
+<tr class="even">
+<td>goodbye</td>
+<td><em>Slán abhaile!</em></td>
+<td><em>Slán go fóill!</em></td>
+<td>Safe home! / Bye for now!</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3.3. Naming things.</strong> In a game of <em>Cad é seo?</em> (“What is this?”), a creature holds up a picture (<em>cat</em>, <em>madra</em>, <em>úll</em>, <em>teach</em>, <em>báisín</em>) and the child taps the matching word. This gives the first reading in the corner, one word at a time, and draws on the app’s Words tab.</p>
+<p><strong>3.4. Their voices.</strong> For now the lines are text. Spoken Irish waits for ABAIR access (project context, section 4), which would give each creature a dialect of its own, for example Mochi in Connacht Irish and Onigiri in Munster Irish. General-purpose voices mispronounce Irish and are not to be used.</p>
+<h2>4. Room two: Pyon as Gaeilge</h2>
+<p><strong>4.1. The same game, an Irish keypad.</strong> The three keypads of Pyon (tricks, the square, the lamps) are kept exactly as they are: the same pictures, the same code points, the same rule. Only the names change. A key held says its name aloud, and in the Irish keypad that name is Irish.</p>
+<p><strong>4.2. The keys in Irish.</strong> Each is an imperative or a short phrase that a child would hear at home or in school:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>English · Japanese</th>
+<th>Irish</th>
+<th>Said</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>⤴</td>
+<td>jump · ジャンプ</td>
+<td><strong>léim</strong></td>
+<td>“lame”</td>
+</tr>
+<tr class="even">
+<td>🏃</td>
+<td>run · はしる</td>
+<td><strong>rith</strong></td>
+<td>“rih”</td>
+</tr>
+<tr class="odd">
+<td>↻</td>
+<td>flip · くるん</td>
+<td><strong>iompaigh</strong></td>
+<td>“um-pee”</td>
+</tr>
+<tr class="even">
+<td>💤</td>
+<td>nap · おひるね</td>
+<td><strong>néal</strong></td>
+<td>“nail”</td>
+</tr>
+<tr class="odd">
+<td>💬</td>
+<td>nya · にゃ</td>
+<td><strong>meamh</strong></td>
+<td>“myow”</td>
+</tr>
+<tr class="even">
+<td>♪</td>
+<td>sing · うた</td>
+<td><strong>can</strong></td>
+<td>“kon”</td>
+</tr>
+<tr class="odd">
+<td>❤</td>
+<td>heart · ハート</td>
+<td><strong>croí</strong></td>
+<td>“kree”</td>
+</tr>
+<tr class="even">
+<td>❗</td>
+<td>surprise · びっくり</td>
+<td><strong>ó!</strong></td>
+<td>“oh”</td>
+</tr>
+<tr class="odd">
+<td>⏳</td>
+<td>wait · まって</td>
+<td><strong>fan</strong></td>
+<td>“fon”</td>
+</tr>
+<tr class="even">
+<td>×2</td>
+<td>two times · にかい</td>
+<td><strong>faoi dhó</strong></td>
+<td>“fwee gho”</td>
+</tr>
+<tr class="odd">
+<td>×3</td>
+<td>three times · さんかい</td>
+<td><strong>faoi thrí</strong></td>
+<td>“fwee hree”</td>
+</tr>
+<tr class="even">
+<td>🛑</td>
+<td>stop · ストップ</td>
+<td><strong>stad</strong></td>
+<td>“stod”</td>
+</tr>
+<tr class="odd">
+<td>↑ ↓ ← →</td>
+<td>up, down, left, right</td>
+<td><strong>suas, síos, clé, deas</strong></td>
+<td>“soo-us, shee-us, klay, dyas”</td>
+</tr>
+<tr class="even">
+<td>Mochi, Onigiri, both</td>
+<td>もち, おにぎり, ふたり</td>
+<td><strong>Mochi, Onigiri, an bheirt</strong></td>
+<td>“un vershch”</td>
+</tr>
+<tr class="odd">
+<td>new line</td>
+<td>つぎ</td>
+<td><strong>líne nua</strong></td>
+<td>“leena noo-a”</td>
+</tr>
+<tr class="even">
+<td>💡near, 💡wall, 💡home</td>
+<td>となり, かべ, おうち</td>
+<td><strong>in aice, ag an mballa, sa bhaile</strong></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>🌑near, 🌑wall, 🌑home</td>
+<td>とおい, まんなか, おでかけ</td>
+<td><strong>i bhfad, sa lár, as baile</strong></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>🎲</td>
+<td>sometimes · ときどき</td>
+<td><strong>uaireanta</strong></td>
+<td>“oo-ar-anta”</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>never · ゼロ</td>
+<td><strong>náid</strong></td>
+<td>“naw-ij”</td>
+</tr>
+<tr class="even">
+<td>🔁</td>
+<td>again · もういちど</td>
+<td><strong>arís</strong></td>
+<td>“a-reesh”</td>
+</tr>
+</tbody>
+</table>
+<p>The sounds given are rough guides only, in the style of the app’s lessons; each dialect differs.</p>
+<p><strong>4.3. Grammar the keys teach without saying so.</strong> <em>Faoi dhó</em> and <em>faoi thrí</em> carry a séimhiú (<em>dó</em> → <em>dhó</em>, <em>trí</em> → <em>thrí</em>); <em>ag an mballa</em> carries an urú (<em>balla</em> → <em>mballa</em>); <em>sa bhaile</em> lenites again; <em>an bheirt</em> lenites after the article. A child who plays learns the shapes before the rules, and the Write tab later names them.</p>
+<p><strong>4.4. The worlds.</strong> The square and Kirakira Hop · Cubes come with Irish names for their places: Hidamari Meadow would become <em>Móinéar na Gréine</em> (“the meadow of the sun”), and the Shizuku flowers <em>bláthanna drúchta</em> (“dew flowers”). These are proposals for the owner, as the originals are his and Hikari’s.</p>
+<h2>5. Room three: Focail Pyon, Pyon’s text in Irish words</h2>
+<p><strong>5.1. What it is.</strong> Pyon already has a short text form, such as <code>×3 →; 💡near nya;</code>. <em>Focail Pyon</em> (“Pyon’s words”) is that same text with the Irish names of section 4.2 as its keywords:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pyon text</th>
+<th>Focail Pyon</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>×3 →;</code></td>
+<td><code>faoi thrí deas;</code></td>
+<td>three squares to the right</td>
+</tr>
+<tr class="even">
+<td><code>💡near nya;</code></td>
+<td><code>in aice meamh;</code></td>
+<td>says <em>meamh</em> only when the two are side by side</td>
+</tr>
+<tr class="odd">
+<td><code>Onigiri ↑ ⤴;</code></td>
+<td><code>Onigiri suas léim;</code></td>
+<td>Onigiri goes up a square and jumps</td>
+</tr>
+<tr class="even">
+<td><code>🔁 🌑home →;</code></td>
+<td><code>arís as baile deas;</code></td>
+<td>goes right again and again while away from home (at most 9 rounds)</td>
+</tr>
+<tr class="odd">
+<td><code>0 💤;</code></td>
+<td><code>náid néal;</code></td>
+<td>the nap is switched off</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5.2. It is not a new language.</strong> It is a new spelling of Pyon. Every Irish keyword maps to one Pyon code point, so a line in Focail Pyon becomes, word for word, the code points that PyonKernel and the page already read. The algebra, the guarded loop and the ceiling of 9 are Pyon’s own, unchanged. This keeps one language across CCN’s apps, as Pyon’s rule of one language in many worlds asks (<code>docs/one-language-many-worlds</code>).</p>
+<p><strong>5.3. Spelling help, not spelling punishment.</strong> A child who types <em>faoi thri</em> without the fada is understood, and the screen shows <em>faoi thrí</em> with the fada lit for a moment. A word that is not a key is underlined, and Mochi asks, <em>Cad é sin?</em> (“What’s that?”). This is the Write tab’s lesson on the fada, met in play.</p>
+<p><strong>5.4. Three views in step.</strong> Tapping a key writes its word into the text line, and typing a word lights its key; the creatures act at once. This is Pyon’s own design (design, sections 14 and 18), with Irish as the third language beside English and Japanese.</p>
+<p><strong>5.5. A note on the language standard.</strong> CCN’s language-design standard (<code>common/language-design.md</code>) is for algebraic languages of mathematics and physics. Focail Pyon is a lexicon over Pyon’s existing grammar, not a new algebra. The standard therefore applies only through Pyon itself, whose kernel already follows it.</p>
+<h2>6. Safety by design</h2>
+<p><strong>6.1. Nothing kept, nothing sent.</strong> The corner asks for no name, age, school or place. It saves no programs (the program spaces stay hidden, as in Pyon), and it plays stories in the page itself, using Pyon’s existing “who reads them: the page” setting, so nothing leaves the device. The creatures’ lines are fixed text, and no model answers a child.</p>
+<p><strong>6.2. Every Irish line is checked by a fluent speaker before release</strong> (project context, section 2), above all the creatures’ lines and the key names, which children will repeat.</p>
+<p><strong>6.3.</strong> Children’s use and its legal side are the owner’s to settle, and are not part of this proposal.</p>
+<h2>7. How it would be built, in steps</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>The Páistí tab and room one: creatures, fixed lines, <em>Cad é seo?</em></td>
+<td>the owner’s approval of this paper</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Room two: Pyon’s keypad with Irish names, read in the page</td>
+<td>where the Irish keypad lives (8.2)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Room three: Focail Pyon, the text line and its mapping to code points</td>
+<td>step 2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Irish names for the worlds of Kirakira Hop · Cubes</td>
+<td>the owner’s names (4.4)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Voices, a dialect for each creature</td>
+<td>ABAIR access</td>
+</tr>
+</tbody>
+</table>
+<p>Each step follows the house rules: GitHub Pages, installable, with the fast mode for phones; the build stamp and the service worker updated together; this library kept current; © 2026 Computational Classnotes · CC BY-NC-SA 4.0 on every page.</p>
+<h2>8. For the owner to decide</h2>
+<p><strong>8.1.</strong> Whether to build the corner at all, and its name (<em>Cúinne na bPáistí</em>, or another, such as <em>Clós Súgartha</em>, “the playground”).</p>
+<p><strong>8.2.</strong> Where the Irish keypad lives. Recommended: <strong>Irish becomes Pyon’s third language in ccn-pyon,</strong> beside English and Japanese, and the Gaelic app’s corner opens it. This keeps one Pyon, one kernel and one legend. The alternative is a copy inside ccn-gaelic, which would drift from Pyon over time.</p>
+<p><strong>8.3.</strong> Whether <em>Pyon</em> keeps its name in Irish, or is called <strong><em>Preab</em></strong> in the Irish app (<em>preab</em>, a hop or bounce, as ぴょん is). Recommended: keep <em>Pyon</em>, with <em>Preab!</em> as the creatures’ cry when they hop.</p>
+<p><strong>8.4.</strong> The Irish names of the worlds (4.4), and whether Mochi and Onigiri each have a dialect (3.4).</p>
+<hr />
+<p>© 2026 Computational Classnotes · CC BY-NC-SA 4.0</p>
+
+</main></body></html>
