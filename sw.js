@@ -1,8 +1,8 @@
 /* Gaeilge · Léigh agus Scríobh: service worker, so the app works offline.
    It caches only the app's own files, never the Seanchaí's answers (the kernel's calls are POSTs).
    VERSION changes with each release, so installed copies take the new one. © 2026 Computational Classnotes · CC BY-NC-SA 4.0 */
-const VERSION = 'gaeilge-2026.12.07-0637';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './library.html', './library/seanchai.html', './library/seanchai-sources.html', './library/spoken-irish-sources.html', './library/ogham.html',
+const VERSION = 'gaeilge-2026.12.07-1430';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './library.html', './news.json', './library/seanchai.html', './library/seanchai-sources.html', './library/spoken-irish-sources.html', './library/ogham.html',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
 
 self.addEventListener('install', (e) => {
@@ -26,6 +26,11 @@ self.addEventListener('fetch', (e) => {
       const net = fetch(req).then((res) => { c.put(req, res.clone()); return res; }).catch(() => hit);
       return hit || net;
     })));
+    return;
+  }
+  if (url.origin === self.location.origin && url.pathname.endsWith('/news.json')) {   // the news: network first, the cached copy offline
+    e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); return res; })
+      .catch(() => caches.match(req, { ignoreSearch: true })));
     return;
   }
   if (url.origin === self.location.origin) {

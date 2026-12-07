@@ -1,0 +1,26 @@
+# Nuacht: refresh news.json (Irish-language news only) once a day. © 2026 Computational Classnotes · CC BY-NC-SA 4.0
+name: News · Nuacht
+on:
+  schedule:
+    - cron: "20 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: news
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/update_news.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet -- news.json; then echo "No change"; exit 0; fi
+          git config user.name "Noor Hoshino"
+          git config user.email "noor@compclassnotes.com"
+          git add news.json
+          git commit -m "News: daily refresh ($(date -u +%Y-%m-%d))"
+          git push

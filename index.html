@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.07-0637';
-const APP_UPDATED = '7 December 2026, 06:37 UTC';
+const APP_BUILD = '2026.12.07-1430';
+const APP_UPDATED = '7 December 2026, 14:30 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaeilge · Léigh agus Scríobh — Read and write Irish</title>
@@ -144,6 +144,21 @@ textarea{width:100%;min-height:140px;resize:vertical;font-size:19px;line-height:
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .chips button{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 14px;border-radius:999px;font:500 14px var(--sans);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* News · Nuacht */
+.newsbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
+.newsbar .lbl{font:600 12px var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-right:2px}
+.newslist{display:grid;gap:12px;margin:10px 0 26px}
+.newsitem{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.newsitem .meta{font:13px var(--sans);color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.newsitem h3{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.3;margin:6px 0 2px}
+.newsitem h3 a{color:var(--fg);text-decoration:none} .newsitem h3 a:hover{text-decoration:underline}
+.newsitem .en{font:italic 15px/1.4 var(--serif);color:var(--muted);margin:0 0 4px}
+.newsitem p.sum{margin:6px 0 0;font:15px/1.5 var(--sans)}
+.newsitem .pin{color:var(--accent2);font-weight:600}
+@media (max-width:820px){ .newsbar{flex-wrap:nowrap} .newsbar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px} .newsbar .chips button{flex:none;padding:6px 11px;font-size:13px} }
+.srcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.srcgrid a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg);text-decoration:none;font:14px/1.4 var(--sans)}
+.srcgrid a b{display:block;color:var(--accent);font-size:15px} .srcgrid a span{color:var(--muted);font-size:13px}
 .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 22px}
 .wr{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-top:1px solid var(--line);align-items:baseline}
 .wr .g{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--accent)}
@@ -219,6 +234,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     <button role="tab" data-v="write" aria-selected="false">Write<i>Scríobh</i></button>
     <button role="tab" data-v="words" aria-selected="false">Words<i>Focail</i></button>
     <button role="tab" data-v="abc" aria-selected="false">Alphabets<i>Aibítrí</i></button>
+    <button role="tab" data-v="news" aria-selected="false">News<i>Nuacht</i></button>
     <button role="tab" data-v="ask" aria-selected="false">Seanchaí<i>Ask</i></button>
     <button role="tab" data-v="about" aria-selected="false">About<i>Eolas</i></button>
     <a class="tablink" href="library.html" title="The library: everything made for the project, the research papers included">Library<i>Leabharlann</i></a>
@@ -378,6 +394,19 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
   </section>
 
   <!-- ASK -->
+  <!-- NEWS -->
+  <section class="view" id="v-news">
+    <h1 class="page">News <span class="ga">Nuacht</span></h1>
+    <p class="lede">News about the Irish language, and nothing else: its speakers and learners, the Gaeltacht, Irish-medium schools, the language bodies and laws, North and South, and Irish-language media and culture. Headlines in Irish carry an English gist underneath, so they are reading practice too. Every item links to the original report.</p>
+    <div class="newsbar" id="newsTopics"><span class="lbl">Topic</span></div>
+    <div class="newsbar" id="newsLangs"><span class="lbl">Written in</span></div>
+    <div class="newslist" id="newsList"><p class="lede">Loading the news…</p></div>
+    <p style="font:13px var(--sans);color:var(--muted)" id="newsStamp"></p>
+    <h2 style="font-family:var(--serif);font-weight:600;margin:28px 0 6px">Where Irish-language news is made <span class="ga" style="font-size:.8em">Foinsí</span></h2>
+    <p class="lede">The outlets that report in Irish, and the bodies whose announcements shape the language’s future. Reading the first group every day is one of the best ways to improve your Irish.</p>
+    <div class="srcgrid" id="newsSources"></div>
+  </section>
+
   <section class="view" id="v-ask">
     <h1 class="page">An Seanchaí <span class="ga" style="font-style:normal;font-family:var(--sans);font-size:.5em;color:var(--muted)">the storyteller, who answers your questions</span></h1>
     <p class="lede">In Ireland the seanchaí was the keeper of stories and lore, welcome at every fireside. Ask yours anything about reading or writing Irish, in English or in Irish: what a word means, why it changed, how to say something, or what is wrong with a sentence. Answers come from the CCN Cloud. No key is needed: anyone may ask, and answers are limited in length. When you are offline, you get the matching notes from the lessons and the word list.</p>
@@ -396,7 +425,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     <article class="text" style="max-width:820px">
       <p><b>Gaeilge · Léigh agus Scríobh</b> helps Irish people, and anyone else, learn to read and write Irish. The explanations are in English; the practice is in Irish, in the standard spelling (An Caighdeán Oifigiúil), with notes on the three dialects, Munster, Connacht and Ulster, where they differ.</p>
       <h3>What is in it</h3>
-      <p>1. <b>Learn</b>: seven short lessons, each with a quick quiz. 2. <b>Read</b>: graded texts; tap any word for its meaning and the word it comes from; show them in the old Gaelic type if you wish. 3. <b>Write</b>: drills on the fada, séimhiú and urú, and a checker for your own sentences. 4. <b>Words</b>: a phrasebook with flashcards. 5. <b>Alphabets</b>: Ogham and the Gaelic type, with converters, an Ogham keyboard and practice. 6. <b>An Seanchaí</b> (the storyteller): questions, corrections and translations.</p>
+      <p>1. <b>Learn</b>: seven short lessons, each with a quick quiz. 2. <b>Read</b>: graded texts; tap any word for its meaning and the word it comes from; show them in the old Gaelic type if you wish. 3. <b>Write</b>: drills on the fada, séimhiú and urú, and a checker for your own sentences. 4. <b>Words</b>: a phrasebook with flashcards. 5. <b>Alphabets</b>: Ogham and the Gaelic type, with converters, an Ogham keyboard and practice. 6. <b>News</b>: news about the Irish language only, refreshed daily, with an English gist for headlines in Irish and a directory of the outlets and language bodies. 7. <b>An Seanchaí</b> (the storyteller): questions, corrections and translations.</p>
       <h3>Hearing Irish</h3>
       <p>Phone and computer voices rarely speak Irish well, so this app does not read aloud with them. For single words, teanglann.ie has recordings of native speakers in each dialect (linked from every word); for whole sentences, abair.ie, from Trinity College Dublin, speaks Irish in all three dialects.</p>
       <h3>A word of caution</h3>
@@ -659,12 +688,58 @@ function show(v) {
 }
 tabs.forEach((b) => b.onclick = () => show(b.dataset.v));
 
+/* ================= News · Nuacht ================= */
+const NEWS_TOPICS = [['all', 'All', 'Uile'], ['policy', 'Policy and law', 'Polasaí'], ['gaeltacht', 'Gaeltacht', 'Gaeltacht'], ['education', 'Education', 'Oideachas'],
+  ['north', 'The North', 'An Tuaisceart'], ['media', 'Media and culture', 'Meáin agus cultúr'], ['community', 'Community', 'Pobal']];
+const NEWS_LANGS = [['all', 'Both', 'Araon'], ['ga', 'Irish', 'Gaeilge'], ['en', 'English', 'Béarla']];
+const NEWS_SOURCES = [
+  ['Tuairisc.ie', 'https://tuairisc.ie/', 'Daily news site in Irish'],
+  ['Nós', 'https://nos.ie/', 'Magazine in Irish: culture, ideas, the language'],
+  ['Peig.ie', 'https://peig.ie/', 'Everything happening in Irish: events, courses, jobs'],
+  ['RTÉ Nuacht', 'https://www.rte.ie/gaeilge/', 'RTÉ’s news and features in Irish'],
+  ['Raidió na Gaeltachta', 'https://www.rte.ie/radio/rnag/nuacht-gaeltachta/', 'Nuacht Gaeltachta: news from the Gaeltacht'],
+  ['Nuacht TG4', 'https://www.tg4.ie/', 'TG4’s evening news in Irish'],
+  ['The Irish Times · Gaeilge', 'https://www.irishtimes.com/gaeilge/', 'Articles and columns in Irish'],
+  ['An Coimisinéir Teanga', 'https://www.coimisineir.ie/', 'The language rights watchdog (South)'],
+  ['Conradh na Gaeilge', 'https://cnag.ie/', 'The Gaelic League: campaigns, classes, Seachtain na Gaeilge'],
+  ['Foras na Gaeilge', 'https://www.forasnagaeilge.ie/', 'The all-island body for the language'],
+  ['Údarás na Gaeltachta', 'https://udaras.ie/', 'Development authority for the Gaeltacht'],
+  ['Gaelscoileanna', 'https://www.gaelscoileanna.ie/', 'Irish-medium schools'],
+  ['Gael Linn', 'https://www.gaellinn.ie/', 'Courses, competitions, music and the moot court'],
+  ['Comhluadar', 'https://comhluadar.ie/', 'Families raising children with Irish']];
+let newsData = null, newsTopic = 'all', newsLang = 'all';
+const newsDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric' });
+const topicName = (t) => { const x = NEWS_TOPICS.find((n) => n[0] === t); return x ? x[1] + ' · ' + x[2] : t; };
+function newsChips(box, list, get, set) {
+  box.insertAdjacentHTML('beforeend', '<span class="chips" style="margin:0">' + list.map(([v, en, ga]) =>
+    `<button type="button" data-v="${v}" aria-pressed="${get() === v}">${en}${ga !== en ? ' <span lang="ga" style="opacity:.75">· ' + ga + '</span>' : ''}</button>`).join('') + '</span>');
+  $$('button', box).forEach((b) => b.onclick = () => { set(b.dataset.v); $$('button', box).forEach((x) => x.setAttribute('aria-pressed', x === b)); renderNews(); });
+}
+function renderNews() {
+  const list = $('#newsList');
+  if (!newsData) return;
+  const items = (newsData.items || []).filter((i) => (newsTopic === 'all' || i.topic === newsTopic) && (newsLang === 'all' || i.lang === newsLang));
+  list.innerHTML = items.length ? items.map((i) => `<article class="newsitem">
+      <div class="meta"><span>${esc(newsDate(i.date))}</span><span>·</span><span>${esc(i.source)}</span><span class="tag">${esc(topicName(i.topic))}</span>${i.lang === 'ga' ? '<span class="tag">as Gaeilge</span>' : ''}${i.pinned ? '<span class="pin" title="Chosen and summarised by the editors">★ editors’ choice</span>' : ''}</div>
+      <h3 lang="${i.lang === 'ga' ? 'ga' : 'en'}"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3>
+      ${i.en ? `<p class="en">${esc(i.en)}</p>` : ''}${i.summary ? `<p class="sum">${esc(i.summary)}</p>` : ''}
+    </article>`).join('') : '<p class="lede">Nothing under this topic at present. Try “All”.</p>';
+}
+newsChips($('#newsTopics'), NEWS_TOPICS, () => newsTopic, (v) => newsTopic = v);
+newsChips($('#newsLangs'), NEWS_LANGS, () => newsLang, (v) => newsLang = v);
+$('#newsSources').innerHTML = NEWS_SOURCES.map(([n, u, d]) => `<a href="${u}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(d)}</span></a>`).join('');
+fetch('news.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then((d) => {
+  newsData = d; renderNews();
+  $('#newsStamp').textContent = 'News list updated ' + (d.updated || '') + '. Gathered daily from the outlets below and from Google News, kept only when the story is about the Irish language; items marked ★ were chosen and summarised by the editors.';
+}).catch(() => { $('#newsList').innerHTML = '<p class="lede">The news could not be loaded (you may be offline). The outlets below have it all.</p>'; });
+
 /* Home tiles */
 const TILES = [['learn', 'Learn', 'Foghlaim', 'Seven short lessons: the letters and the fada, broad and slender, séimhiú, urú, his/her/their, and the old Gaelic type.'],
   ['read', 'Read', 'Léigh', 'Graded texts, from “Dia dhuit” to proverbs. Tap any word for its meaning and why it changed.'],
   ['write', 'Write', 'Scríobh', 'Drills on the fada, séimhiú and urú, and a checker for your own sentences.'],
   ['words', 'Words', 'Focail', 'A phrasebook by topic, with flashcards and native speakers’ recordings on teanglann.ie.'],
   ['abc', 'The old alphabets', 'Aibítrí', 'Ogham, the “stick writing” of the standing stones, and the Gaelic type: read them, write your name in them, and practise.'],
+  ['news', 'News', 'Nuacht', 'News about the Irish language only: the Gaeltacht, schools, laws, North and South, media and culture, with an English gist for every Irish headline.'],
   ['ask', 'An Seanchaí', 'Ask', 'The storyteller, your guide to the language. '+'Ask what a word means, why it changed, how to say something, or have your Irish corrected.']];
 $('#homeTiles').innerHTML = TILES.map(([v, en, ga, p]) => `<div class="card tile" data-go="${v}"><span class="tag">${ga}</span><h3>${en}</h3><p>${p}</p></div>`).join('');
 $$('#homeTiles .tile').forEach((t) => t.onclick = () => show(t.dataset.go));
