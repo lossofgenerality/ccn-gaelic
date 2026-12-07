@@ -5,6 +5,7 @@ Writes the .html and .pdf beside the .md. Edit the .md, not the outputs.
 © 2026 Computational Classnotes · CC BY-NC-SA 4.0
 """
 import pathlib, re, subprocess, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent)); import topframe
 
 src = pathlib.Path(sys.argv[1])
 md = src.read_text(encoding="utf-8")
@@ -40,7 +41,7 @@ hr { border: 0; border-top: 1px solid #d9d2c3; margin: 18px 0 6px; }
 page = f"""<!DOCTYPE html>
 <!-- © 2026 Computational Classnotes · CC BY-NC-SA 4.0 · built from {src.name} by tools/make_paper.py: edit the .md, not this file. -->
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><style>{CSS}</style></head><body><main>
+<title>{title}</title><style>{CSS}{topframe.CSS}</style></head><body>{topframe.html("../", "paper")}<main>
 {body}
 </main></body></html>
 """
