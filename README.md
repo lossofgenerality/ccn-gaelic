@@ -2,7 +2,7 @@
 
 # Gaeilge · Léigh agus Scríobh — read and write Irish
 
-*Updated 7 December 2026, 06:34 UTC.*
+*Updated 16 December 2026.*
 
 1. **How it is delivered.** One installable web app, on GitHub Pages at one fixed address: **https://lossofgenerality.github.io/ccn-gaelic/**. It installs on computers, phones and tablets with its own icon, works offline (all but the Seanchaí), has an **Update** button that fetches the newest release at any time, and a **Fast** mode for phones (on by default there). How to install it on each device: [`docs/mobile.md`](docs/mobile.md). The decision behind this is CCN's for every app (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`).
 
@@ -26,18 +26,14 @@
 | `library.html` | the project's library page |
 | `library/seanchai.md`, `.html`, `.pdf` | *The Seanchaí: keeper of lore and teller of tales in Irish tradition*, a study from Irish sources |
 | `library/seanchai-sources.md`, `.html`, `.pdf` | *The Seanchaí: sources and archives*, its companion guide |
+| `library/spoken-irish-sources.md`, `.html`, `.pdf` | *Spoken Irish: sources and archives for pronunciation* |
+| `library/ogham.md`, `.html`, `.pdf` | *Ogham: the stick writing of the Irish* |
 | `tools/make_paper.py` | builds a paper's `.html` and `.pdf` from its `.md` (pandoc, headless Chromium): edit the `.md` only |
-| `kernel/ff_gaeilgekernel.nb` | the Seanchaí's kernel: one Input cell in the front end's own boxes, released by the owner; the same notebook goes in the owner's `noor-work/ccn-gaelic/` |
-| `_to_delete/` | for the owner to delete |
+| `kernel/ff_gaeilgekernel.nb` | the Seanchaí's kernel, a Wolfram Language notebook deployed to the CCN Cloud |
 | `docs/mobile.md`, `docs/screens/` | installing on each device, with screenshots |
 | `brand/` | the CCN mark |
 
-5. **The Seanchaí's kernel: the release** (`common/ccn-cloud-kernels.md`; `common/cloud-accounts.md`, section 3). It lives in the **ccn** account, because a public page calls it; its cell deploys only there (the account guard).
-   5.1. Claude builds and tests it with the cloud blocked, and leaves `ff_gaeilgekernel.nb` in the owner's `noor-work/ccn-gaelic/`.
-   5.2. Claude sends the line `mode = ccn` alone and waits for the owner's confirmation.
-   5.3. The owner, signed in to ccn: the keys once, in a new notebook closed without saving (`Gaeilge/passkey`, at least 20 characters, and `Gaeilge/apikey`, both `Permissions -> "Private"`); then opens `ff_gaeilgekernel.nb` fresh, evaluates its one cell, quits the kernel, and signs back in to ccn2.
-   5.4. The check: `curl -s -X POST https://www.wolframcloud.com/obj/ccn/GaeilgeKernel -d mode=ping`, a stranger's call.
-   5.5. **The keys follow Han Kitab** (owner, 7 December 2026: "look at Han Kitab there is no ccn key"; checked in han-kitab `index.html` and `wolfram/HanKitabKernel_v004.wl`): `ping` and `chat` are open to every reader with no key, and the page has no key box; the kernel itself caps each answer (1,500 tokens, 12 messages, 60,000 characters) and fixes the Seanchaí's instructions and the model. Any other mode needs the owner's pass key in `Gaeilge/passkey`. `Gaeilge/apikey` stays private in the CCN Cloud and never reaches the page.
+5. **The Seanchaí's kernel.** The Seanchaí answers through **GaeilgeKernel**, a Wolfram Language web service in the CCN Cloud, built from `kernel/ff_gaeilgekernel.nb`. Anyone may ask, with no key and no sign-in; the kernel caps each answer (1,500 tokens, 12 messages, 60,000 characters) and fixes the Seanchaí's instructions and the model. The service's own key stays private in the CCN Cloud and never reaches the page or this repository.
 
 6. **Pronunciation.** Phone and computer voices rarely speak Irish well, so the app does not read aloud with them; it links to teanglann.ie (native speakers, single words) and abair.ie (Trinity College Dublin, whole sentences). Speech through the ABAIR API is planned once access is granted.
 

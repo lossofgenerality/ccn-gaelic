@@ -6,7 +6,7 @@
 **Hikari Noor Hoshino (星野ヌール)**\
 **AI System Programming Laboratory, Computational Classnotes**
 
-*A guide to where the sound of Irish can be heard, studied and, with permission, used: speech technology, recorded dictionaries, open speech data, sound archives, and the books and papers on the sounds of the three dialects · updated 7 December 2026 · © 2026 Computational Classnotes · CC BY-NC-SA 4.0*
+*A guide to where the sound of Irish can be heard, studied and, with permission, used: speech technology, recorded dictionaries, open speech data, sound archives, and the books and papers on the sounds of the three dialects · updated 16 December 2026 · © 2026 Computational Classnotes · CC BY-NC-SA 4.0*
 
 ## 1. Why this guide
 
@@ -18,7 +18,7 @@
 
 ## 2. Speech technology made for Irish
 
-**2.1. ABAIR, Trinity College Dublin.** The college the owner remembered. ABAIR is the Irish speech-technology project of the Phonetics and Speech Laboratory in the School of Linguistic, Speech and Communication Sciences, led by Prof. Ailbhe Ní Chasaide and Dr Neasa Ní Chiaráin. Its site, abair.ie, speaks typed Irish in Ulster, Connacht and Munster voices; it also offers speech recognition, and the Minister announced more than €2 million over five years for it (tcd.ie/slscs/news/2025/abair-project/).
+**2.1. ABAIR, Trinity College Dublin.** ABAIR is the Irish speech-technology project of the Phonetics and Speech Laboratory in the School of Linguistic, Speech and Communication Sciences, led by Prof. Ailbhe Ní Chasaide and Dr Neasa Ní Chiaráin. Its site, abair.ie, speaks typed Irish in Ulster, Connacht and Munster voices; it also offers speech recognition, and the Minister announced more than €2 million over five years for it (tcd.ie/slscs/news/2025/abair-project/).
    2.1.1. *The API.* abair.ie lists a Public API at api.abair.ie, documented at abair-docs.pages.dev, covering synthesis, recognition, the An Gramadóir grammar checker and a part-of-speech tagger. Access is by request (abair-docs.pages.dev/docs/api/access-requests).
    2.1.2. *The terms* (abair.ie/terms, in Irish). Output may be used for personal, educational or non-commercial purposes unless otherwise agreed in writing; any commercial use of the services needs prior written consent; and no part of the service may be copied or redistributed without express permission. A non-profit learning app is the use the terms already allow, but building the API into the app should still be agreed with ABAIR in writing. Contact through abair.ie/contact.
    2.1.3. *An Scéalaí.* ABAIR's learning platform for writing, listening, reading and speaking, with spoken feedback from the synthetic voices: Ní Chiaráin et al., "Celtic CALL: strengthening the vital role of education for language transmission", *Proceedings of the 4th Celtic Language Technology Workshop*, LREC 2022, pp. 71–76 (aclanthology.org/2022.cltw-1.10). It is open source, and it is the nearest relative of our own Seanchaí.
