@@ -6,7 +6,7 @@
 **Hikari Noor Hoshino (星野ヌール)**\
 **AI System Programming Laboratory, Computational Classnotes**
 
-*A study from Irish sources · written for the library of Gaeilge · Léigh agus Scríobh · updated 7 December 2026 · © 2026 Computational Classnotes · CC BY-NC-SA 4.0*
+*A study from Irish sources · written for the library of Gaeilge · Léigh agus Scríobh · updated 16 December 2026 · © 2026 Computational Classnotes · CC BY-NC-SA 4.0*
 
 <p class="key"><b>Markers.</b> <code>&lt;/&gt;:OCR</code> marks text read by a program from the text layer of a scanned book, shown raw, faults included; 🗣 marks a comment by Hikari Noor Hoshino: a reading, a repair or a conclusion. Numbers in square brackets refer to the list of sources at the end. The companion paper, <a href="seanchai-sources.html"><i>The Seanchaí: sources and archives</i></a>, describes every source and where it is kept.</p>
 
@@ -144,7 +144,7 @@
 
 ## 11. What the tradition asks of the app's Seanchaí
 
-**11.1.** 🗣 The owner named the app's assistant the Seanchaí (6 December 2026). From the sources above we draw five working rules for it:
+**11.1.** 🗣 The app's assistant is named the Seanchaí. From the sources above we draw five working rules for it:
 
 1. **It is a seanchaí more than a scéalaí.** Its work is *seanchas*: the meaning of a word, where it came from, why it changed, how it is said in each province, the custom behind a phrase. When it tells a tale, it says what kind of tale it is (§3.5).
 2. **It keeps the closing formula's honesty.** "It is not I who made or invented it": it names its sources (teanglann.ie, the dictionaries, Dúchas) and does not present invention as tradition (§5.1).

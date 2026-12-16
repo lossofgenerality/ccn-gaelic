@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.07-0637';
-const APP_UPDATED = '7 December 2026, 06:37 UTC';
+const APP_BUILD = '2026.12.16-1541';
+const APP_UPDATED = '16 December 2026, 15:41 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaeilge · Léigh agus Scríobh — Read and write Irish</title>
@@ -158,6 +158,9 @@ textarea{width:100%;min-height:140px;resize:vertical;font-size:19px;line-height:
 .msg.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
 .msg.bot{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
 .msg.wait{opacity:.7;font-style:italic}
+.msg table.mdtab{border-collapse:collapse;margin:8px 0;font-size:14px;white-space:normal;display:block;overflow-x:auto;max-width:100%}
+.msg table.mdtab th,.msg table.mdtab td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.msg table.mdtab th{font-weight:600}
 .askrow{display:flex;gap:8px;margin-top:12px;align-items:flex-end}
 .askrow textarea{min-height:52px;height:52px;font:16px var(--sans)}
 .keyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:14px;color:var(--muted)}
@@ -997,7 +1000,24 @@ $('#askChips').onclick = (e) => { const b = e.target.closest('button'); if (b) s
 function setAskMode(k) { AM = k; $$('#askChips button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.a === k));
   $('#askIn').placeholder = { ask: 'e.g. Why is it “mo chara” but “ár gcara”?', correct: 'Paste or type your Irish here…', translate: 'Type English to put into Irish…', explain: 'e.g. bhfuil, or i mo chónaí' }[k]; }
 function addMsg(who, html) { const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; return d; }
-const md = (t) => esc(t.trim()).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>').replace(/^#{1,4}\s*(.+)$/gm, '<b>$1</b>');
+const mdInline = (t) => esc(t).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>').replace(/^#{1,4}\s*(.+)$/gm, '<b>$1</b>');
+/* The Seanchaí's answers are Markdown: inline marks, and tables drawn as tables, not as rows of pipes. */
+const mdRow = (l) => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+const md = (t) => {
+  const L = t.trim().split('\n'), out = []; let buf = [];
+  const flush = () => { if (buf.length) out.push({ text: buf.join('\n') }); buf = []; };
+  for (let i = 0; i < L.length; i++) {
+    if (/^\s*\|.*\|\s*$/.test(L[i]) && i + 1 < L.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(L[i + 1])) {
+      flush(); const head = mdRow(L[i]), rows = []; i += 2;
+      while (i < L.length && /^\s*\|.*\|\s*$/.test(L[i])) rows.push(mdRow(L[i++]));
+      i--;
+      out.push({ html: '<table class="mdtab"><thead><tr>' + head.map((c) => '<th>' + mdInline(c) + '</th>').join('') + '</tr></thead><tbody>'
+        + rows.map((r) => '<tr>' + head.map((_, k) => '<td>' + mdInline(r[k] || '') + '</td>').join('') + '</tr>').join('') + '</tbody></table>' });
+    } else buf.push(L[i]);
+  }
+  flush();
+  return out.map((b) => b.html || mdInline(b.text.replace(/^\n+|\n+$/g, ''))).join('');
+};
 addMsg('bot', 'Dia dhuit! Is mise an Seanchaí. Ask me anything about reading or writing Irish: a word, a rule, a sentence to check, or something to put into Irish. I explain in English, with Irish examples.');
 /* Offline: the lessons and the word list, searched. */
 function offline(q) {
