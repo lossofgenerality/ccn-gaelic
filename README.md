@@ -2,7 +2,7 @@
 
 # Seanchaí Taighde · Research Seanchaí — read and write Irish
 
-*Updated 24 December 2026, 20:40 UTC.*
+*Updated 24 December 2026, 20:53 UTC.*
 
 1. **How it is delivered.** One installable web app, on GitHub Pages at one fixed address: **https://lossofgenerality.github.io/ccn-gaelic/**. It installs on computers, phones and tablets with its own icon, works offline (all but the Seanchaí), has an **Update** button that fetches the newest release at any time, and a **Fast** mode for phones (on by default there). How to install it on each device: [`docs/mobile.md`](docs/mobile.md). The decision behind this is CCN's for every app (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`).
 
@@ -12,7 +12,7 @@
    3.1. **Learn** (Foghlaim): seven lessons, each with a quiz: the letters and the fada; broad and slender (caol le caol); the sounds of bh, ch, dh …; séimhiú; urú; *a* for his, her and their; the old Gaelic type and Ogham.
    3.2. **Read** (Léigh): graded texts, from *Dia dhuit* to proverbs; tap a word for its meaning, the word it comes from and why it changed, with links to native speakers’ recordings; 🔊 speaks a sentence or the whole text, at two speeds; English shown or hidden; any text in the old *cló Gaelach* (ḃ ċ ḋ … and ⁊).
    3.3. **Write** (Scríobh): drills, generated from the rules (fada; séimhiú after mo, do, a; urú after ár, bhur, i; his/her/their), checked at once and explained; and a checker for the reader's own sentences (missing séimhiú or urú, i before a vowel, ar an, missing fadas on common words, caol le caol).
-   3.4. **Words** (Focail): a phrasebook by topic, with flashcards.
+   3.4. **Words** (Focail): a phrasebook by topic, with flashcards; 🔊 speaks every word and phrase, as it does the underlined Irish in Learn.
    3.5. **Alphabets** (Aibítrí): **Ogham**, the “stick writing” (all twenty letters in their four groups and the five forfeda, with names, meanings and Unicode; a converter that writes any name on a standing stone, read from the bottom upwards, and along a line, with copyable Ogham text; an Ogham keyboard; practice reading letters and words), and the **cló Gaelach** (the eighteen letters and their names, the dot for séimhiú, ⁊ for agus; a converter; practice reading). The Ogham is drawn as SVG, so it needs no font and works offline and in Fast mode.
    3.6. **Réaltín, an Seanchaí** (the storyteller, an AI agent, named so by the page in every conversation): answers questions about the language, corrects Irish, translates into Irish and explains words (🔊 speaks the Irish in an answer, and only the Irish), through **GaeilgeKernel** in the CCN Cloud. Offline, it answers from the lessons and the word list.
    3.7. **Library** (Leabharlann): a link in the top menu to `library.html`, everything made for the project, the research papers included.
