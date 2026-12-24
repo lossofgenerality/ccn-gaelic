@@ -1,7 +1,7 @@
 {
-  "name": "Gaeilge · Léigh agus Scríobh",
+  "name": "Seanchaí Taighde · Research Seanchaí",
   "short_name": "Gaeilge",
-  "description": "Learn to read and write Irish: lessons on the fada, séimhiú and urú, graded reading, writing practice, a phrasebook and the Seanchaí. From Computational Classnotes.",
+  "description": "Learn to read and write Irish: lessons on the fada, séimhiú and urú, graded reading, writing practice, a phrasebook and Réaltín, an AI agent who answers questions. A non-profit research app from Computational Classnotes, to help preserve the language.",
   "id": "/ccn-gaelic/",
   "start_url": "./",
   "scope": "./",
