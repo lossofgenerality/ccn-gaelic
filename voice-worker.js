@@ -1,5 +1,5 @@
 /* Seanchaí Taighde · Research Seanchaí: the Irish voice, run on the reader's own device, away from the page's thread.
-   The model (VITS, trained on Mozilla Common Voice Irish by NeonGecko, BSD-3-Clause; ONNX form by the sherpa-onnx project)
+   The model (NeonGecko, BSD 3-Clause)
    is not part of this repository: it is fetched once, at the reader's word, from its publisher's page, and kept in the browser.
    Nothing the reader types or hears leaves the device. © 2026 Computational Classnotes · CC BY-NC-SA 4.0 */
 importScripts('vendor/ort/ort.wasm.min.js');
