@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.24-2250';
-const APP_UPDATED = '24 December 2026, 22:50 UTC';
+const APP_BUILD = '2026.12.24-2305';
+const APP_UPDATED = '24 December 2026, 23:05 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seanchaí Taighde · Research Seanchaí — Read and write Irish</title>
@@ -169,6 +169,7 @@ textarea{width:100%;min-height:140px;resize:vertical;font-size:19px;line-height:
 .flash .big{font-family:var(--serif);font-size:34px}
 /* ask */
 .chat{display:flex;flex-direction:column;gap:10px;min-height:260px;max-height:60vh;overflow:auto;padding:4px}
+.chat:has(>.msg:only-child){min-height:0}
 .msg{max-width:86%;padding:10px 14px;border-radius:14px;line-height:1.5;white-space:pre-wrap;font-size:15px}
 .msg.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
 .msg.bot{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
@@ -403,7 +404,6 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
   <!-- ASK -->
   <section class="view" id="v-ask">
     <h1 class="page">Réaltín, an Seanchaí <span class="ga" style="font-style:normal;font-family:var(--sans);font-size:.5em;color:var(--muted)">the storyteller, an AI agent</span></h1>
-    <p class="lede">In Ireland the seanchaí was the keeper of stories and lore, welcome at every fireside. Ours is Réaltín (“little star”), an AI agent and not a person. Ask her anything about reading or writing Irish, in English or in Irish: what a word means, why it changed, how to say something, or what is wrong with a sentence. Answers come from the CCN Cloud. No key is needed: anyone may ask, and answers are limited in length. When you are offline, you get the matching notes from the lessons and the word list.</p>
     <div class="card">
       <div class="keyrow"><span id="ccnState">Connecting to the CCN Cloud…</span></div>
       <div class="chips" id="askChips"></div>
@@ -420,6 +420,8 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
       <p><b>Seanchaí Taighde · Research Seanchaí</b> is a non-profit research app, made to help preserve the Irish language. It helps Irish people, and anyone else, learn to read and write Irish. The explanations are in English; the practice is in Irish, in the standard spelling (An Caighdeán Oifigiúil), with notes on the three dialects, Munster, Connacht and Ulster, where they differ.</p>
       <h3>What is in it</h3>
       <p>1. <b>Learn</b>: seven short lessons, each with a quick quiz. 2. <b>Read</b>: graded texts; tap any word for its meaning and the word it comes from; show them in the old Gaelic type if you wish. 3. <b>Write</b>: drills on the fada, séimhiú and urú, and a checker for your own sentences. 4. <b>Words</b>: a phrasebook with flashcards. 5. <b>Alphabets</b>: Ogham and the Gaelic type, with converters, an Ogham keyboard and practice. 6. <b>Réaltín, an Seanchaí</b> (the storyteller, an AI agent): questions, corrections and translations.</p>
+      <h3>Réaltín, an Seanchaí</h3>
+      <p>In Ireland the seanchaí was the keeper of stories and lore, welcome at every fireside. Ours is Réaltín (“little star”), an AI agent and not a person. Ask her anything about reading or writing Irish, in English or in Irish: what a word means, why it changed, how to say something, or what is wrong with a sentence. Answers come from the CCN Cloud. No key is needed: anyone may ask, and answers are limited in length. When you are offline, you get the matching notes from the lessons and the word list.</p>
       <h3>Hearing Irish</h3>
       <p>1. <b>🔊 in Learn, Read, Words and under Réaltín’s answers</b> speaks Irish aloud. Where your browser has an Irish voice of its own, that voice is used; some such voices send the sentence to the browser’s maker to be spoken. Otherwise the app offers an open Irish voice, fetched once (71 MB), which then speaks on your own device, offline too, and sends nothing anywhere.</p>
       <p>2. <b>It is a computer’s voice.</b> The open one was made from volunteers’ recordings, learners’ among them; it can blur short words, and it does not keep to one dialect. Use it to follow a text, not as a model of pronunciation.</p>
@@ -1108,7 +1110,7 @@ const md = (t) => {
   flush();
   return out.map((b) => b.html || mdInline(b.text.replace(/^\n+|\n+$/g, ''))).join('');
 };
-offerVoice(addMsg('bot', 'Dia dhuit! Is mise Réaltín, an Seanchaí: an AI agent, not a person. Ask me anything about reading or writing Irish: a word, a rule, a sentence to check, or something to put into Irish. I explain in English, with Irish examples.'));
+addMsg('bot', '<span lang="ga">Dia dhuit! Is mise Réaltín.</span>');
 /* Offline: the lessons and the word list, searched. */
 function offline(q) {
   const STOP = new Set('the and what does mean how why when which who where with this that there you your for are was were can say said please into from word words irish english about tell explain'.split(' '));
