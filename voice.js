@@ -121,12 +121,14 @@ function irishIn(el, known) {
   box.querySelectorAll('td,th,tr,p,li,div').forEach((x) => x.append('\n'));
   const bare = (s) => s.replace(/[\u0001\u0002“”"•*]/g, '').replace(/\s+/g, ' ').replace(/^[-–\s]+/, '').trim();
   const guide = (s) => /[A-ZÁÉÍÓÚ]{2}/.test(s) && s !== s.toUpperCase();     // a sound guide, such as GREE-un, is not Irish
+  const add = (x, set) => { const w = x.toLowerCase();     // a word set apart may be one that is also English: bean, fear
+    if (x && !guide(x) && (irish(x, known) || (set && w.length > 2 && !EN.has(w) && (GA.has(w) || (known && known(w)))))) out.push(x); };
   for (const s of box.textContent.split(/\n+|(?<=[.!?][\u0002”"]?)\s+/)) {
-    let whole = bare(s); if (!whole) continue;
-    const label = whole.match(/^([a-z][a-z ]*):\s+(?=\S)/i);                 // an English label, such as "Corrected:", is not spoken
-    if (label && !irish(label[1], known)) whole = whole.slice(label[0].length);
-    if (!guide(whole) && irish(whole, known)) { out.push(whole); continue; }
-    for (const m of s.matchAll(/\u0001([^\u0002]+)\u0002|“([^”]+)”|"([^"]+)"/g)) { const b = bare(m[1] || m[2] || m[3]); if (!guide(b) && irish(b, known)) out.push(b); }
+    const marked = [...s.matchAll(/\u0001([^\u0002]+)\u0002|“([^”]+)”|"([^"]+)"/g)].map((m) => m[1] || m[2] || m[3]);
+    const rest = bare(s.replace(/\u0001[^\u0002]+\u0002|“[^”]+”|"[^"]+"/g, ' '));
+    /* Irish set apart in a line that is otherwise not Irish: "grian (sun)", "Corrected: …". Only what is set apart is spoken. */
+    const parts = marked.length && /[a-záéíóú]/i.test(rest) && !irish(rest, known) ? marked : [s];
+    for (const p of parts) for (const x of p.split(/[()=:]|\s[–—-]\s/)) add(bare(x), parts === marked || (marked.length > 0 && !/[a-záéíóú]/i.test(rest)));     // and never a gloss or a label with it
   }
   const key = out.map((x) => clean(x).replace(/[.!?,]+$/, '')); return out.filter((x, i) => key.indexOf(key[i]) === i);
 }
