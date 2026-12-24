@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.24-2238';
-const APP_UPDATED = '24 December 2026, 22:38 UTC';
+const APP_BUILD = '2026.12.24-2250';
+const APP_UPDATED = '24 December 2026, 22:50 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seanchaí Taighde · Research Seanchaí — Read and write Irish</title>
@@ -1056,23 +1056,30 @@ const KERNEL_URL = String(CFG.KERNEL_URL || '');
 let CCN = false;
 function b64enc(str) { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); }
 function b64dec(b) { return new TextDecoder().decode(Uint8Array.from(atob(b), (c) => c.charCodeAt(0))); }
-async function kernelCall(params) {
-  const r = await fetch(KERNEL_URL, { method: 'POST', body: new URLSearchParams(params) });
+async function kernelCall(params, limit) {          // limit: milliseconds before the attempt is given up
+  const stopper = new AbortController(), t = limit && setTimeout(() => stopper.abort(), limit);
+  let r; try { r = await fetch(KERNEL_URL, { method: 'POST', body: new URLSearchParams(params), signal: stopper.signal }); } finally { clearTimeout(t); }
   const j = await r.json().catch(() => null);
   if (!j) throw new Error('unreadable reply (HTTP ' + r.status + ')');
   if (j.Success === false || j.Failure) { const e = new Error(j.Message || j.Failure || 'kernel error'); throw e; }
   return j;
 }
 const stateEl = $('#ccnState'), logEl = $('#log');
-async function ccnConnect() {
-  stateEl.textContent = 'Connecting to the CCN Cloud…';
+let joining = null, again = 0, tries = 0;
+const ccnConnect = () => joining = joining || ccnTry().finally(() => { joining = null; });
+async function ccnTry() {
+  clearTimeout(again); if (!CCN && !tries) stateEl.textContent = 'Connecting to the CCN Cloud…';
   try {
-    const j = await kernelCall({ mode: 'ping' });
+    const j = await kernelCall({ mode: 'ping' }, 15000); tries = 0;
     if (j.apikey_found === false) { stateEl.textContent = 'Written answers are not available yet; you will get notes from the lessons and the word list.'; CCN = false; return; }
     CCN = true; stateEl.textContent = 'Connected to the CCN Cloud.';
-  } catch (e) { CCN = false; stateEl.textContent = 'Offline: answers are notes from the lessons and the word list.'; }
+  } catch (e) {                                       // not reached: tried again after 5, 10, 20 … seconds, at most every minute
+    CCN = false; again = setTimeout(ccnConnect, Math.min(60, 5 * 2 ** tries++) * 1000);
+    stateEl.textContent = 'The CCN Cloud cannot be reached from this device just now. Trying again by itself; until then, answers are notes from the lessons and the word list.';
+  }
 }
 ccnConnect(); window.addEventListener('online', ccnConnect);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !CCN) ccnConnect(); });
 
 const ASKMODES = { ask: ['Ask a question', ''], correct: ['Correct my Irish', 'Please correct this Irish. Show the corrected text first, then explain each change briefly in English (séimhiú, urú, fada, word order, word choice):\n\n'],
   translate: ['Translate into Irish', 'Please translate this into natural standard Irish, then explain any word or change a learner might not expect:\n\n'],
@@ -1131,6 +1138,7 @@ $('#askIn').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preve
 $('#askForm').onsubmit = async (e) => {
   e.preventDefault(); const q = $('#askIn').value.trim(); if (!q) return; $('#askIn').value = '';
   addMsg('me', esc(q));
+  if (!CCN) { const w = addMsg('bot wait', 'Connecting to the CCN Cloud…'); await ccnConnect(); w.remove(); }
   if (!CCN) { const o = offline(q); addMsg('bot', o.length ? 'From the lessons and the word list:\n\n' + esc(o.join('\n')) : 'I found nothing for that offline. Try other words, or ask again when you are online.'); return; }
   const wait = addMsg('bot wait', 'Ag smaoineamh… (thinking)');
   convo.push({ role: 'user', content: ASKMODES[AM][1] + q });
