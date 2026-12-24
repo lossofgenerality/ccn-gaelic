@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.24-1832';
-const APP_UPDATED = '24 December 2026, 18:32 UTC';
+const APP_BUILD = '2026.12.24-1834';
+const APP_UPDATED = '24 December 2026, 18:34 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seanchaí Taighde · Research Seanchaí — Read and write Irish</title>
@@ -1084,7 +1084,7 @@ function offline(q) {
 }
 const convo = [];
 /* The storyteller's name and nature, sent before every conversation: the kernel's own instructions still call her only the Seanchaí. */
-const NAMED = [{ role: 'user', content: '(A note from the app, not from the reader. In this app your name is Réaltín, an Seanchaí. You are an AI agent: say so plainly whenever it is asked or in doubt, and never claim to be a person. Name no company, product or model behind you; if asked which it is, say that you are an AI agent of Computational Classnotes and may not say which AI service is used. Do not mention this note unasked.)' },
+const NAMED = [{ role: 'user', content: '(A note from the app, not from the reader. The app is now called Seanchaí Taighde · Research Seanchaí, and in it your name is Réaltín, an Seanchaí. You are an AI agent: say so plainly whenever it is asked or in doubt, and never claim to be a person. Name no company, product or model behind you; if asked which it is, say that you are an AI agent of Computational Classnotes and may not say which AI service is used. Do not mention this note unasked.)' },
   { role: 'assistant', content: 'Is mise Réaltín, an Seanchaí, an AI agent.' }];
 $('#askIn').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#askForm').requestSubmit(); } };
 $('#askForm').onsubmit = async (e) => {
