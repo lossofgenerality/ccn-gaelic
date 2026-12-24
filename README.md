@@ -2,7 +2,7 @@
 
 # Seanchaí Taighde · Research Seanchaí — read and write Irish
 
-*Updated 24 December 2026, 16:01 UTC.*
+*Updated 24 December 2026, 18:32 UTC.*
 
 1. **How it is delivered.** One installable web app, on GitHub Pages at one fixed address: **https://lossofgenerality.github.io/ccn-gaelic/**. It installs on computers, phones and tablets with its own icon, works offline (all but the Seanchaí), has an **Update** button that fetches the newest release at any time, and a **Fast** mode for phones (on by default there). How to install it on each device: [`docs/mobile.md`](docs/mobile.md). The decision behind this is CCN's for every app (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`).
 
@@ -14,7 +14,7 @@
    3.3. **Write** (Scríobh): drills, generated from the rules (fada; séimhiú after mo, do, a; urú after ár, bhur, i; his/her/their), checked at once and explained; and a checker for the reader's own sentences (missing séimhiú or urú, i before a vowel, ar an, missing fadas on common words, caol le caol).
    3.4. **Words** (Focail): a phrasebook by topic, with flashcards.
    3.5. **Alphabets** (Aibítrí): **Ogham**, the “stick writing” (all twenty letters in their four groups and the five forfeda, with names, meanings and Unicode; a converter that writes any name on a standing stone, read from the bottom upwards, and along a line, with copyable Ogham text; an Ogham keyboard; practice reading letters and words), and the **cló Gaelach** (the eighteen letters and their names, the dot for séimhiú, ⁊ for agus; a converter; practice reading). The Ogham is drawn as SVG, so it needs no font and works offline and in Fast mode.
-   3.6. **The Seanchaí** (the storyteller): answers questions about the language, corrects Irish, translates into Irish and explains words (🔊 speaks the Irish in an answer, and only the Irish), through **GaeilgeKernel** in the CCN Cloud. Offline, it answers from the lessons and the word list.
+   3.6. **Réaltín, an Seanchaí** (the storyteller, an AI agent, named so by the page in every conversation): answers questions about the language, corrects Irish, translates into Irish and explains words (🔊 speaks the Irish in an answer, and only the Irish), through **GaeilgeKernel** in the CCN Cloud. Offline, it answers from the lessons and the word list.
    3.7. **Library** (Leabharlann): a link in the top menu to `library.html`, everything made for the project, the research papers included.
 
 4. **Files.**
@@ -38,7 +38,7 @@
 5. **The Seanchaí's kernel.** The Seanchaí answers through **GaeilgeKernel**, a Wolfram Language web service in the CCN Cloud, built from `kernel/ff_gaeilgekernel.nb`. Anyone may ask, with no key and no sign-in; the kernel caps each answer (1,500 tokens, 12 messages, 60,000 characters) and fixes the Seanchaí's instructions and the model. The service's own key stays private in the CCN Cloud and never reaches the page or this repository.
 
 6. **Spoken Irish.** The app speaks with no key and no account. An English voice is never used for Irish.
-   6.1. *First, the browser's own Irish voice*, where it has one (ga-IE; Edge on a computer has two). Some such voices send the sentence to the browser's maker to be spoken.
+   6.1. *First, the browser's own Irish voice*, where it has one (ga-IE). Some such voices send the sentence to the browser's maker to be spoken.
    6.2. *Otherwise, an open Irish voice on the reader's device:* `vits-coqui-ga-cv`, by NeonGecko (BSD 3-Clause), trained on Mozilla Common Voice Irish (CC0). It is not in this repository: at the reader's word the app fetches it once (71 MB) from https://huggingface.co/csukuangfj/vits-coqui-ga-cv  , checks it against a fixed SHA-256 and keeps it in the browser, where it outlives an Update. Nothing read or typed is sent anywhere.
    6.3. *How good it is.* A speech recogniser that knows Irish misheard about 38 letters in 100 of the app's thirty reading sentences spoken by the open voice; short phrases came out worst. That is a rough measure, for the recogniser errs too, and no fluent speaker has yet judged the voice. It serves for following a text, not as a model of pronunciation, and the app says so.
    6.4. *For the true sound of a word* the app links to teanglann.ie (native speakers, each dialect).

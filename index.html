@@ -9,15 +9,15 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.24-1601';
-const APP_UPDATED = '24 December 2026, 16:01 UTC';
+const APP_BUILD = '2026.12.24-1832';
+const APP_UPDATED = '24 December 2026, 18:32 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seanchaí Taighde · Research Seanchaí — Read and write Irish</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B5E3B" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1712" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Learn to read and write Irish (Gaeilge): lessons on the fada, séimhiú and urú, graded reading, writing practice, a phrasebook and the Seanchaí, who answers questions. Computational Classnotes.">
+<meta name="description" content="Learn to read and write Irish (Gaeilge): lessons on the fada, séimhiú and urú, graded reading, writing practice, a phrasebook and Réaltín, an AI agent, who answers questions. Computational Classnotes.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -230,7 +230,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     <button role="tab" data-v="write" aria-selected="false">Write<i>Scríobh</i></button>
     <button role="tab" data-v="words" aria-selected="false">Words<i>Focail</i></button>
     <button role="tab" data-v="abc" aria-selected="false">Alphabets<i>Aibítrí</i></button>
-    <button role="tab" data-v="ask" aria-selected="false">Seanchaí<i>Ask</i></button>
+    <button role="tab" data-v="ask" aria-selected="false">Réaltín<i>Ask</i></button>
     <button role="tab" data-v="about" aria-selected="false">About<i>Eolas</i></button>
     <a class="tablink" href="library.html" title="The library: everything made for the project, the research papers included">Library<i>Leabharlann</i></a>
     <button class="hbtn" id="fastBtn" type="button" title="Fast mode: lighter page for phones">Fast<i id="fastState">off</i></button>
@@ -247,7 +247,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
         <div class="gabig">Fáilte!</div>
         <h1>Read and write Irish</h1>
         <p>For everyone who learnt some Irish at school, or never did, and wants to read it and write it with confidence. English is the language of the explanations; Irish is the language you practise.</p>
-        <p>Learn the few rules that make Irish spelling regular (the fada, broad and slender vowels, séimhiú and urú), read short graded texts with every word explained, practise writing with instant checking, and ask the Seanchaí, the storyteller, anything about the language.</p>
+        <p>Learn the few rules that make Irish spelling regular (the fada, broad and slender vowels, séimhiú and urú), read short graded texts with every word explained, practise writing with instant checking, and ask Réaltín, our AI storyteller, anything about the language.</p>
         <p class="ga" style="margin-top:10px">“Is fearr Gaeilge bhriste ná Béarla cliste.” <span style="font-style:normal;color:var(--muted);font-family:var(--sans);font-size:14px">Broken Irish is better than clever English.</span></p>
       </div>
       <div><div class="stone" aria-label="The word GAEILGE in Ogham"><span>᚛ᚌᚐᚓᚔᚂᚌᚓ᚜</span></div>
@@ -307,11 +307,11 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
       <div class="score" id="drillScore"></div>
     </div>
     <h1 class="page" style="margin-top:26px">Check my writing <span class="ga">Seiceáil mo chuid scríbhneoireachta</span></h1>
-    <p class="lede">Write a few sentences in Irish. The checker looks for the commonest slips (a missing séimhiú or urú, a missing fada on a common word, a spelling that breaks “caol le caol”). It knows the rules, not every word, so the Seanchaí can go further.</p>
+    <p class="lede">Write a few sentences in Irish. The checker looks for the commonest slips (a missing séimhiú or urú, a missing fada on a common word, a spelling that breaks “caol le caol”). It knows the rules, not every word, so Réaltín can go further.</p>
     <div class="card">
       <textarea id="myText" lang="ga" spellcheck="false" placeholder="Mar shampla: Tá mé i mo chónaí i Gaillimh. Is breá liom mo cara Seán."></textarea>
       <div class="keys" data-for="myText"></div>
-      <div class="toolbar" style="margin-top:8px"><button class="btn primary" id="checkBtn">Check</button><button class="btn" id="askFix">Ask the Seanchaí to correct it</button></div>
+      <div class="toolbar" style="margin-top:8px"><button class="btn primary" id="checkBtn">Check</button><button class="btn" id="askFix">Ask Réaltín to correct it</button></div>
       <ul class="issues" id="issues"></ul>
     </div>
   </section>
@@ -392,8 +392,8 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
 
   <!-- ASK -->
   <section class="view" id="v-ask">
-    <h1 class="page">An Seanchaí <span class="ga" style="font-style:normal;font-family:var(--sans);font-size:.5em;color:var(--muted)">the storyteller, who answers your questions</span></h1>
-    <p class="lede">In Ireland the seanchaí was the keeper of stories and lore, welcome at every fireside. Ask yours anything about reading or writing Irish, in English or in Irish: what a word means, why it changed, how to say something, or what is wrong with a sentence. Answers come from the CCN Cloud. No key is needed: anyone may ask, and answers are limited in length. When you are offline, you get the matching notes from the lessons and the word list.</p>
+    <h1 class="page">Réaltín, an Seanchaí <span class="ga" style="font-style:normal;font-family:var(--sans);font-size:.5em;color:var(--muted)">the storyteller, an AI agent</span></h1>
+    <p class="lede">In Ireland the seanchaí was the keeper of stories and lore, welcome at every fireside. Ours is Réaltín (“little star”), an AI agent and not a person. Ask her anything about reading or writing Irish, in English or in Irish: what a word means, why it changed, how to say something, or what is wrong with a sentence. Answers come from the CCN Cloud. No key is needed: anyone may ask, and answers are limited in length. When you are offline, you get the matching notes from the lessons and the word list.</p>
     <div class="card">
       <div class="keyrow"><span id="ccnState">Connecting to the CCN Cloud…</span></div>
       <div class="chips" id="askChips"></div>
@@ -409,18 +409,19 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     <article class="text" style="max-width:820px">
       <p><b>Seanchaí Taighde · Research Seanchaí</b> is a non-profit research app, made to help preserve the Irish language. It helps Irish people, and anyone else, learn to read and write Irish. The explanations are in English; the practice is in Irish, in the standard spelling (An Caighdeán Oifigiúil), with notes on the three dialects, Munster, Connacht and Ulster, where they differ.</p>
       <h3>What is in it</h3>
-      <p>1. <b>Learn</b>: seven short lessons, each with a quick quiz. 2. <b>Read</b>: graded texts; tap any word for its meaning and the word it comes from; show them in the old Gaelic type if you wish. 3. <b>Write</b>: drills on the fada, séimhiú and urú, and a checker for your own sentences. 4. <b>Words</b>: a phrasebook with flashcards. 5. <b>Alphabets</b>: Ogham and the Gaelic type, with converters, an Ogham keyboard and practice. 6. <b>An Seanchaí</b> (the storyteller): questions, corrections and translations.</p>
+      <p>1. <b>Learn</b>: seven short lessons, each with a quick quiz. 2. <b>Read</b>: graded texts; tap any word for its meaning and the word it comes from; show them in the old Gaelic type if you wish. 3. <b>Write</b>: drills on the fada, séimhiú and urú, and a checker for your own sentences. 4. <b>Words</b>: a phrasebook with flashcards. 5. <b>Alphabets</b>: Ogham and the Gaelic type, with converters, an Ogham keyboard and practice. 6. <b>Réaltín, an Seanchaí</b> (the storyteller, an AI agent): questions, corrections and translations.</p>
       <h3>Hearing Irish</h3>
-      <p>1. <b>🔊 in Read and under the Seanchaí’s answers</b> speaks Irish aloud. Where your browser has an Irish voice of its own (Edge on a computer has two), that voice is used; some such voices send the sentence to the browser’s maker to be spoken. Otherwise the app offers an open Irish voice, fetched once (71 MB), which then speaks on your own device, offline too, and sends nothing anywhere.</p>
+      <p>1. <b>🔊 in Read and under Réaltín’s answers</b> speaks Irish aloud. Where your browser has an Irish voice of its own, that voice is used; some such voices send the sentence to the browser’s maker to be spoken. Otherwise the app offers an open Irish voice, fetched once (71 MB), which then speaks on your own device, offline too, and sends nothing anywhere.</p>
       <p>2. <b>It is a computer’s voice.</b> The open one was made from volunteers’ recordings, learners’ among them; it can blur short words, and it does not keep to one dialect. Use it to follow a text, not as a model of pronunciation.</p>
       <p>3. <b>For the true sound of a word</b>, teanglann.ie has native speakers in each dialect, linked from every word.</p>
       <h3>A word of caution</h3>
-      <p>The lessons and the Seanchaí are careful, but they are not a native speaker. Anything public or official (a sign, a publication, a tattoo) should be checked by a fluent speaker of Irish.</p>
+      <p>The lessons and Réaltín are careful, but neither is a native speaker, and Réaltín, being an AI, can be wrong. Anything public or official (a sign, a publication, a tattoo) should be checked by a fluent speaker of Irish.</p>
       <h3>Install it</h3>
-      <p>Chrome or Edge on a computer or Android: the <b>Install</b> button. iPhone or iPad: Share, then Add to Home Screen. Once opened it works offline, except the Seanchaí (and the voice, until it has been fetched). <b>Update</b> fetches the newest release at any time and keeps your settings. <b>Fast</b> mode makes the page lighter on phones (it is on by default there).</p>
+      <p>On a computer or an Android phone: the <b>Install</b> button, in a browser that allows it. iPhone or iPad: Share, then Add to Home Screen. Once opened it works offline, except Réaltín (and the voice, until it has been fetched). <b>Update</b> fetches the newest release at any time and keeps your settings. <b>Fast</b> mode makes the page lighter on phones (it is on by default there).</p>
       <h3>Credits</h3>
       <p>Principal Investigator Lucval · Editors Dara, Lucia · Software FreeFormer · Agent Kirari-chan (キラリちゃん) · Programming: Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.</p>
-      <p>Proverbs and everyday phrases are traditional. Pronunciation links: teanglann.ie (Foras na Gaeilge). The open Irish voice: NeonGecko (BSD 3-Clause), trained on Mozilla Common Voice Irish (CC0), in the form published by the sherpa-onnx project; run by ONNX Runtime Web (MIT).</p>
+      <p>Proverbs and everyday phrases are traditional. Pronunciation links: teanglann.ie (Foras na Gaeilge). The open Irish voice: NeonGecko (BSD 3-Clause), trained on Mozilla Common Voice Irish (CC0), in the form published by the sherpa-onnx project (fetched from huggingface.co/csukuangfj/vits-coqui-ga-cv); run by ONNX Runtime Web (MIT).</p>
+      <p>On teaching a machine to speak Irish, this app draws on: William Lane, <i>Pronunciation-Supervised Text-to-Speech for Irish (Gaeilge)</i>, 28 October 2026, not yet published in print, <a href="https://arxiv.org/abs/2610.38384" target="_blank" rel="noopener">arxiv.org/abs/2610.38384</a>.</p>
       <p>Everything in the project: the <a href="library.html">Library</a>.</p>
       <p>© 2026 Computational Classnotes · CC BY-NC-SA 4.0</p>
     </article>
@@ -683,7 +684,7 @@ const TILES = [['learn', 'Learn', 'Foghlaim', 'Seven short lessons: the letters 
   ['write', 'Write', 'Scríobh', 'Drills on the fada, séimhiú and urú, and a checker for your own sentences.'],
   ['words', 'Words', 'Focail', 'A phrasebook by topic, with flashcards and native speakers’ recordings on teanglann.ie.'],
   ['abc', 'The old alphabets', 'Aibítrí', 'Ogham, the “stick writing” of the standing stones, and the Gaelic type: read them, write your name in them, and practise.'],
-  ['ask', 'An Seanchaí', 'Ask', 'The storyteller, your guide to the language. '+'Ask what a word means, why it changed, how to say something, or have your Irish corrected.']];
+  ['ask', 'Réaltín, an Seanchaí', 'Ask', 'The storyteller, an AI agent and your guide to the language. '+'Ask what a word means, why it changed, how to say something, or have your Irish corrected.']];
 $('#homeTiles').innerHTML = TILES.map(([v, en, ga, p]) => `<div class="card tile" data-go="${v}"><span class="tag">${ga}</span><h3>${en}</h3><p>${p}</p></div>`).join('');
 $$('#homeTiles .tile').forEach((t) => t.onclick = () => show(t.dataset.go));
 
@@ -722,7 +723,7 @@ const voiceBar = $('#voiceBar'); let hearing = null;
 function voiceSay(t) { voiceBar.hidden = !t; voiceBar.textContent = t; if (/\.$/.test(t)) setTimeout(() => { if (voiceBar.textContent === t) voiceBar.hidden = true; }, 9000); }
 /* Before the first download the reader is asked, and told the size. */
 const voiceLeave = (failed) => new Promise((yes) => {
-  voiceBar.innerHTML = '<b>Fetch the Irish voice?</b> ' + (failed ? 'Your browser’s own Irish voice did not answer.' : 'Your browser has no Irish voice of its own.') + ' An open one can be fetched (71 MB, once; about 15 MB more for the program that runs it), from huggingface.co. It then speaks on this device, offline too, and nothing you read or type is sent anywhere.<div class="toolbar"><button class="btn primary" data-y="1">Fetch it</button><button class="btn" data-y="0">Not now</button></div>';
+  voiceBar.innerHTML = '<b>Fetch the Irish voice?</b> ' + (failed ? 'Your browser’s own Irish voice did not answer.' : 'Your browser has no Irish voice of its own.') + ' An open one can be fetched (71 MB, once; about 15 MB more for the program that runs it), from its publisher’s page, outside this site (named under About). It then speaks on this device, offline too, and nothing you read or type is sent anywhere.<div class="toolbar"><button class="btn primary" data-y="1">Fetch it</button><button class="btn" data-y="0">Not now</button></div>';
   voiceBar.hidden = false; leaveOpen = yes;
   voiceBar.onclick = (e) => { const b = e.target.closest('[data-y]'); if (!b) return; voiceBar.onclick = null; leaveOpen = null; voiceBar.hidden = true; yes(b.dataset.y === '1'); };
 });
@@ -733,11 +734,11 @@ function hush() {
   if (hearing) { hearing.setAttribute('aria-pressed', 'false'); hearing = null; }
 }
 /* A second tap on the same button stops it. row(i): the element to mark while text i is spoken. */
-async function hear(btn, list, row) {
+async function hear(btn, list, row, files) {
   const same = hearing === btn; hush(); if (same || !list.length) return;
   hearing = btn; btn.setAttribute('aria-pressed', 'true');
-  await GaVoice.speak(list, { leave: voiceLeave, say: (t) => { if (hearing === btn) voiceSay(t); },
-    at: (i) => { $$('.sent.now').forEach((x) => x.classList.remove('now')); const el = i >= 0 && row && row(i); if (el) el.classList.add('now'); } });
+  const at = (i) => { $$('.sent.now').forEach((x) => x.classList.remove('now')); const el = i >= 0 && row && row(i); if (el) el.classList.add('now'); };
+  if (!(files && await GaVoice.recorded(files, { at })) && hearing === btn) await GaVoice.speak(list, { leave: voiceLeave, at, say: (t) => { if (hearing === btn) voiceSay(t); } });
   if (hearing === btn) { hearing = null; btn.setAttribute('aria-pressed', 'false'); }
 }
 /* Under an answer of the Seanchaí's: a button that speaks the Irish in it, and only the Irish. */
@@ -746,7 +747,9 @@ function offerVoice(el) {
   const s = document.createElement('span'); s.className = 'voice'; s.innerHTML = '<button class="hear" type="button" aria-pressed="false">🔊 Hear the Irish</button>';
   s.firstChild.onclick = (e) => hear(e.currentTarget, list); el.append(s);
 }
-$('#hearAll').onclick = (e) => hear(e.currentTarget, TEXTS[T].s.map((x) => x[0]), (i) => $$('#reading .sent')[i]);
+/* The reading texts are recorded, each sentence at its own pace and slowly: audio/t1-1.mp3, audio/t1-1-slow.mp3. */
+const recording = (n) => `audio/${TEXTS[T].id}-${n + 1}${GaVoice.slow ? '-slow' : ''}.mp3`;
+$('#hearAll').onclick = (e) => hear(e.currentTarget, TEXTS[T].s.map((x) => x[0]), (i) => $$('#reading .sent')[i], TEXTS[T].s.map((x, i) => recording(i)));
 const slowLabel = () => $('#hearSlow').setAttribute('aria-pressed', GaVoice.slow);
 $('#hearSlow').onclick = () => { GaVoice.slow = !GaVoice.slow; slowLabel(); hush(); }; slowLabel();
 
@@ -769,7 +772,7 @@ function openText(i) {
 }
 $('#reading').addEventListener('click', (e) => {
   const hb = e.target.closest('.hear');
-  if (hb) { const row = hb.closest('.sent'), n = $$('#reading .sent').indexOf(row); hear(hb, [TEXTS[T].s[n][0]], () => row); return; }
+  if (hb) { const row = hb.closest('.sent'), n = $$('#reading .sent').indexOf(row); hear(hb, [TEXTS[T].s[n][0]], () => row, [recording(n)]); return; }
   const w = e.target.closest('.w');
   if (!w) { const s = e.target.closest('.sent'); if (s) s.classList.toggle('show'); return; }
   $$('#reading .w.on').forEach((x) => x.classList.remove('on')); w.classList.add('on');
@@ -863,7 +866,7 @@ function checkText(txt) {
 $('#checkBtn').onclick = () => {
   const iss = checkText($('#myText').value);
   $('#issues').innerHTML = !$('#myText').value.trim() ? '' : iss.length ? iss.map(([a, b, why]) => `<li><span class="src">${esc(a)}</span>${b !== '?' ? ` → <b class="ga">${esc(b)}</b>` : ''}: ${esc(why)}</li>`).join('')
-    : '<li><span class="ok" style="color:var(--ok);font-weight:700">No slips found.</span> The checker knows the commonest rules only; for a full reading, ask the Seanchaí.</li>';
+    : '<li><span class="ok" style="color:var(--ok);font-weight:700">No slips found.</span> The checker knows the commonest rules only; for a full reading, ask Réaltín.</li>';
 };
 $('#askFix').onclick = () => { const t = $('#myText').value.trim(); if (!t) return; setAskMode('correct'); $('#askIn').value = t; show('ask'); $('#askForm').requestSubmit(); };
 
@@ -880,7 +883,7 @@ function drawWords() {
   if (WMODE === 'cards') { card = pick(list); flipped = false; drawCard(); return; }
   $('#wordOut').innerHTML = list.length ? '<div class="wl">' + list.map(([g, e, s]) => { const one = g.replace(/[?…]/g, '').trim().split(' ').length === 1;
     return `<div class="wr"><span class="g">${one ? `<a href="${TEANGLANN(g.toLowerCase())}" target="_blank" rel="noopener" title="Hear it on teanglann.ie">${esc(g)} 🔊</a>` : esc(g)}${s ? `<span class="s">roughly “${esc(s)}”</span>` : ''}</span><span class="e">${esc(e)}</span></div>`; }).join('') + '</div>'
-    : '<p class="hint">Nothing found. The Seanchaí can help with words not listed here.</p>';
+    : '<p class="hint">Nothing found. Réaltín can help with words not listed here.</p>';
 }
 function drawCard() {
   $('#wordOut').innerHTML = `<div class="flash" id="flash"><div><div class="hint">${flipped ? 'Irish' : 'English: what is it in Irish?'}</div><div class="big ${flipped ? 'ga' : ''}">${esc(flipped ? card[0] : card[1])}</div>
@@ -1068,7 +1071,7 @@ const md = (t) => {
   flush();
   return out.map((b) => b.html || mdInline(b.text.replace(/^\n+|\n+$/g, ''))).join('');
 };
-offerVoice(addMsg('bot', 'Dia dhuit! Is mise an Seanchaí. Ask me anything about reading or writing Irish: a word, a rule, a sentence to check, or something to put into Irish. I explain in English, with Irish examples.'));
+offerVoice(addMsg('bot', 'Dia dhuit! Is mise Réaltín, an Seanchaí: an AI agent, not a person. Ask me anything about reading or writing Irish: a word, a rule, a sentence to check, or something to put into Irish. I explain in English, with Irish examples.'));
 /* Offline: the lessons and the word list, searched. */
 function offline(q) {
   const STOP = new Set('the and what does mean how why when which who where with this that there you your for are was were can say said please into from word words irish english about tell explain'.split(' '));
@@ -1080,6 +1083,9 @@ function offline(q) {
   return [...new Set(out)].slice(0, 10).concat(iss.map(([a, b, why]) => `• ${a}${b !== '?' ? ' → ' + b : ''}: ${why}`));
 }
 const convo = [];
+/* The storyteller's name and nature, sent before every conversation: the kernel's own instructions still call her only the Seanchaí. */
+const NAMED = [{ role: 'user', content: '(A note from the app, not from the reader. In this app your name is Réaltín, an Seanchaí. You are an AI agent: say so plainly whenever it is asked or in doubt, and never claim to be a person. Name no company, product or model behind you; if asked which it is, say that you are an AI agent of Computational Classnotes and may not say which AI service is used. Do not mention this note unasked.)' },
+  { role: 'assistant', content: 'Is mise Réaltín, an Seanchaí, an AI agent.' }];
 $('#askIn').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#askForm').requestSubmit(); } };
 $('#askForm').onsubmit = async (e) => {
   e.preventDefault(); const q = $('#askIn').value.trim(); if (!q) return; $('#askIn').value = '';
@@ -1088,7 +1094,7 @@ $('#askForm').onsubmit = async (e) => {
   const wait = addMsg('bot wait', 'Ag smaoineamh… (thinking)');
   convo.push({ role: 'user', content: ASKMODES[AM][1] + q });
   try {
-    const j = await kernelCall({ mode: 'chat', payload_b64: b64enc(JSON.stringify({ max_tokens: 1500, messages: convo.slice(-10) })) });
+    const j = await kernelCall({ mode: 'chat', payload_b64: b64enc(JSON.stringify({ max_tokens: 1500, messages: NAMED.concat(convo.slice(-9)) })) });
     if (j.error) throw new Error(j.error);
     const t = b64dec(j.text_b64 || '');
     wait.innerHTML = md(t); wait.className = 'msg bot'; offerVoice(wait); convo.push({ role: 'assistant', content: t.trim() });
@@ -1118,7 +1124,7 @@ $('#installBtn').onclick = async () => {
   if (installed()) return say('The app is already installed.');
   if (location.protocol === 'file:') return say('Opened as a file, so it cannot be installed. Open its web address instead.');
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return say('On iPhone and iPad: tap Share, then Add to Home Screen.');
-  if (/Firefox/.test(navigator.userAgent)) return say('Firefox cannot install web apps. Open this page in Chrome or Edge, or on Android use the menu and Install.');
+  if (/Firefox/.test(navigator.userAgent)) return say('This browser cannot install web apps. Open this page in another, or on Android use the menu and Install.');
   say('No install offer yet. Check this is not a private window and the app is not already installed; otherwise use the browser menu: Install app (or Cast, save and share, then Install page as app).');
 };
 /* UPDATE: reinstall the app inside itself, on the user's click (common/app-delivery.md, 7) */
@@ -1127,7 +1133,7 @@ const busy = () => !!$('#log .msg.wait');
 if (/[?&]reinstall=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
 async function ccnReinstall() {
   if (location.protocol === 'file:') return say('Updating needs the app\'s web address.');
-  if (busy()) return say('Wait for the Seanchaí to finish, then update.');
+  if (busy()) return say('Wait for Réaltín to finish, then update.');
   say('Updating…');
   try { const r = await fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; }
   catch (e) { return say('No connection: the app was not changed. Try again online.'); }

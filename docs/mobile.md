@@ -8,7 +8,7 @@
 2. **Installing.**
    2.1. **iPhone and iPad (Safari):** Share, then *Add to Home Screen*.
    2.2. **Android (Chrome):** the **Install** button, or the menu, then *Install app*.
-   2.3. **Windows, macOS, Linux, ChromeOS (Chrome or Edge):** the **Install** button, or the install icon in the address bar.
+   2.3. **Windows, macOS, Linux, ChromeOS (in a browser that allows it):** the **Install** button, or the install icon in the address bar.
    2.4. Firefox cannot install web apps; the page still works in it.
 3. **Offline.** Once opened, Learn, Read, Write and Words work without a connection. The Seanchaí needs one (no key); offline, it answers from the lessons and the word list.
    3.1. **The voice** (🔊 in Read and under the Seanchaí's answers) works offline once the open Irish voice has been fetched: 71 MB, once, at your word; Wi-Fi is best. Update keeps it.

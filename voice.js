@@ -72,7 +72,7 @@ async function speak(list, { at = () => {}, say = () => {}, leave = async (faile
       try { for (; k < work.length && live(); k++) { at(work[k][0]); await utter(v, work[k][1]); } return; }
       catch (e) { if (!live()) return; failed = true; }                    // it needs a connection, or it failed: the voice on the device goes on from here
     }
-    if (!able()) return say('This browser cannot speak Irish. A current Chrome, Edge, Firefox or Safari can.');
+    if (!able()) return say('This browser cannot speak Irish. A newer one can.');
     if (!agreed && !(await kept())) { if (!(await leave(failed)) || !live()) return; agreed = true; }
     if (!live()) return;
     say('Getting the Irish voice ready…'); onProgress = (p) => say(p < 1 ? `Fetching the Irish voice: ${Math.floor(p * 100)}%` : 'Getting the Irish voice ready…');
@@ -86,6 +86,20 @@ async function speak(list, { at = () => {}, say = () => {}, leave = async (faile
     }
   } catch (e) { if (live()) say(navigator.onLine === false ? 'The Irish voice has not been fetched yet, and there is no connection.' : 'The Irish voice did not answer: ' + e.message + '.'); }
   finally { onProgress = null; if (live()) at(-1); }
+}
+
+/* recorded(files, hooks): plays recordings kept with the app, in order. Gives false when they cannot be had, so that a voice may speak instead. */
+async function recorded(files, { at = () => {} } = {}) {
+  stop(); const me = turn, live = () => me === turn;
+  if (!(window.AudioContext || window.webkitAudioContext)) return false;
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+  try {
+    const sound = await Promise.all(files.map(async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f);
+      const b = await r.arrayBuffer(); return new Promise((yes, no) => ctx.decodeAudioData(b, yes, no)); }));
+    for (let i = 0; i < sound.length && live(); i++) {
+      at(i); await play(sound[i].getChannelData(0), sound[i].sampleRate); if (live()) await new Promise((r) => setTimeout(r, 350)); }
+    if (live()) at(-1); return true;
+  } catch (e) { return !live(); }
 }
 
 /* ---------- which parts of an answer are Irish ---------- */
@@ -113,5 +127,5 @@ function irishIn(el, known) {
   }
   return out.filter((x, i) => out.indexOf(x) === i);
 }
-return { speak, stop, irishIn, irish, pieces, clean, kept, own, get slow() { return slow; }, set slow(v) { slow = !!v; try { localStorage.setItem('ga-slow', slow ? '1' : '0'); } catch (e) {} } };
+return { speak, recorded, stop, irishIn, irish, pieces, clean, kept, own, get slow() { return slow; }, set slow(v) { slow = !!v; try { localStorage.setItem('ga-slow', slow ? '1' : '0'); } catch (e) {} } };
 })();
