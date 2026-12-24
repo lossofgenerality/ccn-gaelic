@@ -1,8 +1,8 @@
 <img src="brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="180">
 
-# Gaeilge · Léigh agus Scríobh — read and write Irish
+# Seanchaí Taighde · Research Seanchaí — read and write Irish
 
-*Updated 24 December 2026, 15:30 UTC.*
+*Updated 24 December 2026, 16:01 UTC.*
 
 1. **How it is delivered.** One installable web app, on GitHub Pages at one fixed address: **https://lossofgenerality.github.io/ccn-gaelic/**. It installs on computers, phones and tablets with its own icon, works offline (all but the Seanchaí), has an **Update** button that fetches the newest release at any time, and a **Fast** mode for phones (on by default there). How to install it on each device: [`docs/mobile.md`](docs/mobile.md). The decision behind this is CCN's for every app (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`).
 

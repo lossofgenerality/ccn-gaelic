@@ -1,6 +1,6 @@
 <img src="../brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="180">
 
-# Gaeilge · Léigh agus Scríobh on phones, tablets and computers
+# Seanchaí Taighde · Research Seanchaí on phones, tablets and computers
 
 *Updated 24 December 2026, 15:30 UTC. The decision: one installable web app, no store builds by default (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`).*
 

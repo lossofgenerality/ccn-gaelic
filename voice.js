@@ -1,4 +1,4 @@
-/* Gaeilge · Léigh agus Scríobh: spoken Irish. Two voices, no key and no account:
+/* Seanchaí Taighde · Research Seanchaí: spoken Irish. Two voices, no key and no account:
    1. the browser's own Irish voice, where it has one (ga-IE in the browser's list);
    2. otherwise an open Irish voice that runs on the reader's device (voice-worker.js), fetched once with his leave.
    An English voice is never used for Irish. © 2026 Computational Classnotes · CC BY-NC-SA 4.0 */

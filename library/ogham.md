@@ -6,7 +6,7 @@
 **Hikari Noor Hoshino (星野ヌール)**\
 **AI System Programming Laboratory, Computational Classnotes**
 
-*A study of the oldest writing of the Irish language, the stones that carry it and the scholarship that reads them, with a guide to the corpora, archives, books and papers · companion to the Ogham lesson and the Alphabets tab of Gaeilge · Léigh agus Scríobh · updated 7 December 2026 · © 2026 Computational Classnotes · CC BY-NC-SA 4.0*
+*A study of the oldest writing of the Irish language, the stones that carry it and the scholarship that reads them, with a guide to the corpora, archives, books and papers · companion to the Ogham lesson and the Alphabets tab of Seanchaí Taighde · Research Seanchaí · updated 7 December 2026 · © 2026 Computational Classnotes · CC BY-NC-SA 4.0*
 
 ## 1. What ogham is
 
