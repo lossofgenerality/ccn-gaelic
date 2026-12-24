@@ -37,11 +37,21 @@ sup { font-size: 0.68em; line-height: 0; }
 sup a { text-decoration: none; font-weight: 600; }
 blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #1B5E3B; background: #F3F1E8; font-size: 9.6pt; }
 hr { border: 0; border-top: 1px solid #d9d2c3; margin: 18px 0 6px; }
+@media screen {
+html.dark { color-scheme: dark; }
+html.dark body { background: #0E1712; color: #E6ECE8; }
+html.dark main a { color: #74C99A; } html.dark h2 { border-bottom-color: #74C99A; }
+html.dark figcaption { color: #B4C0B8; } html.dark p.key { color: #E6ECE8; background: #1B2A21; }
+html.dark figure > img { background: #fff; border-color: #29382F; }
+html.dark img[src*="ccn-brand"] { content: url(../brand/ccn-brand-stacked-on-dark.png); }
+html.dark th, html.dark td { border-bottom-color: #29382F; } html.dark hr { border-top-color: #29382F; }
+html.dark th, html.dark code { background: #1B2A21; } html.dark blockquote { background: #15201A; border-left-color: #74C99A; }
+}
 """
 page = f"""<!DOCTYPE html>
 <!-- © 2026 Computational Classnotes · CC BY-NC-SA 4.0 · built from {src.name} by tools/make_paper.py: edit the .md, not this file. -->
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><style>{CSS}{topframe.CSS}</style></head><body>{topframe.html("../", "paper")}<main>
+<title>{title}</title><script src="../theme.js"></script><style>{CSS}{topframe.CSS}</style></head><body>{topframe.html("../", "paper")}<main>
 {body}
 </main></body></html>
 """
