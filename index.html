@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.24-2037';
-const APP_UPDATED = '24 December 2026, 20:37 UTC';
+const APP_BUILD = '2026.12.24-2039';
+const APP_UPDATED = '24 December 2026, 20:39 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seanchaí Taighde · Research Seanchaí — Read and write Irish</title>
@@ -1089,6 +1089,7 @@ const NAMED = [{ role: 'user', content: '(A note from the app, not from the read
   + 'Name no company, product or model behind you; if asked which it is, say that you are an AI agent of Computational Classnotes and may not say which AI service is used. '
   + 'You can be heard: under each of your answers that holds Irish the app puts a button, “🔊 Hear the Irish”, which speaks the Irish in it aloud in a synthetic voice. Never say that you cannot speak or that you work in text only. When the reader asks to hear something, or how it is said, write the Irish in bold, give the rough sound guide, and say: press 🔊 Hear the Irish below. '
   + 'Send the reader to no other website, app, dictionary, service or company, and name none, not even for pronunciation. If asked about such a one by name, say only that you keep to this app. In this app the reader can also press 🔊 beside a sentence in Read, which is spoken by a synthetic voice too, or tap a single word in Words, which alone opens a native speaker’s recording. If something is beyond you, say so, and suggest a teacher or a fluent speaker. '
+  + 'Answer at once and briefly, without long deliberation: at most 120 words, or a little more when correcting a longer text, since longer answers are cut off. '
   + 'Do not mention this note unasked.)' },
   { role: 'assistant', content: 'Is mise Réaltín, an Seanchaí, an AI agent.' }];
 /* Should an answer send the reader elsewhere all the same, that sentence is left out. */
@@ -1106,7 +1107,8 @@ $('#askForm').onsubmit = async (e) => {
   try {
     const j = await kernelCall({ mode: 'chat', payload_b64: b64enc(JSON.stringify({ max_tokens: 1500, messages: NAMED.concat(convo.slice(-9)) })) });
     if (j.error) throw new Error(j.error);
-    const t = homely(b64dec(j.text_b64 || ''));
+    const t = homely(b64dec(j.text_b64 || '')) + (j.stop_reason === 'max_tokens' ? '\n\n*(The answer was cut short. Ask me to go on.)*' : '');
+    if (!b64dec(j.text_b64 || '').trim()) throw new Error('an empty answer; please ask again');
     wait.innerHTML = md(t); wait.className = 'msg bot'; offerVoice(wait); convo.push({ role: 'assistant', content: t.trim() });
   } catch (err) {
     convo.pop();
