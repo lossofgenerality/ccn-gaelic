@@ -2,7 +2,7 @@
 
 # Seanchaí Taighde · Research Seanchaí — read and write Irish
 
-*Updated 24 December 2026, 22:37 UTC.*
+*Updated 24 December 2026, 22:50 UTC.*
 
 1. **How it is delivered.** One installable web app, on GitHub Pages at one fixed address: **https://lossofgenerality.github.io/ccn-gaelic/**. It installs on computers, phones and tablets with its own icon, works offline (all but the Seanchaí), has an **Update** button that fetches the newest release at any time, and a **Fast** mode for phones (on by default there). How to install it on each device: [`docs/mobile.md`](docs/mobile.md). The decision behind this is CCN's for every app (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`).
 
@@ -31,6 +31,8 @@
 | `library/spoken-irish-sources.md`, `.html`, `.pdf` | *Spoken Irish: sources and archives for pronunciation* |
 | `library/ogham.md`, `.html`, `.pdf` | *Ogham: the stick writing of the Irish* |
 | `tools/make_paper.py` | builds a paper's `.html` and `.pdf` from its `.md` (pandoc, headless Chromium): edit the `.md` only |
+| `art/ogham-stone.webp`, `art/stone-band.jpg` | the front page’s standing stone (GAEILGE in Ogham) and the stone behind the tiles’ Ogham: original renders, no photograph |
+| `tools/render_ogham_stone.py`, `tools/stone_band.py` | make the two pictures (Python) |
 | `kernel/ff_gaeilgekernel.nb` | the Seanchaí's kernel, a notebook deployed to the CCN Cloud |
 | `docs/mobile.md`, `docs/screens/` | installing on each device, with screenshots |
 | `brand/` | the CCN mark |
