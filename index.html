@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.16-1541';
-const APP_UPDATED = '16 December 2026, 15:41 UTC';
+const APP_BUILD = '2026.12.24-1530';
+const APP_UPDATED = '24 December 2026, 15:30 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaeilge · Léigh agus Scríobh — Read and write Irish</title>
@@ -116,6 +116,14 @@ article.text b.ga,article.text .ga{font-style:normal;font-weight:600}
 .w{cursor:pointer;border-radius:4px;padding:0 1px}
 .w:hover,.w.on{background:#F3DE9B;color:#1C231F}
 .sent .en{font-family:var(--sans);font-size:.72em;color:var(--muted);margin-top:2px}
+.hear{background:var(--surface);border:1px solid var(--line);color:var(--accent);border-radius:999px;padding:5px 11px;font:600 13px var(--sans);cursor:pointer;min-height:32px}
+.hear[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+#hearSlow[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sent{position:relative;padding-right:52px} .sent .hear{position:absolute;right:0;top:12px;padding:5px 9px}
+.sent.now .ir{background:var(--soft);border-radius:8px}
+.msg .voice{display:block;margin-top:9px;white-space:normal}
+#voiceBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:min(560px,calc(100vw - 24px));background:var(--surface);color:var(--fg);border:1px solid var(--accent);border-radius:14px;padding:12px 14px;font:14px/1.45 var(--sans);box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#voiceBar[hidden]{display:none} #voiceBar .toolbar{margin:10px 0 0}
 .hide-en .sent .en{display:none}
 .hide-en .sent.show .en{display:block}
 .gael .ir{font-family:var(--gael)}
@@ -275,6 +283,8 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
           </span>
           <button id="smaller" title="Smaller text">A−</button>
           <button id="larger" title="Larger text">A+</button>
+          <button id="hearAll" class="hear" type="button" aria-pressed="false">🔊 Listen</button>
+          <button id="hearSlow" type="button" aria-pressed="false" title="Speak more slowly">Slower</button>
         </div>
         <article class="text" id="reading"></article>
         <div class="gloss" id="gloss" role="status"></div>
@@ -401,14 +411,16 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
       <h3>What is in it</h3>
       <p>1. <b>Learn</b>: seven short lessons, each with a quick quiz. 2. <b>Read</b>: graded texts; tap any word for its meaning and the word it comes from; show them in the old Gaelic type if you wish. 3. <b>Write</b>: drills on the fada, séimhiú and urú, and a checker for your own sentences. 4. <b>Words</b>: a phrasebook with flashcards. 5. <b>Alphabets</b>: Ogham and the Gaelic type, with converters, an Ogham keyboard and practice. 6. <b>An Seanchaí</b> (the storyteller): questions, corrections and translations.</p>
       <h3>Hearing Irish</h3>
-      <p>Phone and computer voices rarely speak Irish well, so this app does not read aloud with them. For single words, teanglann.ie has recordings of native speakers in each dialect (linked from every word); for whole sentences, abair.ie, from Trinity College Dublin, speaks Irish in all three dialects.</p>
+      <p>1. <b>🔊 in Read and under the Seanchaí’s answers</b> speaks Irish aloud. Where your browser has an Irish voice of its own (Edge on a computer has two), that voice is used; some such voices send the sentence to the browser’s maker to be spoken. Otherwise the app offers an open Irish voice, fetched once (71 MB), which then speaks on your own device, offline too, and sends nothing anywhere.</p>
+      <p>2. <b>It is a computer’s voice.</b> The open one was made from volunteers’ recordings, learners’ among them; it can blur short words, and it does not keep to one dialect. Use it to follow a text, not as a model of pronunciation.</p>
+      <p>3. <b>For the true sound of a word</b>, teanglann.ie has native speakers in each dialect, linked from every word.</p>
       <h3>A word of caution</h3>
       <p>The lessons and the Seanchaí are careful, but they are not a native speaker. Anything public or official (a sign, a publication, a tattoo) should be checked by a fluent speaker of Irish.</p>
       <h3>Install it</h3>
-      <p>Chrome or Edge on a computer or Android: the <b>Install</b> button. iPhone or iPad: Share, then Add to Home Screen. Once opened it works offline, except the Seanchaí. <b>Update</b> fetches the newest release at any time and keeps your settings. <b>Fast</b> mode makes the page lighter on phones (it is on by default there).</p>
+      <p>Chrome or Edge on a computer or Android: the <b>Install</b> button. iPhone or iPad: Share, then Add to Home Screen. Once opened it works offline, except the Seanchaí (and the voice, until it has been fetched). <b>Update</b> fetches the newest release at any time and keeps your settings. <b>Fast</b> mode makes the page lighter on phones (it is on by default there).</p>
       <h3>Credits</h3>
       <p>Principal Investigator Lucval · Editors Dara, Lucia · Software FreeFormer · Agent Kirari-chan (キラリちゃん) · Programming: Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.</p>
-      <p>Proverbs and everyday phrases are traditional. Pronunciation links: teanglann.ie (Foras na Gaeilge). Speech: abair.ie (Trinity College Dublin).</p>
+      <p>Proverbs and everyday phrases are traditional. Pronunciation links: teanglann.ie (Foras na Gaeilge). The open Irish voice: NeonGecko (BSD 3-Clause), trained on Mozilla Common Voice Irish (CC0), in the form published by the sherpa-onnx project; run by ONNX Runtime Web (MIT).</p>
       <p>Everything in the project: the <a href="library.html">Library</a>.</p>
       <p>© 2026 Computational Classnotes · CC BY-NC-SA 4.0</p>
     </article>
@@ -416,6 +428,8 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
 </main>
 <footer class="ccn">© 2026 Computational Classnotes · CC BY-NC-SA 4.0 · <span id="buildLine"></span></footer>
 <div id="installMsg" role="status" hidden></div>
+<div id="voiceBar" role="status" hidden></div>
+<script src="voice.js"></script>
 
 <script>
 (function () {
@@ -655,6 +669,7 @@ const WORDS = {
 /* ================= Tabs ================= */
 const tabs = $$('nav.tabs [role=tab]');
 function show(v) {
+  hush();
   tabs.forEach((b) => { b.setAttribute('aria-selected', b.dataset.v === v); if (b.dataset.v === v && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
   $$('section.view').forEach((s) => s.classList.toggle('on', s.id === 'v-' + v));
   if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
@@ -702,6 +717,39 @@ $('#lessonNext').onclick = () => openLesson(L + 1);
 $('#lessonPractise').onclick = () => { setDrill(LESSONS[L].drill); show('write'); };
 openLesson(0);
 
+/* ================= Spoken Irish (voice.js) ================= */
+const voiceBar = $('#voiceBar'); let hearing = null;
+function voiceSay(t) { voiceBar.hidden = !t; voiceBar.textContent = t; if (/\.$/.test(t)) setTimeout(() => { if (voiceBar.textContent === t) voiceBar.hidden = true; }, 9000); }
+/* Before the first download the reader is asked, and told the size. */
+const voiceLeave = (failed) => new Promise((yes) => {
+  voiceBar.innerHTML = '<b>Fetch the Irish voice?</b> ' + (failed ? 'Your browser’s own Irish voice did not answer.' : 'Your browser has no Irish voice of its own.') + ' An open one can be fetched (71 MB, once; about 15 MB more for the program that runs it), from huggingface.co. It then speaks on this device, offline too, and nothing you read or type is sent anywhere.<div class="toolbar"><button class="btn primary" data-y="1">Fetch it</button><button class="btn" data-y="0">Not now</button></div>';
+  voiceBar.hidden = false; leaveOpen = yes;
+  voiceBar.onclick = (e) => { const b = e.target.closest('[data-y]'); if (!b) return; voiceBar.onclick = null; leaveOpen = null; voiceBar.hidden = true; yes(b.dataset.y === '1'); };
+});
+let leaveOpen = null;
+function hush() {
+  if (leaveOpen) { const f = leaveOpen; leaveOpen = null; voiceBar.onclick = null; f(false); }
+  GaVoice.stop(); voiceBar.hidden = true; $$('.sent.now').forEach((x) => x.classList.remove('now'));
+  if (hearing) { hearing.setAttribute('aria-pressed', 'false'); hearing = null; }
+}
+/* A second tap on the same button stops it. row(i): the element to mark while text i is spoken. */
+async function hear(btn, list, row) {
+  const same = hearing === btn; hush(); if (same || !list.length) return;
+  hearing = btn; btn.setAttribute('aria-pressed', 'true');
+  await GaVoice.speak(list, { leave: voiceLeave, say: (t) => { if (hearing === btn) voiceSay(t); },
+    at: (i) => { $$('.sent.now').forEach((x) => x.classList.remove('now')); const el = i >= 0 && row && row(i); if (el) el.classList.add('now'); } });
+  if (hearing === btn) { hearing = null; btn.setAttribute('aria-pressed', 'false'); }
+}
+/* Under an answer of the Seanchaí's: a button that speaks the Irish in it, and only the Irish. */
+function offerVoice(el) {
+  const list = GaVoice.irishIn(el, (w) => GLOSS.has(w) && !/^[a-z]{1,3}$/.test(w)); if (!list.length) return;
+  const s = document.createElement('span'); s.className = 'voice'; s.innerHTML = '<button class="hear" type="button" aria-pressed="false">🔊 Hear the Irish</button>';
+  s.firstChild.onclick = (e) => hear(e.currentTarget, list); el.append(s);
+}
+$('#hearAll').onclick = (e) => hear(e.currentTarget, TEXTS[T].s.map((x) => x[0]), (i) => $$('#reading .sent')[i]);
+const slowLabel = () => $('#hearSlow').setAttribute('aria-pressed', GaVoice.slow);
+$('#hearSlow').onclick = () => { GaVoice.slow = !GaVoice.slow; slowLabel(); hush(); }; slowLabel();
+
 /* ================= Read ================= */
 let T = 0, fs = 20;
 $('#readToc').innerHTML = TEXTS.map((t, i) => `<a data-i="${i}">${t.en} <small>${t.ga} · ${t.level}</small></a>`).join('');
@@ -712,14 +760,16 @@ function wordSpans(s, gael) {
     return GLOSS.has(k) || k ? `<span class="w" data-w="${esc(k)}">${esc(shown)}</span>` : esc(shown); }).join('');
 }
 function openText(i) {
-  T = i; const t = TEXTS[i], gael = $('#reading').classList.contains('gael');
+  hush(); T = i; const t = TEXTS[i], gael = $('#reading').classList.contains('gael');
   $$('#readToc a').forEach((a) => a.classList.toggle('on', +a.dataset.i === T));
   $('#reading').innerHTML = `<h2>${esc(gael ? toGaelic(t.ga) : t.ga)}</h2><p style="font-family:var(--sans);color:var(--muted);margin-top:0">${esc(t.en)} · ${esc(t.level)}</p>` +
-    t.s.map(([ir, en]) => `<div class="sent"><div class="ir">${wordSpans(ir, gael)}</div><div class="en">${esc(en)}</div></div>`).join('') +
-    `<div class="note">${esc(t.note)}</div><p style="font:13px var(--sans);color:var(--muted)">Hear whole sentences spoken in each dialect at <a href="https://abair.ie/en/synthesis" target="_blank" rel="noopener">abair.ie</a>. Tap a word for its meaning; tap a sentence’s blank space to show its English when English is hidden.</p>`;
+    t.s.map(([ir, en]) => `<div class="sent"><button class="hear" type="button" aria-pressed="false" aria-label="Hear this sentence">🔊</button><div class="ir">${wordSpans(ir, gael)}</div><div class="en">${esc(en)}</div></div>`).join('') +
+    `<div class="note">${esc(t.note)}</div><p style="font:13px var(--sans);color:var(--muted)">🔊 speaks a sentence in Irish. It is a computer’s voice, not a native speaker’s: for the true sound of a word, tap the word, then <b>Hear it</b>. Tap a word for its meaning; tap a sentence’s blank space to show its English when English is hidden.</p>`;
   $('#gloss').classList.remove('on');
 }
 $('#reading').addEventListener('click', (e) => {
+  const hb = e.target.closest('.hear');
+  if (hb) { const row = hb.closest('.sent'), n = $$('#reading .sent').indexOf(row); hear(hb, [TEXTS[T].s[n][0]], () => row); return; }
   const w = e.target.closest('.w');
   if (!w) { const s = e.target.closest('.sent'); if (s) s.classList.toggle('show'); return; }
   $$('#reading .w.on').forEach((x) => x.classList.remove('on')); w.classList.add('on');
@@ -1018,7 +1068,7 @@ const md = (t) => {
   flush();
   return out.map((b) => b.html || mdInline(b.text.replace(/^\n+|\n+$/g, ''))).join('');
 };
-addMsg('bot', 'Dia dhuit! Is mise an Seanchaí. Ask me anything about reading or writing Irish: a word, a rule, a sentence to check, or something to put into Irish. I explain in English, with Irish examples.');
+offerVoice(addMsg('bot', 'Dia dhuit! Is mise an Seanchaí. Ask me anything about reading or writing Irish: a word, a rule, a sentence to check, or something to put into Irish. I explain in English, with Irish examples.'));
 /* Offline: the lessons and the word list, searched. */
 function offline(q) {
   const STOP = new Set('the and what does mean how why when which who where with this that there you your for are was were can say said please into from word words irish english about tell explain'.split(' '));
@@ -1041,7 +1091,7 @@ $('#askForm').onsubmit = async (e) => {
     const j = await kernelCall({ mode: 'chat', payload_b64: b64enc(JSON.stringify({ max_tokens: 1500, messages: convo.slice(-10) })) });
     if (j.error) throw new Error(j.error);
     const t = b64dec(j.text_b64 || '');
-    wait.innerHTML = md(t); wait.className = 'msg bot'; convo.push({ role: 'assistant', content: t.trim() });
+    wait.innerHTML = md(t); wait.className = 'msg bot'; offerVoice(wait); convo.push({ role: 'assistant', content: t.trim() });
   } catch (err) {
     convo.pop();
     { const o = offline(q); wait.innerHTML = 'The CCN Cloud did not answer (' + esc(err.message) + ').' + (o.length ? '\n\nFrom the lessons and the word list:\n\n' + esc(o.join('\n')) : ''); }

@@ -6,7 +6,7 @@
 **Hikari Noor Hoshino (星野ヌール)**\
 **AI System Programming Laboratory, Computational Classnotes**
 
-*A guide to where the sound of Irish can be heard, studied and, with permission, used: speech technology, recorded dictionaries, open speech data, sound archives, and the books and papers on the sounds of the three dialects · updated 16 December 2026 · © 2026 Computational Classnotes · CC BY-NC-SA 4.0*
+*A guide to where the sound of Irish can be heard, studied and, with permission, used: speech technology, recorded dictionaries, open speech data, sound archives, and the books and papers on the sounds of the three dialects · updated 24 December 2026 · © 2026 Computational Classnotes · CC BY-NC-SA 4.0*
 
 ## 1. Why this guide
 
@@ -24,6 +24,11 @@
    2.1.3. *An Scéalaí.* ABAIR's learning platform for writing, listening, reading and speaking, with spoken feedback from the synthetic voices: Ní Chiaráin et al., "Celtic CALL: strengthening the vital role of education for language transmission", *Proceedings of the 4th Celtic Language Technology Workshop*, LREC 2022, pp. 71–76 (aclanthology.org/2022.cltw-1.10). It is open source, and it is the nearest relative of our own Seanchaí.
 
 **2.2. Brian Ó Raghallaigh, *Multi-dialect phonetisation for Irish text-to-speech synthesis: a modular approach*** (PhD, Trinity College Dublin, 2010; edepositireland.ie/handle/2262/79279). How Irish spelling is turned into the sounds of each dialect: the rules on which any "say this word" feature rests.
+
+**2.3. Other synthetic voices for Irish** (read on 24 December 2026).
+   2.3.1. *Glór Nua* (William Lane, Laneguage; weights Apache-2.0, huggingface.co/Laneguage/glor-nua-irish-tts-0.6b; paper arxiv.org/abs/2610.38384, 28 October 2026). Qwen3-TTS adapted to Irish with 12.8 hours of Common Voice speech and corrected against Wiktionary's pronunciations. By its author's measure a recogniser mishears 16 letters in 100 of its speech on unseen text, against 40 for his best voice trained from nothing. It leans to Munster, belongs to no identifiable speaker, and has not been judged by native listeners. The files are given to those who sign in and accept its conditions; at about 2.5 GB it suits recording sentences beforehand, not a phone.
+   2.3.2. *The Coqui Irish voice* (`ga/cv/vits`, NeonGecko, BSD 3-Clause; huggingface.co/neongeckocom/tts-vits-cv-ga; ONNX form huggingface.co/csukuangfj/vits-coqui-ga-cv, 71 MB). Trained on Common Voice Irish. Open, needs no key, and is small enough to run in a browser, but it blurs short phrases: a recogniser misheard about 38 letters in 100 of this app's reading sentences.
+   2.3.3. *Microsoft's Irish voices, Orla and Colm* (ga-IE). Offered by the Azure speech service with a key; in Edge on a computer a page may use the browser's own voices without one, the sentence being sent to Microsoft to be spoken.
 
 ## 3. Recorded dictionaries
 
@@ -72,6 +77,8 @@
 | Source | Listen and link | Reuse in the app |
 |---|---|---|
 | ABAIR synthesis and API | Yes | Non-commercial educational use allowed by its terms; agree API use in writing |
+| Glór Nua | Its samples | Apache-2.0, once its conditions are accepted |
+| Coqui Irish voice | Yes | BSD 3-Clause, with credit; fetched from its publisher, not copied here |
 | Teanglann.ie, Foclóir.ie | Yes | No licence stated; ask Foras na Gaeilge |
 | Logainm.ie | Yes | Ask Gaois, DCU |
 | Common Voice (Irish) | Yes | Open data; check each release's licence |
@@ -87,10 +94,12 @@
 
 **8.2. Next:** a *Doegen* corner in the library and Read tab, playing the 1928–31 recordings from doegen.ie with their transcriptions, under CC BY-NC 3.0, so that learners hear the old voices of each province.
 
-**8.3. With ABAIR's agreement:** the "Talking Irish" feature (idea 1.3 in the project's notes): the Seanchaí speaks its answers and the reading texts in the dialect the learner chooses, through api.abair.ie, with any key kept in the CCN Cloud and never in this repository.
+**8.3. Done, 24 December 2026: "Talking Irish" without a key.** The reading texts and the Irish in the Seanchaí's answers are spoken by the browser's own Irish voice, or else by the Coqui Irish voice on the reader's device (2.3.2, 2.3.3). ABAIR's API, asked for on 16 December 2026, is no longer waited for; the choice of dialect, which only ABAIR offers, waits with it.
+
+**8.4. Next:** the fixed reading texts recorded beforehand with a clearer voice, such as Glór Nua (2.3.1), and heard by a fluent speaker before they are published.
 
 ---
 
-*The addresses were read on 7 December 2026. Licences can change: read each source's terms again before reusing anything.*
+*The addresses were read on 7 December 2026, those of §2.3 on 24 December 2026. Licences can change: read each source's terms again before reusing anything.*
 
 © 2026 Computational Classnotes · CC BY-NC-SA 4.0
