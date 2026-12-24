@@ -15,7 +15,7 @@ header.top nav a.on{background:#fff;color:#1B5E3B}
 @media print{ header.top{display:none} }
 """
 TABS = [("home", "Home", "Baile"), ("learn", "Learn", "Foghlaim"), ("read", "Read", "Léigh"), ("write", "Write", "Scríobh"),
-        ("words", "Words", "Focail"), ("abc", "Alphabets", "Aibítrí"), ("ask", "Seanchaí", "Ask"), ("about", "About", "Eolas")]
+        ("words", "Words", "Focail"), ("abc", "Alphabets", "Aibítrí"), ("ask", "Réaltín", "Ask"), ("about", "About", "Eolas")]
 
 def html(root="", on="library", back=None):
     """root: path to the app's folder ('' or '../'); back: (href, label, irish) for an extra first item, e.g. back to the library."""
@@ -27,5 +27,5 @@ def html(root="", on="library", back=None):
     return ('<header class="top">'
             f'<a class="brand" href="{root}./"><svg viewBox="0 0 120 120" role="img" aria-label="Computational Classnotes"><rect width="120" height="120" rx="26" fill="#fa8f2b"/>'
             '<text x="60" y="78" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="50" letter-spacing="-2.5" fill="#17202b">CCN</text></svg>'
-            '<span>Gaeilge · Léigh agus Scríobh<small>Read and write Irish · Computational Classnotes</small></span></a>'
+            '<span>Seanchaí Taighde · Research Seanchaí<small>Read and write Irish · a non-profit research app · Computational Classnotes</small></span></a>'
             f'<nav aria-label="The app">{items}</nav></header>')

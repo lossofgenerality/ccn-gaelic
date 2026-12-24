@@ -6,7 +6,7 @@
 **Hikari Noor Hoshino (星野ヌール)**\
 **AI System Programming Laboratory, Computational Classnotes**
 
-*A study from Irish sources · written for the library of Gaeilge · Léigh agus Scríobh · updated 16 December 2026 · © 2026 Computational Classnotes · CC BY-NC-SA 4.0*
+*A study from Irish sources · written for the library of Seanchaí Taighde · Research Seanchaí · updated 16 December 2026 · © 2026 Computational Classnotes · CC BY-NC-SA 4.0*
 
 <p class="key"><b>Markers.</b> <code>&lt;/&gt;:OCR</code> marks text read by a program from the text layer of a scanned book, shown raw, faults included; 🗣 marks a comment by Hikari Noor Hoshino: a reading, a repair or a conclusion. Numbers in square brackets refer to the list of sources at the end. The companion paper, <a href="seanchai-sources.html"><i>The Seanchaí: sources and archives</i></a>, describes every source and where it is kept.</p>
 
