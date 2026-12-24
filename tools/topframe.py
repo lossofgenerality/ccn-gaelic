@@ -1,6 +1,7 @@
 """The app's top frame (brand and menu) for the library and the papers, so every page leads back to the app.
 Each menu item opens that tab of the app (index.html reads the #hash).
-index.html carries the same CSS: change both together. © 2026 Computational Classnotes · CC BY-NC-SA 4.0"""
+index.html carries the same CSS: change both together.
+Each page also loads theme.js in its <head>: the dark and light button. © 2026 Computational Classnotes · CC BY-NC-SA 4.0"""
 CSS = """
 /* the top bar, in the format of the Free Form site: light, one row, the mark with the name beneath it, orange buttons at the right */
 header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px 12px;padding:8px 24px;flex-wrap:wrap;background:#fff;color:#18202b;border-bottom:3px solid #fa8f2b;font-family:"IBM Plex Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -16,14 +17,16 @@ header.top .hbtns{display:flex;gap:8px;margin-left:auto}
 header.top .hbtns button{background:#fa8f2b;border:1px solid #e07610;border-radius:8px;color:#18202b;padding:4px 10px;font:700 13px/1.2 "IBM Plex Sans",Inter,system-ui,sans-serif;cursor:pointer}
 header.top .hbtns button:hover{background:#ffa64f}
 header.top .hbtns button i{color:#18202b}
-header.top .hbtns #fastBtn{background:#18202b;border-color:#18202b;color:#fff}
-header.top .hbtns #fastBtn i{color:#fff}
+header.top .hbtns .ink{background:#18202b;border-color:#18202b;color:#fff}
+header.top .hbtns .ink i{color:#fff}
+header.top .hbtns #themeBtn{width:36px;min-height:38px;padding:0;font-size:17px;line-height:1}
 header.top .hbtns button[hidden]{display:none}
-@media (prefers-color-scheme: dark){ header.top{background:#121417;color:#eceae6} header.top i{color:#c8c8d0} header.top .brand em{color:#f0a25a}
-  header.top .hbtns #fastBtn{background:#f3efe8;border-color:#f3efe8;color:#18202b} header.top .hbtns #fastBtn i{color:#18202b} }
+@media screen{ html.dark header.top{background:#121417;color:#eceae6} html.dark header.top nav i{color:#c8c8d0} html.dark header.top .brand em{color:#f0a25a}
+  html.dark header.top .hbtns .ink{background:#f3efe8;border-color:#f3efe8;color:#18202b} html.dark header.top .hbtns .ink i{color:#18202b} }
 @media (max-width:1140px){ header.top{padding:8px 16px 4px} header.top nav{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none} header.top nav::-webkit-scrollbar{display:none} }
 @media (max-width:480px){ header.top{padding:8px 10px 2px} header.top .brand .more{display:none} header.top .hbtns{gap:6px} }
-@media (max-width:360px){ header.top .hbtns{gap:4px} header.top .hbtns button{padding:4px 6px} }
+@media (max-width:388px){ header.top{column-gap:6px} header.top .hbtns{gap:4px} header.top .hbtns button{padding:4px 6px} header.top .hbtns #themeBtn{width:32px} }
+@media (max-width:345px){ header.top .hbtns i:not(#fastState){display:none} }
 @media print{ header.top{display:none} }
 """
 TABS = [("home", "Home", "Baile"), ("learn", "Learn", "Foghlaim"), ("read", "Read", "Léigh"), ("write", "Write", "Scríobh"),
@@ -40,4 +43,5 @@ def html(root="", on="library", back=None):
             f'<a class="brand" href="{root}./"><svg viewBox="0 0 120 120" role="img" aria-label="Computational Classnotes"><rect width="120" height="120" rx="26" fill="#fa8f2b"/>'
             '<text x="60" y="78" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="50" letter-spacing="-2.5" fill="#17202b">CCN</text></svg>'
             '<span>Seanchaí <em>Taighde</em><span class="more"> · Research Seanchaí</span></span></a>'
-            f'<nav aria-label="The app">{items}</nav></header>')
+            f'<nav aria-label="The app">{items}</nav>'
+            '<div class="hbtns"><button class="ink" id="themeBtn" type="button" title="Dark or light mode" aria-label="Dark or light mode">🌙</button></div></header>')

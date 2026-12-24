@@ -9,14 +9,14 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.24-2309';
-const APP_UPDATED = '24 December 2026, 23:09 UTC';
+const APP_BUILD = '2026.12.24-2320';
+const APP_UPDATED = '24 December 2026, 23:20 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seanchaí Taighde · Research Seanchaí — Read and write Irish</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#FA8F2B" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FA8F2B">
+<script src="theme.js"></script>
 <meta name="description" content="Learn to read and write Irish (Gaeilge): lessons on the fada, séimhiú and urú, graded reading, writing practice, a phrasebook and Réaltín, an AI agent, who answers questions. Computational Classnotes.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -39,11 +39,11 @@ const APP_UPDATED = '24 December 2026, 23:09 UTC';
 <style>
 :root{
   --bg:#F3F1E8; --surface:#FFFDF7; --fg:#1C231F; --muted:#5D6A62; --line:#DCD6C6;
-  --accent:#1B5E3B; --accent2:#B9832B; --soft:#E5EFE7; --ok:#15803d; --bad:#B42318;
+  --accent:#1B5E3B; --onaccent:#fff; --accent2:#B9832B; --soft:#E5EFE7; --ok:#15803d; --bad:#B42318;
   --serif:"Crimson Pro",Georgia,"Times New Roman",serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --gael:"Uncial Antiqua",var(--serif); --fs:20px;
 }
-@media (prefers-color-scheme: dark){ :root{
+@media screen{ html.dark{ color-scheme:dark; --onaccent:#0E1712;
   --bg:#0E1712; --surface:#15201A; --fg:#E6ECE8; --muted:#98A89E; --line:#29382F; --accent:#74C99A; --accent2:#E3B866; --soft:#1B2A21; --ok:#4ADE80; --bad:#F97066; } }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans)}
@@ -62,14 +62,16 @@ header.top .hbtns{display:flex;gap:8px;margin-left:auto}
 header.top .hbtns button{background:#fa8f2b;border:1px solid #e07610;border-radius:8px;color:#18202b;padding:4px 10px;font:700 13px/1.2 "IBM Plex Sans",Inter,system-ui,sans-serif;cursor:pointer}
 header.top .hbtns button:hover{background:#ffa64f}
 header.top .hbtns button i{color:#18202b}
-header.top .hbtns #fastBtn{background:#18202b;border-color:#18202b;color:#fff}
-header.top .hbtns #fastBtn i{color:#fff}
+header.top .hbtns .ink{background:#18202b;border-color:#18202b;color:#fff}
+header.top .hbtns .ink i{color:#fff}
+header.top .hbtns #themeBtn{width:36px;min-height:38px;padding:0;font-size:17px;line-height:1}
 header.top .hbtns button[hidden]{display:none}
-@media (prefers-color-scheme: dark){ header.top{background:#121417;color:#eceae6} header.top i{color:#c8c8d0} header.top .brand em{color:#f0a25a}
-  header.top .hbtns #fastBtn{background:#f3efe8;border-color:#f3efe8;color:#18202b} header.top .hbtns #fastBtn i{color:#18202b} }
+@media screen{ html.dark header.top{background:#121417;color:#eceae6} html.dark header.top nav i{color:#c8c8d0} html.dark header.top .brand em{color:#f0a25a}
+  html.dark header.top .hbtns .ink{background:#f3efe8;border-color:#f3efe8;color:#18202b} html.dark header.top .hbtns .ink i{color:#18202b} }
 @media (max-width:1140px){ header.top{padding:8px 16px 4px} header.top nav{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none} header.top nav::-webkit-scrollbar{display:none} }
 @media (max-width:480px){ header.top{padding:8px 10px 2px} header.top .brand .more{display:none} header.top .hbtns{gap:6px} }
-@media (max-width:360px){ header.top .hbtns{gap:4px} header.top .hbtns button{padding:4px 6px} }
+@media (max-width:388px){ header.top{column-gap:6px} header.top .hbtns{gap:4px} header.top .hbtns button{padding:4px 6px} header.top .hbtns #themeBtn{width:32px} }
+@media (max-width:345px){ header.top .hbtns i:not(#fastState){display:none} }
 @media print{ header.top{display:none} }
 main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
 section.view{display:none} section.view.on{display:block}
@@ -97,11 +99,11 @@ p.lede{color:var(--muted);margin:0 0 16px;max-width:760px;line-height:1.5}
 .tile p{margin:6px 0;color:var(--muted);font-size:14px;line-height:1.45}
 .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--accent);margin-right:4px}
 .btn,.toolbar button,.toolbar select{background:var(--surface);border:1px solid var(--line);color:var(--fg);padding:7px 12px;border-radius:10px;font:500 14px var(--sans);cursor:pointer;text-decoration:none;display:inline-block}
-.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{border:0!important;border-radius:0!important;background:var(--surface);color:var(--fg);padding:7px 12px;font:500 14px var(--sans);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--onaccent)}
 .side{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
 .toc{position:sticky;top:94px;font-size:14px}
 .toc a{display:block;padding:6px 8px;border-radius:8px;color:var(--fg);text-decoration:none;line-height:1.3;cursor:pointer}
@@ -120,8 +122,8 @@ article.text b.ga,article.text .ga{font-style:normal;font-weight:600}
 .quiz .q{margin:12px 0 6px;font-weight:600}
 .quiz .opts{display:flex;gap:6px;flex-wrap:wrap}
 .quiz .opts button{border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:7px 12px;border-radius:10px;cursor:pointer;font:15px var(--serif)}
-.quiz .opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
-.quiz .opts button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.quiz .opts button.right{background:var(--ok);color:var(--onaccent);border-color:var(--ok)}
+.quiz .opts button.wrong{background:var(--bad);color:var(--onaccent);border-color:var(--bad)}
 .quiz .why{color:var(--muted);font-size:13.5px;margin-top:4px}
 /* reading */
 .sent{padding:10px 0;border-top:1px solid var(--line)}
@@ -131,8 +133,8 @@ article.text b.ga,article.text .ga{font-style:normal;font-weight:600}
 .w:hover,.w.on{background:#F3DE9B;color:#1C231F}
 .sent .en{font-family:var(--sans);font-size:.72em;color:var(--muted);margin-top:2px}
 .hear{background:var(--surface);border:1px solid var(--line);color:var(--accent);border-radius:999px;padding:5px 11px;font:600 13px var(--sans);cursor:pointer;min-height:32px}
-.hear[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
-#hearSlow[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hear[aria-pressed=true]{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+#hearSlow[aria-pressed=true]{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
 .hear.mini{padding:2px 8px;font-size:12px;vertical-align:middle}
 b[data-say]{font:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px} b[data-say][aria-pressed=true]{background:#F3DE9B;color:#1C231F;border-radius:4px}
 .sent{position:relative;padding-right:52px} .sent .hear{position:absolute;right:0;top:12px;padding:5px 9px}
@@ -167,7 +169,7 @@ textarea{width:100%;min-height:140px;resize:vertical;font-size:19px;line-height:
 .searchbar input{flex:1;min-width:200px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:16px var(--sans)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .chips button{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 14px;border-radius:999px;font:500 14px var(--sans);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chips button[aria-pressed=true]{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
 .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 22px}
 .wr{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-top:1px solid var(--line);align-items:baseline}
 .wr .g{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--accent)}
@@ -180,7 +182,7 @@ textarea{width:100%;min-height:140px;resize:vertical;font-size:19px;line-height:
 .chat{display:flex;flex-direction:column;gap:10px;min-height:260px;max-height:60vh;overflow:auto;padding:4px}
 .chat:has(>.msg:only-child){min-height:0}
 .msg{max-width:86%;padding:10px 14px;border-radius:14px;line-height:1.5;white-space:pre-wrap;font-size:15px}
-.msg.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.msg.me{align-self:flex-end;background:var(--accent);color:var(--onaccent);border-bottom-right-radius:4px}
 .msg.bot{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
 .msg.wait{opacity:.7;font-style:italic}
 .msg table.mdtab{border-collapse:collapse;margin:8px 0;font-size:14px;white-space:normal;display:block;overflow-x:auto;max-width:100%}
@@ -207,7 +209,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
 .ogq{display:flex;gap:16px;align-items:center;flex-wrap:wrap} .ogq .opts{display:flex;gap:8px;flex-wrap:wrap}
 .ogq .opts button{border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:8px 14px;border-radius:10px;cursor:pointer;font:18px var(--serif)}
 .ogq .opts button.ok{background:#d7efe0;border-color:var(--accent)} .ogq .opts button.no{background:#f6d9d6}
-@media (prefers-color-scheme: dark){ .ogq .opts button.ok{background:#1f4a33} .ogq .opts button.no{background:#4a2420} }
+@media screen{ html.dark .ogq .opts button.ok{background:#1f4a33} html.dark .ogq .opts button.no{background:#4a2420} }
 .gtype{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0}
 .gtype div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
 .gtype b{display:block;font:30px var(--gael);color:var(--accent);line-height:1.2} .gtype span{display:block;font-size:13px;color:var(--muted)} .gtype i{font-family:var(--serif);font-size:14px}
@@ -248,7 +250,8 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     <a class="tablink" href="library.html" title="The library: everything made for the project, the research papers included">Library<i>Leabharlann</i></a>
   </nav>
   <div class="hbtns">
-    <button id="fastBtn" type="button" title="Fast mode: lighter page for phones">Fast<i id="fastState">off</i></button>
+    <button class="ink" id="themeBtn" type="button" title="Dark or light mode" aria-label="Dark or light mode">🌙</button>
+    <button class="ink" id="fastBtn" type="button" title="Fast mode: lighter page for phones">Fast<i id="fastState">off</i></button>
     <button id="ccn-update" type="button" title="Fetch the newest release of the app">Update<i>Nuashonraigh</i></button>
     <button id="installBtn" type="button" title="Install the app">Install<i>Suiteáil</i></button>
   </div>
