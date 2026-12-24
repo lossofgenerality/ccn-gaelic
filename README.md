@@ -29,6 +29,8 @@
 | `library/spoken-irish-sources.md`, `.html`, `.pdf` | *Spoken Irish: sources and archives for pronunciation* |
 | `library/ogham.md`, `.html`, `.pdf` | *Ogham: the stick writing of the Irish* |
 | `tools/make_paper.py` | builds a paper's `.html` and `.pdf` from its `.md` (pandoc, headless Chromium): edit the `.md` only |
+| `art/ogham-stone.webp`, `art/stone-band.jpg` | the front page’s standing stone (GAEILGE in Ogham) and the stone behind the tiles’ Ogham: original renders, no photograph |
+| `tools/render_ogham_stone.py`, `tools/stone_band.py` | make the two pictures (Python; the first with Blender’s `bpy`) |
 | `kernel/ff_gaeilgekernel.nb` | the Seanchaí's kernel, a Wolfram Language notebook deployed to the CCN Cloud |
 | `docs/mobile.md`, `docs/screens/` | installing on each device, with screenshots |
 | `brand/` | the CCN mark |
