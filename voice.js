@@ -119,13 +119,16 @@ function irishIn(el, known) {
   box.querySelectorAll('b,i').forEach((x) => { x.replaceWith('\u0001' + x.textContent + '\u0002'); });
   box.querySelectorAll('table').forEach((x) => x.prepend('\n'));
   box.querySelectorAll('td,th,tr,p,li,div').forEach((x) => x.append('\n'));
-  const bare = (s) => s.replace(/[\u0001\u0002“”"•*]/g, '').replace(/\s+/g, ' ').trim();
+  const bare = (s) => s.replace(/[\u0001\u0002“”"•*]/g, '').replace(/\s+/g, ' ').replace(/^[-–\s]+/, '').trim();
+  const guide = (s) => /[A-ZÁÉÍÓÚ]{2}/.test(s) && s !== s.toUpperCase();     // a sound guide, such as GREE-un, is not Irish
   for (const s of box.textContent.split(/\n+|(?<=[.!?][\u0002”"]?)\s+/)) {
-    const whole = bare(s); if (!whole) continue;
-    if (irish(whole, known)) { out.push(whole); continue; }
-    for (const m of s.matchAll(/\u0001([^\u0002]+)\u0002|“([^”]+)”|"([^"]+)"/g)) { const b = bare(m[1] || m[2] || m[3]); if (irish(b, known)) out.push(b); }
+    let whole = bare(s); if (!whole) continue;
+    const label = whole.match(/^([a-z][a-z ]*):\s+(?=\S)/i);                 // an English label, such as "Corrected:", is not spoken
+    if (label && !irish(label[1], known)) whole = whole.slice(label[0].length);
+    if (!guide(whole) && irish(whole, known)) { out.push(whole); continue; }
+    for (const m of s.matchAll(/\u0001([^\u0002]+)\u0002|“([^”]+)”|"([^"]+)"/g)) { const b = bare(m[1] || m[2] || m[3]); if (!guide(b) && irish(b, known)) out.push(b); }
   }
-  return out.filter((x, i) => out.indexOf(x) === i);
+  const key = out.map((x) => clean(x).replace(/[.!?,]+$/, '')); return out.filter((x, i) => key.indexOf(key[i]) === i);
 }
 return { speak, recorded, stop, irishIn, irish, pieces, clean, kept, own, get slow() { return slow; }, set slow(v) { slow = !!v; try { localStorage.setItem('ga-slow', slow ? '1' : '0'); } catch (e) {} } };
 })();
