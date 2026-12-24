@@ -20,7 +20,7 @@
 
 **2.1. ABAIR, Trinity College Dublin.** ABAIR is the Irish speech-technology project of the Phonetics and Speech Laboratory in the School of Linguistic, Speech and Communication Sciences, led by Prof. Ailbhe Ní Chasaide and Dr Neasa Ní Chiaráin. Its site, abair.ie, speaks typed Irish in Ulster, Connacht and Munster voices; it also offers speech recognition, and the Minister announced more than €2 million over five years for it (tcd.ie/slscs/news/2025/abair-project/).
    2.1.1. *The API.* abair.ie lists a Public API at api.abair.ie, documented at abair-docs.pages.dev, covering synthesis, recognition, the An Gramadóir grammar checker and a part-of-speech tagger. Access is by request (abair-docs.pages.dev/docs/api/access-requests).
-   2.1.2. *The terms* (abair.ie/terms, in Irish). Output may be used for personal, educational or non-commercial purposes unless otherwise agreed in writing; any commercial use of the services needs prior written consent; and no part of the service may be copied or redistributed without express permission. A non-profit learning app is the use the terms already allow, but building the API into the app should still be agreed with ABAIR in writing. Contact through abair.ie/contact.
+   2.1.2. *The terms* (abair.ie/terms, in Irish). Output may be used for personal, educational or non-commercial purposes unless otherwise agreed in writing; any commercial use of the services needs prior written consent; and no part of the service may be copied or redistributed without express permission.
    2.1.3. *An Scéalaí.* ABAIR's learning platform for writing, listening, reading and speaking, with spoken feedback from the synthetic voices: Ní Chiaráin et al., "Celtic CALL: strengthening the vital role of education for language transmission", *Proceedings of the 4th Celtic Language Technology Workshop*, LREC 2022, pp. 71–76 (aclanthology.org/2022.cltw-1.10). It is open source, and it is the nearest relative of our own Seanchaí.
 
 **2.2. Brian Ó Raghallaigh, *Multi-dialect phonetisation for Irish text-to-speech synthesis: a modular approach*** (PhD, Trinity College Dublin, 2010; edepositireland.ie/handle/2262/79279). How Irish spelling is turned into the sounds of each dialect: the rules on which any "say this word" feature rests.
@@ -76,7 +76,6 @@
 
 | Source | Listen and link | Reuse in the app |
 |---|---|---|
-| ABAIR synthesis and API | Yes | Non-commercial educational use allowed by its terms; agree API use in writing |
 | Glór Nua | Its samples | Weights Apache-2.0, but offered for research evaluation, not production: ask the author first |
 | Coqui Irish voice | Yes | BSD 3-Clause, with credit; fetched from its publisher, not copied here |
 | Teanglann.ie, Foclóir.ie | Yes | No licence stated; ask Foras na Gaeilge |
@@ -90,11 +89,11 @@
 
 ## 8. The plan for the app
 
-**8.1. Now:** every word in Learn, Read and Words keeps its phonetic guide and dialect note, and links to its Teanglann recording. Link, do not copy.
+**8.1. Now:** every word in Learn, Read and Words keeps its phonetic guide and dialect note, and links to a native speaker's recording. Link, do not copy.
 
 **8.2. Next:** a *Doegen* corner in the library and Read tab, playing the 1928–31 recordings from doegen.ie with their transcriptions, under CC BY-NC 3.0, so that learners hear the old voices of each province.
 
-**8.3. Done, 24 December 2026: "Talking Irish" without a key.** The reading texts and the Irish in the Seanchaí's answers are spoken by the browser's own Irish voice, or else by the Coqui Irish voice on the reader's device (2.3.2, 2.3.3). ABAIR's API, asked for on 16 December 2026, is no longer waited for; the choice of dialect, which only ABAIR offers, waits with it.
+**8.3. Done, 24 December 2026: "Talking Irish" without a key.** The reading texts and the Irish in the Seanchaí's answers are spoken by the browser's own Irish voice, or else by the Coqui Irish voice on the reader's device (2.3.2, 2.3.3).
 
 **8.4. Next:** the fixed reading texts recorded beforehand with a clearer voice, of the laboratory's own making or used with its author's leave (2.3.1), and heard by a fluent speaker before they are published.
 
