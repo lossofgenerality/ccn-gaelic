@@ -1,17 +1,29 @@
 """The app's top frame (brand and menu) for the library and the papers, so every page leads back to the app.
-Each menu item opens that tab of the app (index.html reads the #hash). © 2026 Computational Classnotes · CC BY-NC-SA 4.0"""
+Each menu item opens that tab of the app (index.html reads the #hash).
+index.html carries the same CSS: change both together. © 2026 Computational Classnotes · CC BY-NC-SA 4.0"""
 CSS = """
-header.top{position:sticky;top:0;z-index:20;background:#1B5E3B;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-@media (prefers-color-scheme: dark){ header.top{background:#123A25} }
-header.top .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.3px;color:#fff;text-decoration:none;font-size:15px;line-height:1.25}
-header.top .brand svg{width:34px;height:34px;flex:none;display:block}
-header.top .brand small{display:block;font-weight:400;opacity:.85;font-size:12px}
-header.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-header.top nav a{border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;border-radius:999px;font:500 14px/1.15 Inter,system-ui,sans-serif;text-decoration:none;text-align:center}
-header.top nav a i{display:block;font-style:normal;font-size:10.5px;opacity:.8;font-weight:400}
-header.top nav a.on{background:#fff;color:#1B5E3B}
-@media (max-width:820px){ header.top{padding:8px 10px;gap:8px} header.top nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-  header.top nav::-webkit-scrollbar{display:none} header.top nav a{padding:5px 10px;font-size:13px;flex:none} header.top .brand small{display:none} }
+/* the top bar, in the format of the Free Form site: light, one row, the mark with the name beneath it, orange buttons at the right */
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px 12px;padding:8px 24px;flex-wrap:wrap;background:#fff;color:#18202b;border-bottom:3px solid #fa8f2b;font-family:"IBM Plex Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header.top .brand{display:flex;flex-direction:column;align-items:flex-start;gap:3px;color:inherit;text-decoration:none;font-weight:800;font-size:11px;letter-spacing:.2px;line-height:1.15;white-space:nowrap}
+header.top .brand svg{width:42px;height:42px;flex:none;display:block}
+header.top .brand em{font-style:normal;color:#a5530b}
+header.top nav{display:flex;gap:2px;margin:0 6px}
+header.top nav button,header.top nav a{background:none;border:0;border-bottom:3px solid transparent;border-radius:8px;color:inherit;padding:5px 9px 4px;font:600 14px/1.2 "IBM Plex Sans",Inter,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;flex:none}
+header.top nav button:hover,header.top nav a:hover{background:rgba(250,143,43,.14)}
+header.top nav [aria-selected=true],header.top nav a.on{border-bottom-color:#fa8f2b}
+header.top i{display:block;font-style:normal;font-size:11px;font-weight:400;color:#4a4a50}
+header.top .hbtns{display:flex;gap:8px;margin-left:auto}
+header.top .hbtns button{background:#fa8f2b;border:1px solid #e07610;border-radius:8px;color:#18202b;padding:4px 10px;font:700 13px/1.2 "IBM Plex Sans",Inter,system-ui,sans-serif;cursor:pointer}
+header.top .hbtns button:hover{background:#ffa64f}
+header.top .hbtns button i{color:#18202b}
+header.top .hbtns #fastBtn{background:#18202b;border-color:#18202b;color:#fff}
+header.top .hbtns #fastBtn i{color:#fff}
+header.top .hbtns button[hidden]{display:none}
+@media (prefers-color-scheme: dark){ header.top{background:#121417;color:#eceae6} header.top i{color:#c8c8d0} header.top .brand em{color:#f0a25a}
+  header.top .hbtns #fastBtn{background:#f3efe8;border-color:#f3efe8;color:#18202b} header.top .hbtns #fastBtn i{color:#18202b} }
+@media (max-width:1140px){ header.top{padding:8px 16px 4px} header.top nav{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none} header.top nav::-webkit-scrollbar{display:none} }
+@media (max-width:480px){ header.top{padding:8px 10px 2px} header.top .brand .more{display:none} header.top .hbtns{gap:6px} }
+@media (max-width:360px){ header.top .hbtns{gap:4px} header.top .hbtns button{padding:4px 6px} }
 @media print{ header.top{display:none} }
 """
 TABS = [("home", "Home", "Baile"), ("learn", "Learn", "Foghlaim"), ("read", "Read", "Léigh"), ("write", "Write", "Scríobh"),
@@ -27,5 +39,5 @@ def html(root="", on="library", back=None):
     return ('<header class="top">'
             f'<a class="brand" href="{root}./"><svg viewBox="0 0 120 120" role="img" aria-label="Computational Classnotes"><rect width="120" height="120" rx="26" fill="#fa8f2b"/>'
             '<text x="60" y="78" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="50" letter-spacing="-2.5" fill="#17202b">CCN</text></svg>'
-            '<span>Seanchaí Taighde · Research Seanchaí<small>Read and write Irish · a non-profit research app · Computational Classnotes</small></span></a>'
+            '<span>Seanchaí <em>Taighde</em><span class="more"> · Research Seanchaí</span></span></a>'
             f'<nav aria-label="The app">{items}</nav></header>')

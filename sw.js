@@ -1,7 +1,7 @@
 /* Seanchaí Taighde · Research Seanchaí: service worker, so the app works offline.
    It caches only the app's own files, never the Seanchaí's answers (the kernel's calls are POSTs).
    VERSION changes with each release, so installed copies take the new one. © 2026 Computational Classnotes · CC BY-NC-SA 4.0 */
-const VERSION = 'gaeilge-2026.12.24-2305';
+const VERSION = 'gaeilge-2026.12.24-2309';
 const SHELL = ['./', './index.html', './voice.js', './voice-worker.js', './manifest.webmanifest', './library.html', './library/seanchai.html', './library/seanchai-sources.html', './library/spoken-irish-sources.html', './library/ogham.html',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png', './art/ogham-stone.webp', './art/stone-band.jpg'];
 
