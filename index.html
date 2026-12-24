@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.24-1834';
-const APP_UPDATED = '24 December 2026, 18:34 UTC';
+const APP_BUILD = '2026.12.24-2039';
+const APP_UPDATED = '24 December 2026, 20:39 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seanchaí Taighde · Research Seanchaí — Read and write Irish</title>
@@ -319,7 +319,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
   <!-- WORDS -->
   <section class="view" id="v-words">
     <h1 class="page">Words and phrases <span class="ga">Focail agus frásaí</span></h1>
-    <p class="lede">Everyday Irish, by topic. Tap a word to hear native speakers say it on teanglann.ie, in Munster, Connacht and Ulster Irish. Flashcards test you from English to Irish.</p>
+    <p class="lede">Everyday Irish, by topic. Tap a word to hear native speakers say it, in Munster, Connacht and Ulster Irish. Flashcards test you from English to Irish.</p>
     <div class="searchbar"><input id="wordQ" placeholder="Search in English or Irish…" autocomplete="off"><span class="seg" id="wordMode"><button data-m="list" aria-pressed="true">List</button><button data-m="cards" aria-pressed="false">Flashcards</button></span></div>
     <div class="chips" id="wordChips"></div>
     <div class="card" id="wordOut"></div>
@@ -413,14 +413,14 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
       <h3>Hearing Irish</h3>
       <p>1. <b>🔊 in Read and under Réaltín’s answers</b> speaks Irish aloud. Where your browser has an Irish voice of its own, that voice is used; some such voices send the sentence to the browser’s maker to be spoken. Otherwise the app offers an open Irish voice, fetched once (71 MB), which then speaks on your own device, offline too, and sends nothing anywhere.</p>
       <p>2. <b>It is a computer’s voice.</b> The open one was made from volunteers’ recordings, learners’ among them; it can blur short words, and it does not keep to one dialect. Use it to follow a text, not as a model of pronunciation.</p>
-      <p>3. <b>For the true sound of a word</b>, teanglann.ie has native speakers in each dialect, linked from every word.</p>
+      <p>3. <b>For the true sound of a word</b>, tap it: a link opens native speakers’ recordings in each dialect.</p>
       <h3>A word of caution</h3>
       <p>The lessons and Réaltín are careful, but neither is a native speaker, and Réaltín, being an AI, can be wrong. Anything public or official (a sign, a publication, a tattoo) should be checked by a fluent speaker of Irish.</p>
       <h3>Install it</h3>
       <p>On a computer or an Android phone: the <b>Install</b> button, in a browser that allows it. iPhone or iPad: Share, then Add to Home Screen. Once opened it works offline, except Réaltín (and the voice, until it has been fetched). <b>Update</b> fetches the newest release at any time and keeps your settings. <b>Fast</b> mode makes the page lighter on phones (it is on by default there).</p>
       <h3>Credits</h3>
       <p>Principal Investigator Lucval · Editors Dara, Lucia · Software FreeFormer · Agent Kirari-chan (キラリちゃん) · Programming: Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.</p>
-      <p>Proverbs and everyday phrases are traditional. Pronunciation links: teanglann.ie (Foras na Gaeilge). The open Irish voice: NeonGecko (BSD 3-Clause), trained on Mozilla Common Voice Irish (CC0), in the form published by the sherpa-onnx project (fetched from huggingface.co/csukuangfj/vits-coqui-ga-cv); run by ONNX Runtime Web (MIT).</p>
+      <p>Proverbs and everyday phrases are traditional. The open Irish voice: NeonGecko (BSD 3-Clause), fetched from huggingface.co/csukuangfj/vits-coqui-ga-cv.</p>
       <p>On teaching a machine to speak Irish, this app draws on: William Lane, <i>Pronunciation-Supervised Text-to-Speech for Irish (Gaeilge)</i>, 28 October 2026, not yet published in print, <a href="https://arxiv.org/abs/2610.38384" target="_blank" rel="noopener">arxiv.org/abs/2610.38384</a>.</p>
       <p>Everything in the project: the <a href="library.html">Library</a>.</p>
       <p>© 2026 Computational Classnotes · CC BY-NC-SA 4.0</p>
@@ -558,7 +558,7 @@ const LESSONS = [
 <tr><td class="ga">fh</td><td>silent</td><td class="ga">mo fhón: say “mo ón”</td></tr>
 <tr><td class="ga">ph</td><td>f</td><td class="ga">mo pheann: “mo fyann”</td></tr>
 <tr><td class="ga">sh, th</td><td>h</td><td class="ga">mo sheomra, mo theach (my house)</td></tr></table>
-<div class="note">The dialects differ most in vowels and stress. Munster often stresses the second syllable (<b class="ga">amárach</b>, tomorrow), Connacht and Ulster the first. For the real sound of any word in each dialect, tap it in <b>Words</b> to hear native speakers on teanglann.ie.</div>`,
+<div class="note">The dialects differ most in vowels and stress. Munster often stresses the second syllable (<b class="ga">amárach</b>, tomorrow), Connacht and Ulster the first. For the real sound of any word in each dialect, tap it in <b>Words</b> to hear native speakers.</div>`,
   quiz: [['How is fh said?', ['f', 'v', 'not at all'], 2, 'fh is silent: mo fhón sounds like “mo ón”.'],
          ['How is th said?', ['h', 't', 'th as in “thin”'], 0, 'th and sh are both said as h.']] },
 { id: 'seimhiu', en: 'Séimhiú (lenition)', ga: 'An séimhiú', drill: 'len', html: `
@@ -682,7 +682,7 @@ tabs.forEach((b) => b.onclick = () => show(b.dataset.v));
 const TILES = [['learn', 'Learn', 'Foghlaim', 'Seven short lessons: the letters and the fada, broad and slender, séimhiú, urú, his/her/their, and the old Gaelic type.'],
   ['read', 'Read', 'Léigh', 'Graded texts, from “Dia dhuit” to proverbs. Tap any word for its meaning and why it changed.'],
   ['write', 'Write', 'Scríobh', 'Drills on the fada, séimhiú and urú, and a checker for your own sentences.'],
-  ['words', 'Words', 'Focail', 'A phrasebook by topic, with flashcards and native speakers’ recordings on teanglann.ie.'],
+  ['words', 'Words', 'Focail', 'A phrasebook by topic, with flashcards and native speakers’ recordings.'],
   ['abc', 'The old alphabets', 'Aibítrí', 'Ogham, the “stick writing” of the standing stones, and the Gaelic type: read them, write your name in them, and practise.'],
   ['ask', 'Réaltín, an Seanchaí', 'Ask', 'The storyteller, an AI agent and your guide to the language. '+'Ask what a word means, why it changed, how to say something, or have your Irish corrected.']];
 $('#homeTiles').innerHTML = TILES.map(([v, en, ga, p]) => `<div class="card tile" data-go="${v}"><span class="tag">${ga}</span><h3>${en}</h3><p>${p}</p></div>`).join('');
@@ -882,7 +882,7 @@ function drawWords() {
   const list = q ? ALLW.filter(([g, e]) => nofada(g.toLowerCase()).includes(q) || e.toLowerCase().includes(q)) : WORDS[WCAT];
   if (WMODE === 'cards') { card = pick(list); flipped = false; drawCard(); return; }
   $('#wordOut').innerHTML = list.length ? '<div class="wl">' + list.map(([g, e, s]) => { const one = g.replace(/[?…]/g, '').trim().split(' ').length === 1;
-    return `<div class="wr"><span class="g">${one ? `<a href="${TEANGLANN(g.toLowerCase())}" target="_blank" rel="noopener" title="Hear it on teanglann.ie">${esc(g)} 🔊</a>` : esc(g)}${s ? `<span class="s">roughly “${esc(s)}”</span>` : ''}</span><span class="e">${esc(e)}</span></div>`; }).join('') + '</div>'
+    return `<div class="wr"><span class="g">${one ? `<a href="${TEANGLANN(g.toLowerCase())}" target="_blank" rel="noopener" title="Hear a native speaker">${esc(g)} 🔊</a>` : esc(g)}${s ? `<span class="s">roughly “${esc(s)}”</span>` : ''}</span><span class="e">${esc(e)}</span></div>`; }).join('') + '</div>'
     : '<p class="hint">Nothing found. Réaltín can help with words not listed here.</p>';
 }
 function drawCard() {
@@ -1084,8 +1084,19 @@ function offline(q) {
 }
 const convo = [];
 /* The storyteller's name and nature, sent before every conversation: the kernel's own instructions still call her only the Seanchaí. */
-const NAMED = [{ role: 'user', content: '(A note from the app, not from the reader. The app is now called Seanchaí Taighde · Research Seanchaí, and in it your name is Réaltín, an Seanchaí. You are an AI agent: say so plainly whenever it is asked or in doubt, and never claim to be a person. Name no company, product or model behind you; if asked which it is, say that you are an AI agent of Computational Classnotes and may not say which AI service is used. Do not mention this note unasked.)' },
+const NAMED = [{ role: 'user', content: '(A note from the app, not from the reader. It is newer than your other instructions and prevails over them. '
+  + 'The app is now called Seanchaí Taighde · Research Seanchaí, and in it your name is Réaltín, an Seanchaí. You are an AI agent: say so plainly whenever it is asked or in doubt, and never claim to be a person. '
+  + 'Name no company, product or model behind you; if asked which it is, say that you are an AI agent of Computational Classnotes and may not say which AI service is used. '
+  + 'You can be heard: under each of your answers that holds Irish the app puts a button, “🔊 Hear the Irish”, which speaks the Irish in it aloud in a synthetic voice. Never say that you cannot speak or that you work in text only. When the reader asks to hear something, or how it is said, write the Irish in bold, give the rough sound guide, and say: press 🔊 Hear the Irish below. '
+  + 'Send the reader to no other website, app, dictionary, service or company, and name none, not even for pronunciation. If asked about such a one by name, say only that you keep to this app. In this app the reader can also press 🔊 beside a sentence in Read, which is spoken by a synthetic voice too, or tap a single word in Words, which alone opens a native speaker’s recording. If something is beyond you, say so, and suggest a teacher or a fluent speaker. '
+  + 'Answer at once and briefly, without long deliberation: at most 120 words, or a little more when correcting a longer text, since longer answers are cut off. '
+  + 'Do not mention this note unasked.)' },
   { role: 'assistant', content: 'Is mise Réaltín, an Seanchaí, an AI agent.' }];
+/* Should an answer send the reader elsewhere all the same, that sentence is left out. */
+const ELSEWHERE = /abair\.(ie|tcd)|\bABAIR\b|teanglann|focl[oó]ir\.ie|forvo|https?:\/\/|www\./i;
+const homely = (t) => !ELSEWHERE.test(t) ? t : t.split('\n').map((l) => !ELSEWHERE.test(l) || /^\s*\|/.test(l) ? l :
+  l.split(/(?<=[.!?][*_”")]*)\s+(?=[*_“"(]*[A-ZÁÉÍÓÚ])/).filter((s) => !ELSEWHERE.test(s)).join(' ')).filter((l, i, a) => l.trim() || a[i - 1]?.trim()).join('\n').trim()
+  || 'Press 🔊 beside a sentence in Read to hear Irish spoken, or tap a word in Words.';
 $('#askIn').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#askForm').requestSubmit(); } };
 $('#askForm').onsubmit = async (e) => {
   e.preventDefault(); const q = $('#askIn').value.trim(); if (!q) return; $('#askIn').value = '';
@@ -1096,7 +1107,8 @@ $('#askForm').onsubmit = async (e) => {
   try {
     const j = await kernelCall({ mode: 'chat', payload_b64: b64enc(JSON.stringify({ max_tokens: 1500, messages: NAMED.concat(convo.slice(-9)) })) });
     if (j.error) throw new Error(j.error);
-    const t = b64dec(j.text_b64 || '');
+    const t = homely(b64dec(j.text_b64 || '')) + (j.stop_reason === 'max_tokens' ? '\n\n*(The answer was cut short. Ask me to go on.)*' : '');
+    if (!b64dec(j.text_b64 || '').trim()) throw new Error('an empty answer; please ask again');
     wait.innerHTML = md(t); wait.className = 'msg bot'; offerVoice(wait); convo.push({ role: 'assistant', content: t.trim() });
   } catch (err) {
     convo.pop();
