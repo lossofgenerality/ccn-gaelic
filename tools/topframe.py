@@ -1,7 +1,7 @@
 """The app's top frame (brand and menu) for the library and the papers, so every page leads back to the app.
 Each menu item opens that tab of the app (index.html reads the #hash).
 index.html carries the same CSS: change both together.
-Each page also loads theme.js in its <head>: the dark and light button. © 2026 Computational Classnotes · CC BY-NC-SA 4.0"""
+Each page also loads theme.js in its <head>: the dark and light button, and the arrows of a menu wider than the screen. © 2026 Computational Classnotes · CC BY-NC-SA 4.0"""
 CSS = """
 /* the top bar, in the format of the Free Form site: light, one row, the mark with the name beneath it, orange buttons at the right */
 header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px 12px;padding:8px 24px;flex-wrap:wrap;background:#fff;color:#18202b;border-bottom:3px solid #fa8f2b;font-family:"IBM Plex Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -21,16 +21,21 @@ header.top .hbtns .ink{background:#18202b;border-color:#18202b;color:#fff}
 header.top .hbtns .ink i{color:#fff}
 header.top .hbtns #themeBtn{width:36px;min-height:38px;padding:0;font-size:17px;line-height:1}
 header.top .hbtns button[hidden]{display:none}
-@media screen{ html.dark header.top{background:#121417;color:#eceae6} html.dark header.top nav i{color:#c8c8d0} html.dark header.top .brand em{color:#f0a25a}
+/* where the menu is wider than the screen it scrolls sideways, and an arrow at the edge says that there is more (theme.js) */
+header.top nav .edge{position:sticky;z-index:1;width:40px;padding:0;border:0;border-radius:0;font-size:24px;line-height:1;color:#a5530b;visibility:hidden}
+header.top nav .edge.on{visibility:visible}
+header.top nav .edge.prev,header.top nav .edge.prev:hover{left:0;margin-right:-42px;padding-right:12px;background:linear-gradient(90deg,#fff 62%,#fff0)}
+header.top nav .edge.next,header.top nav .edge.next:hover{right:0;margin-left:-42px;padding-left:12px;background:linear-gradient(270deg,#fff 62%,#fff0)}
+@media screen{ html.dark header.top{background:#121417;color:#eceae6} html.dark header.top nav i{color:#c8c8d0} html.dark header.top nav .edge{color:#fa8f2b} html.dark header.top nav .prev{background:linear-gradient(90deg,#121417 62%,#12141700)} html.dark header.top nav .next{background:linear-gradient(270deg,#121417 62%,#12141700)} html.dark header.top .brand em{color:#f0a25a}
   html.dark header.top .hbtns .ink{background:#f3efe8;border-color:#f3efe8;color:#18202b} html.dark header.top .hbtns .ink i{color:#18202b} }
-@media (max-width:1140px){ header.top{padding:8px 16px 4px} header.top nav{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none} header.top nav::-webkit-scrollbar{display:none} }
+@media (max-width:1140px){ header.top{padding:8px 16px 4px} header.top nav{order:3;width:100%;margin:0;overflow-x:auto;scroll-padding:0 42px;scrollbar-width:none} header.top nav::-webkit-scrollbar{display:none} }
 @media (max-width:480px){ header.top{padding:8px 10px 2px} header.top .brand .more{display:none} header.top .hbtns{gap:6px} }
-@media (max-width:388px){ header.top{column-gap:6px} header.top .hbtns{gap:4px} header.top .hbtns button{padding:4px 6px} header.top .hbtns #themeBtn{width:32px} }
-@media (max-width:345px){ header.top .hbtns i:not(#fastState){display:none} }
+@media (max-width:430px){ header.top{column-gap:6px} header.top .hbtns{gap:4px} header.top .hbtns button{padding:4px 6px} header.top .hbtns #themeBtn{width:32px} }
+@media (max-width:359px){ header.top .brand{font-size:10px} header.top .hbtns i:not(#fastState){display:none} }
 @media print{ header.top{display:none} }
 """
-TABS = [("home", "Home", "Baile"), ("learn", "Learn", "Foghlaim"), ("read", "Read", "Léigh"), ("write", "Write", "Scríobh"),
-        ("words", "Words", "Focail"), ("abc", "Alphabets", "Aibítrí"), ("ask", "Réaltín", "Ask"), ("about", "About", "Eolas")]
+TABS = [("ask", "Réaltín", "Ask"), ("home", "Home", "Baile"), ("learn", "Learn", "Foghlaim"), ("read", "Read", "Léigh"), ("write", "Write", "Scríobh"),
+        ("words", "Words", "Focail"), ("abc", "Alphabets", "Aibítrí"), ("about", "About", "Eolas")]
 
 def html(root="", on="library", back=None):
     """root: path to the app's folder ('' or '../'); back: (href, label, irish) for an extra first item, e.g. back to the library."""

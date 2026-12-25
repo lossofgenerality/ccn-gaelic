@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.25-0014';
-const APP_UPDATED = '25 December 2026, 00:14 UTC';
+const APP_BUILD = '2026.12.25-0125';
+const APP_UPDATED = '25 December 2026, 01:25 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seanchaí Taighde · Research Seanchaí — Read and write Irish</title>
@@ -66,12 +66,17 @@ header.top .hbtns .ink{background:#18202b;border-color:#18202b;color:#fff}
 header.top .hbtns .ink i{color:#fff}
 header.top .hbtns #themeBtn{width:36px;min-height:38px;padding:0;font-size:17px;line-height:1}
 header.top .hbtns button[hidden]{display:none}
-@media screen{ html.dark header.top{background:#121417;color:#eceae6} html.dark header.top nav i{color:#c8c8d0} html.dark header.top .brand em{color:#f0a25a}
+/* where the menu is wider than the screen it scrolls sideways, and an arrow at the edge says that there is more (theme.js) */
+header.top nav .edge{position:sticky;z-index:1;width:40px;padding:0;border:0;border-radius:0;font-size:24px;line-height:1;color:#a5530b;visibility:hidden}
+header.top nav .edge.on{visibility:visible}
+header.top nav .edge.prev,header.top nav .edge.prev:hover{left:0;margin-right:-42px;padding-right:12px;background:linear-gradient(90deg,#fff 62%,#fff0)}
+header.top nav .edge.next,header.top nav .edge.next:hover{right:0;margin-left:-42px;padding-left:12px;background:linear-gradient(270deg,#fff 62%,#fff0)}
+@media screen{ html.dark header.top{background:#121417;color:#eceae6} html.dark header.top nav i{color:#c8c8d0} html.dark header.top nav .edge{color:#fa8f2b} html.dark header.top nav .prev{background:linear-gradient(90deg,#121417 62%,#12141700)} html.dark header.top nav .next{background:linear-gradient(270deg,#121417 62%,#12141700)} html.dark header.top .brand em{color:#f0a25a}
   html.dark header.top .hbtns .ink{background:#f3efe8;border-color:#f3efe8;color:#18202b} html.dark header.top .hbtns .ink i{color:#18202b} }
-@media (max-width:1140px){ header.top{padding:8px 16px 4px} header.top nav{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none} header.top nav::-webkit-scrollbar{display:none} }
+@media (max-width:1140px){ header.top{padding:8px 16px 4px} header.top nav{order:3;width:100%;margin:0;overflow-x:auto;scroll-padding:0 42px;scrollbar-width:none} header.top nav::-webkit-scrollbar{display:none} }
 @media (max-width:480px){ header.top{padding:8px 10px 2px} header.top .brand .more{display:none} header.top .hbtns{gap:6px} }
-@media (max-width:388px){ header.top{column-gap:6px} header.top .hbtns{gap:4px} header.top .hbtns button{padding:4px 6px} header.top .hbtns #themeBtn{width:32px} }
-@media (max-width:345px){ header.top .hbtns i:not(#fastState){display:none} }
+@media (max-width:430px){ header.top{column-gap:6px} header.top .hbtns{gap:4px} header.top .hbtns button{padding:4px 6px} header.top .hbtns #themeBtn{width:32px} }
+@media (max-width:359px){ header.top .brand{font-size:10px} header.top .hbtns i:not(#fastState){display:none} }
 @media print{ header.top{display:none} }
 main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
 section.view{display:none} section.view.on{display:block}
@@ -239,13 +244,13 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     <span>Seanchaí <em>Taighde</em><span class="more"> · Research Seanchaí</span></span>
   </div>
   <nav class="tabs" aria-label="The app"><div role="tablist" aria-label="Sections" style="display:contents">
+    <button role="tab" data-v="ask" aria-selected="false">Réaltín<i>Ask</i></button>
     <button role="tab" data-v="home" aria-selected="true">Home<i>Baile</i></button>
     <button role="tab" data-v="learn" aria-selected="false">Learn<i>Foghlaim</i></button>
     <button role="tab" data-v="read" aria-selected="false">Read<i>Léigh</i></button>
     <button role="tab" data-v="write" aria-selected="false">Write<i>Scríobh</i></button>
     <button role="tab" data-v="words" aria-selected="false">Words<i>Focail</i></button>
     <button role="tab" data-v="abc" aria-selected="false">Alphabets<i>Aibítrí</i></button>
-    <button role="tab" data-v="ask" aria-selected="false">Réaltín<i>Ask</i></button>
     <button role="tab" data-v="about" aria-selected="false">About<i>Eolas</i></button>
     </div>
     <a class="tablink" href="library.html" title="The library: everything made for the project, the research papers included">Library<i>Leabharlann</i></a>
