@@ -2,7 +2,7 @@
 
 # Seanchaí Taighde · Research Seanchaí — read and write Irish
 
-*Updated 25 December 2026, 01:25 UTC.*
+*Updated 25 December 2026, 01:27 UTC.*
 
 1. **How it is delivered.** One installable web app, on GitHub Pages at one fixed address: **https://lossofgenerality.github.io/ccn-gaelic/**. It installs on computers, phones and tablets with its own icon, works offline (all but the Seanchaí), has an **Update** button that fetches the newest release at any time, and a **Fast** mode for phones (on by default there). How to install it on each device: [`docs/mobile.md`](docs/mobile.md). The decision behind this is CCN's for every app (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`).
 
@@ -22,7 +22,7 @@
 | File | What |
 |---|---|
 | `index.html` | the app (one fixed file, updated in place) |
-| `theme.js` | the dark and light button of every page (as the device is set, until the reader chooses), and the arrows of a menu wider than the screen |
+| `theme.js` | the dark and light button of every page: as the device is set, until the reader chooses |
 | `voice.js`, `voice-worker.js` | spoken Irish: the browser’s own Irish voice, or the open one on the reader’s device |
 | `vendor/ort/` | the program that runs the open voice (MIT; its notice is in `LICENSE`); unaltered but for the source-map line |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png`, `apple-touch-icon.png`, `favicon-32.png` | install and offline |
