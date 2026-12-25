@@ -29,7 +29,7 @@ header.top .hbtns button[hidden]{display:none}
 @media (max-width:345px){ header.top .hbtns i:not(#fastState){display:none} }
 @media print{ header.top{display:none} }
 """
-TABS = [("ask", "Réaltín", "Ask"), ("home", "Home", "Baile"), ("abc", "Alphabets", "Aibítrí"), ("learn", "Learn", "Foghlaim"), ("read", "Read", "Léigh"), ("write", "Write", "Scríobh"),
+TABS = [("home", "Home", "Baile"), ("ask", "Réaltín", "Ask"), ("abc", "Alphabets", "Aibítrí"), ("learn", "Learn", "Foghlaim"), ("read", "Read", "Léigh"), ("write", "Write", "Scríobh"),
         ("words", "Words", "Focail"), ("about", "About", "Eolas")]
 
 def html(root="", on="library", back=None):
