@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.24-2342';
-const APP_UPDATED = '24 December 2026, 23:42 UTC';
+const APP_BUILD = '2026.12.25-0008';
+const APP_UPDATED = '25 December 2026, 00:08 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seanchaí Taighde · Research Seanchaí — Read and write Irish</title>
@@ -238,7 +238,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     <svg viewBox="0 0 120 120" role="img" aria-label="Computational Classnotes"><rect width="120" height="120" rx="26" fill="#fa8f2b"/><text x="60" y="78" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="50" letter-spacing="-2.5" fill="#17202b">CCN</text></svg>
     <span>Seanchaí <em>Taighde</em><span class="more"> · Research Seanchaí</span></span>
   </div>
-  <nav class="tabs" role="tablist">
+  <nav class="tabs" aria-label="The app"><div role="tablist" aria-label="Sections" style="display:contents">
     <button role="tab" data-v="home" aria-selected="true">Home<i>Baile</i></button>
     <button role="tab" data-v="learn" aria-selected="false">Learn<i>Foghlaim</i></button>
     <button role="tab" data-v="read" aria-selected="false">Read<i>Léigh</i></button>
@@ -247,6 +247,7 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     <button role="tab" data-v="abc" aria-selected="false">Alphabets<i>Aibítrí</i></button>
     <button role="tab" data-v="ask" aria-selected="false">Réaltín<i>Ask</i></button>
     <button role="tab" data-v="about" aria-selected="false">About<i>Eolas</i></button>
+    </div>
     <a class="tablink" href="library.html" title="The library: everything made for the project, the research papers included">Library<i>Leabharlann</i></a>
   </nav>
   <div class="hbtns">
@@ -356,14 +357,14 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
         <h2>Ogham <span class="ga">an t-ogham</span></h2>
         <p>Ogham is Ireland’s oldest writing, from about the 4th to the 6th centuries. Its letters are strokes and notches cut along a <b>stem line</b>, usually the edge of a standing stone, and read <b>from the bottom upwards</b>. About 400 stones survive, most of them in Munster; nearly all give a person’s name, such as <i>X MAQI Y</i>, “X son of Y”.</p>
         <p>The twenty letters come in four groups, an <b>aicme</b> each, named after their first letter. Every letter has a name, mostly of a tree or plant, so Ogham is also called the tree alphabet; the meanings come from medieval scholars, and some are uncertain. Five extra letters, the <b>forfeda</b>, were added later, in the manuscripts.</p>
-        <div class="ogwrap" id="ogTables"></div>
+        <div class="ogwrap" id="ogTables" tabindex="0" role="region" aria-label="The Ogham letters"></div>
         <p style="font-size:14px;color:var(--muted)">On a stone, the first group is cut to the right of the edge, the second to the left, the third across it, and the vowels are notches on the edge itself. Here they are drawn as in the manuscripts, along a line, from left to right. Some sounds of Irish today did not exist then, and some letters (H, Z, Q) were hardly used.</p>
       </div>
       <div class="card">
         <h2>Write a name in Ogham <span class="ga">Scríobh in ogham</span></h2>
         <p>Type a name or a word. Letters Ogham lacks are written with the nearest: K as C, V and W as F, J as G, Y as I, X as CS, and the fada is left off.</p>
         <div class="searchbar"><input id="ogIn" value="Gaeilge" autocomplete="off" spellcheck="false" aria-label="Text to write in Ogham"><label style="display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)"><input type="checkbox" id="ogForf"> Use the forfeda for ea, oi, ui, ia, ae</label></div>
-        <div class="ogstone"><div class="rock" id="ogRock"></div><div style="flex:1;min-width:220px"><div style="font-size:14px;color:var(--muted)">Along a line, as in the manuscripts:</div><div class="ogline" id="ogLine"></div>
+        <div class="ogstone"><div class="rock" id="ogRock"></div><div style="flex:1;min-width:220px"><div style="font-size:14px;color:var(--muted)">Along a line, as in the manuscripts:</div><div class="ogline" id="ogLine" tabindex="0" role="region" aria-label="Your text in Ogham"></div>
           <div style="font-size:14px;color:var(--muted);margin-top:10px">As text, to copy (it needs an Ogham font where you paste it):</div><div class="ogout" id="ogText"></div>
           <div class="toolbar" style="margin-top:8px"><button class="btn" id="ogCopy" type="button">Copy the Ogham text</button><span id="ogSpelt" style="font-size:14px;color:var(--muted)"></span></div></div></div>
       </div>

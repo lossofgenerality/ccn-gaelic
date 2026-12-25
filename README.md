@@ -2,7 +2,7 @@
 
 # Seanchaí Taighde · Research Seanchaí — read and write Irish
 
-*Updated 24 December 2026, 23:42 UTC.*
+*Updated 25 December 2026, 00:08 UTC.*
 
 1. **How it is delivered.** One installable web app, on GitHub Pages at one fixed address: **https://lossofgenerality.github.io/ccn-gaelic/**. It installs on computers, phones and tablets with its own icon, works offline (all but the Seanchaí), has an **Update** button that fetches the newest release at any time, and a **Fast** mode for phones (on by default there). How to install it on each device: [`docs/mobile.md`](docs/mobile.md). The decision behind this is CCN's for every app (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`).
 
@@ -39,6 +39,7 @@
 | `brand/` | the CCN mark |
 
 5. **The Seanchaí's kernel.** The Seanchaí answers through **GaeilgeKernel**, a web service in the CCN Cloud, built from `kernel/ff_gaeilgekernel.nb`. Anyone may ask, with no key and no sign-in; the kernel caps each answer (1,500 tokens, 12 messages, 60,000 characters) and fixes the Seanchaí's instructions and the model. The service's own key stays private in the CCN Cloud and never reaches the page or this repository.
+   5.1. *The notebook here is newer than the kernel in service until it is released.* It permits answers of up to 4,000 tokens, and limits the questions of all readers together to 40 in an hour and 200 in a day (`maxPerHour`, `maxPerDay`, by UTC), since every answer has a cost. When the limit is reached the app says so and answers from the lessons and the word list. The count is a private object, `Gaeilge/count`: the hour, the day and two numbers, never who asked or what.
 
 6. **Spoken Irish.** The app speaks with no key and no account. An English voice is never used for Irish.
    6.1. *First, the browser's own Irish voice*, where it has one (ga-IE). Some such voices send the sentence to the browser's maker to be spoken.
