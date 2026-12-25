@@ -29,8 +29,8 @@ header.top .hbtns button[hidden]{display:none}
 @media (max-width:345px){ header.top .hbtns i:not(#fastState){display:none} }
 @media print{ header.top{display:none} }
 """
-TABS = [("home", "Home", "Baile"), ("learn", "Learn", "Foghlaim"), ("read", "Read", "Léigh"), ("write", "Write", "Scríobh"),
-        ("words", "Words", "Focail"), ("abc", "Alphabets", "Aibítrí"), ("ask", "Réaltín", "Ask"), ("about", "About", "Eolas")]
+TABS = [("ask", "Réaltín", "Ask"), ("home", "Home", "Baile"), ("learn", "Learn", "Foghlaim"), ("read", "Read", "Léigh"), ("write", "Write", "Scríobh"),
+        ("words", "Words", "Focail"), ("abc", "Alphabets", "Aibítrí"), ("about", "About", "Eolas")]
 
 def html(root="", on="library", back=None):
     """root: path to the app's folder ('' or '../'); back: (href, label, irish) for an extra first item, e.g. back to the library."""
