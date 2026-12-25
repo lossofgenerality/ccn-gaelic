@@ -9,8 +9,8 @@ window.GAEILGE_CONFIG = window.GAEILGE_CONFIG || {
 };
 /* Build: the UTC time of the commit, YYYY.MM.DD-HHMM (common/working-practice.md, Build numbers). */
 /* the service worker's VERSION (sw.js) carries the same build */
-const APP_BUILD = '2026.12.25-0127';
-const APP_UPDATED = '25 December 2026, 01:27 UTC';
+const APP_BUILD = '2026.12.25-0129';
+const APP_UPDATED = '25 December 2026, 01:29 UTC';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seanchaí Taighde · Research Seanchaí — Read and write Irish</title>
@@ -238,17 +238,17 @@ footer.ccn{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-s
     <svg viewBox="0 0 120 120" role="img" aria-label="Computational Classnotes"><rect width="120" height="120" rx="26" fill="#fa8f2b"/><text x="60" y="78" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="50" letter-spacing="-2.5" fill="#17202b">CCN</text></svg>
     <span>Seanchaí <em>Taighde</em><span class="more"> · Research Seanchaí</span></span>
   </div>
-  <nav class="tabs" aria-label="The app"><div role="tablist" aria-label="Sections" style="display:contents">
+  <nav class="tabs" aria-label="The app"><div role="tablist" aria-label="Sections" aria-owns="tab-about" style="display:contents">
     <button role="tab" data-v="ask" aria-selected="false">Réaltín<i>Ask</i></button>
     <button role="tab" data-v="home" aria-selected="true">Home<i>Baile</i></button>
+    <button role="tab" data-v="abc" aria-selected="false">Alphabets<i>Aibítrí</i></button>
     <button role="tab" data-v="learn" aria-selected="false">Learn<i>Foghlaim</i></button>
     <button role="tab" data-v="read" aria-selected="false">Read<i>Léigh</i></button>
     <button role="tab" data-v="write" aria-selected="false">Write<i>Scríobh</i></button>
     <button role="tab" data-v="words" aria-selected="false">Words<i>Focail</i></button>
-    <button role="tab" data-v="abc" aria-selected="false">Alphabets<i>Aibítrí</i></button>
-    <button role="tab" data-v="about" aria-selected="false">About<i>Eolas</i></button>
     </div>
     <a class="tablink" href="library.html" title="The library: everything made for the project, the research papers included">Library<i>Leabharlann</i></a>
+    <button id="tab-about" role="tab" data-v="about" aria-selected="false">About<i>Eolas</i></button>
   </nav>
   <div class="hbtns">
     <button class="ink" id="themeBtn" type="button" title="Dark or light mode" aria-label="Dark or light mode">🌙</button>
