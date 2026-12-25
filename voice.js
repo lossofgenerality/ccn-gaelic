@@ -124,7 +124,7 @@ function irishIn(el, known) {
   box.querySelectorAll('td,th,tr,p,li,div').forEach((x) => x.append('\n'));
   const bare = (s) => s.replace(/[\u0001-\u0003“”"•*]/g, '').replace(/\s+/g, ' ').replace(/^[-–\s]+/, '').trim();
   /* A sound guide, such as GREE-un, is not Irish; a word in capitals for emphasis (Tá SÉ go maith) is. */
-  const plain = (w) => { const x = w.toLowerCase().replace(/^[tnh]-/, '').replace(/-(sa|se|san|sean|na|ne)$/, ''); return GA.has(x) || /[áéíóú]/.test(x) || !!(known && known(x)); };
+  const plain = (w) => { const x = w.toLowerCase().replace(/^[tnh]-/, '').replace(/-(sa|se|san|sean|na|ne)$/, ''); return GA.has(x) || /[áéíóú]/.test(x) || !!(known && known(x)) || /^(an|sean|droch|dea)-(bh|ch|dh|fh|gh|mh|ph|sh|th)[aeiou]/.test(x); };   // AN-mhaith
   const guide = (s) => {
     if (s === s.toUpperCase()) return false;
     const ws = s.match(/[a-záéíóú'’-]+/gi) || [], odd = ws.filter((w) => /[A-ZÁÉÍÓÚ]{2}/.test(w) && !plain(w));
