@@ -105,6 +105,8 @@ async function recorded(files, { at = () => {} } = {}) {
 /* ---------- which parts of an answer are Irish ---------- */
 const EN = new Set('the of and to in it for on with are was were this that these those you your my his her their our we they he she not but or from by when before after because means meaning word words called say said use used using changes here there what why how which who has have had be been can will would if so also only more most one two irish english example examples sentence form singular plural hello thank thanks good please letter vowel consonant noun verb after comes reply full ghost ghosts i\'m don\'t'.split(' '));
 const GA = new Set('agus tá níl bhí beidh is ní an na ar ag i le do mo ár bhur sé sí mé tú muid sibh siad é í iad go raibh maith agat dia duit dhuit conas cad cé cén cá seo sin sa san leis liom leat agam againn atá bhfuil nach nár gur ach nó chun ón den don faoi gan mar más bean fear teach cara lá'.split(' '));
+/* Words that may stand in bold in an answer without being Irish: headings, mostly. */
+const HEAD = new Set('change here now rough sound guide sounds note notes tip tips remember literally literal dialect dialects munster connacht ulster grammar spelling usage rule rules feminine masculine genitive nominative vocative dative broad slender corrected correction corrections translation answer original better forms useful other again more all sun moon house first second person past present future tense stem root standard pronunciation pronounce listen press below part parts breakdown about close near like'.split(' '));
 const MUT = /^(bhf|mb|gc|nd|ng|bp|dt|n-|t-|bh|dh|fh|gh|mh|m'|b'|d')[a-záéíóú]/;
 function irish(t, known) {
   const ws = t.toLowerCase().replace(/[’‘]/g, "'").match(/[a-záéíóúḃċḋḟġṁṗṡṫ⁊][a-záéíóúḃċḋḟġṁṗṡṫ'-]*/g) || []; if (!ws.length) return false;
@@ -116,19 +118,29 @@ function irish(t, known) {
 /* From an answer's element: whole Irish sentences, and in English sentences the Irish set in bold, italics or quotation marks, in order. */
 function irishIn(el, known) {
   const box = el.cloneNode(true), out = []; box.querySelectorAll('.voice').forEach((x) => x.remove());
-  box.querySelectorAll('b,i').forEach((x) => { x.replaceWith('\u0001' + x.textContent + '\u0002'); });
+  box.querySelectorAll('i').forEach((x) => { x.replaceWith('\u0003' + x.textContent + '\u0002'); });
+  box.querySelectorAll('b').forEach((x) => { x.replaceWith('\u0001' + x.textContent + '\u0002'); });
   box.querySelectorAll('table').forEach((x) => x.prepend('\n'));
   box.querySelectorAll('td,th,tr,p,li,div').forEach((x) => x.append('\n'));
-  const bare = (s) => s.replace(/[\u0001\u0002“”"•*]/g, '').replace(/\s+/g, ' ').replace(/^[-–\s]+/, '').trim();
-  const guide = (s) => /[A-ZÁÉÍÓÚ]{2}/.test(s) && s !== s.toUpperCase();     // a sound guide, such as GREE-un, is not Irish
-  const add = (x, set) => { const w = x.toLowerCase();     // a word set apart may be one that is also English: bean, fear
-    if (x && !guide(x) && (irish(x, known) || (set && w.length > 2 && !EN.has(w) && (GA.has(w) || (known && known(w)))))) out.push(x); };
+  const bare = (s) => s.replace(/[\u0001-\u0003“”"•*]/g, '').replace(/\s+/g, ' ').replace(/^[-–\s]+/, '').trim();
+  /* A sound guide, such as GREE-un, is not Irish; a word in capitals for emphasis (Tá SÉ go maith) is. */
+  const plain = (w) => { const x = w.toLowerCase().replace(/^[tnh]-/, '').replace(/-(sa|se|san|sean|na|ne)$/, ''); return GA.has(x) || /[áéíóú]/.test(x) || !!(known && known(x)) || /^(an|sean|droch|dea)-(bh|ch|dh|fh|gh|mh|ph|sh|th)[aeiou]/.test(x); };   // AN-mhaith
+  const guide = (s) => {
+    if (s === s.toUpperCase()) return false;
+    const ws = s.match(/[a-záéíóú'’-]+/gi) || [], odd = ws.filter((w) => /[A-ZÁÉÍÓÚ]{2}/.test(w) && !plain(w));
+    return odd.some((w) => /[a-z]-|-[a-z]/.test(w) && !/^[tnh]-[A-Z]+$|^[A-Z]+-(sa|se|SA|SE)$/.test(w)) || (odd.length > 0 && !irish(ws.filter((w) => !odd.includes(w)).join(' '), known));
+  };
+  /* Réaltín puts Irish in bold: a bold word counts as Irish unless it is plainly English. */
+  const bold = (x) => { const ws = x.toLowerCase().match(/[a-záéíóú'’-]+/g) || []; return ws.length > 0 && x.length > 2 && x !== x.toUpperCase() && !ws.some((w) => EN.has(w) || HEAD.has(w) || /[jkqvwxyz]/.test(w)); };
+  const add = (x, set, b) => { const w = x.toLowerCase();     // a word set apart may be one that is also English: bean, fear
+    if (x && !guide(x) && (irish(x, known) || (b && bold(x)) || (set && w.length > 2 && !EN.has(w) && (GA.has(w) || (known && known(w)))))) out.push(x); };
+  const SET = /([\u0001\u0003])([^\u0001-\u0003]+)\u0002|“([^”]+)”|"([^"]+)"/g;
   for (const s of box.textContent.split(/\n+|(?<=[.!?][\u0002”"]?)\s+/)) {
-    const marked = [...s.matchAll(/\u0001([^\u0002]+)\u0002|“([^”]+)”|"([^"]+)"/g)].map((m) => m[1] || m[2] || m[3]);
-    const rest = bare(s.replace(/\u0001[^\u0002]+\u0002|“[^”]+”|"[^"]+"/g, ' '));
+    const marked = [...s.matchAll(SET)].map((m) => [m[2] || m[3] || m[4], m[1] === '\u0001']);
+    const rest = bare(s.replace(SET, ' ')), alone = !/[a-záéíóú]/i.test(rest);
     /* Irish set apart in a line that is otherwise not Irish: "grian (sun)", "Corrected: …". Only what is set apart is spoken. */
-    const parts = marked.length && /[a-záéíóú]/i.test(rest) && !irish(rest, known) ? marked : [s];
-    for (const p of parts) for (const x of p.split(/[()=:]|\s[–—-]\s/)) add(bare(x), parts === marked || (marked.length > 0 && !/[a-záéíóú]/i.test(rest)));     // and never a gloss or a label with it
+    const parts = marked.length && (alone ? marked.length === 1 : !irish(rest, known)) ? marked : [[s, false]];
+    for (const [p, b] of parts) for (const x of p.split(/[()=:]|\s[–—-]\s/)) add(bare(x), parts === marked, b);     // and never a gloss or a label with it
   }
   const key = out.map((x) => clean(x).replace(/[.!?,]+$/, '')); return out.filter((x, i) => key.indexOf(key[i]) === i);
 }
