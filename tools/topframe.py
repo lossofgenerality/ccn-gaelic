@@ -29,16 +29,17 @@ header.top .hbtns button[hidden]{display:none}
 @media (max-width:345px){ header.top .hbtns i:not(#fastState){display:none} }
 @media print{ header.top{display:none} }
 """
-TABS = [("ask", "Réaltín", "Ask"), ("home", "Home", "Baile"), ("learn", "Learn", "Foghlaim"), ("read", "Read", "Léigh"), ("write", "Write", "Scríobh"),
-        ("words", "Words", "Focail"), ("abc", "Alphabets", "Aibítrí"), ("about", "About", "Eolas")]
+TABS = [("ask", "Réaltín", "Ask"), ("home", "Home", "Baile"), ("abc", "Alphabets", "Aibítrí"), ("learn", "Learn", "Foghlaim"), ("read", "Read", "Léigh"), ("write", "Write", "Scríobh"),
+        ("words", "Words", "Focail"), ("about", "About", "Eolas")]
 
 def html(root="", on="library", back=None):
     """root: path to the app's folder ('' or '../'); back: (href, label, irish) for an extra first item, e.g. back to the library."""
     items = ""
     if back:
         items += f'<a href="{back[0]}">← {back[1]}<i>{back[2]}</i></a>'
-    items += "".join(f'<a href="{root}./#{v}">{en}<i>{ga}</i></a>' for v, en, ga in TABS)
+    items += "".join(f'<a href="{root}./#{v}">{en}<i>{ga}</i></a>' for v, en, ga in TABS[:-1])
     items += f'<a href="{root}library.html"{" class=on" if on == "library" else ""}>Library<i>Leabharlann</i></a>'
+    items += "".join(f'<a href="{root}./#{v}">{en}<i>{ga}</i></a>' for v, en, ga in TABS[-1:])      # About stands last, after the Library
     return ('<header class="top">'
             f'<a class="brand" href="{root}./"><svg viewBox="0 0 120 120" role="img" aria-label="Computational Classnotes"><rect width="120" height="120" rx="26" fill="#fa8f2b"/>'
             '<text x="60" y="78" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-weight="700" font-size="50" letter-spacing="-2.5" fill="#17202b">CCN</text></svg>'
